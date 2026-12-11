@@ -1,4 +1,21 @@
 <!DOCTYPE html>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1704383388001217');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1704383388001217&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <html lang="en">
 <head>
 <!-- Visualet Designs site v9.7.55 (2026-12-10) — ORDER CONFIRMATION / INVOICE / EMAIL FIXES (per Nathan, order VD-H7BE5F): (1) [object Object] BUG FIXED — ordRungStr passed the whole rung object to tQtyStr, so invoice/confirmation/track item lines printed "([object Object])" instead of the print quantity; now passes r.qty and guards object-shaped rungs from backend-reconstructed orders. (2) Invoice redesigned in the site style: dark navy glass card, gradient accents, logo locked in a black band, gradient-border Print pill, items with print quantity + readable options, ship-to block; print/PDF still works. (3) Order payload now carries structured shipping {street,city,zip}, shipAddress string, per-item printQty + optionsText, an itemsText summary, and pre-rendered branded dark alertHtml/confirmationHtml for the backend emails. NO carousel changes, NO price/checkout-math changes. -->
