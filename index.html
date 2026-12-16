@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Visualet Designs site v9.7.68 (2026-12-16) — IMAGE REGRESSION FIX (Nathan: some images not loading / old non-relevant images on v9.7.67): root causes in the v9.7.65/66 arrow fixes — (1) vdImgKey over-normalized filenames (stripped -new/-final/-copy/-scaled/-edited suffixes + extension), so a NEW photo file collapsed into the OLD one and dedupe kept the first (old) entry; (2) vdHealGalleries ran on load + after backend pullSync and the result was PERSISTED, permanently dropping newer gallery entries from the saved catalog; (3) shipped default cover images/business-cards-gsweets.jpg does not exist on the live site (404, verified) and grid onerror hid the img with no fallback. Fix: heal/persist REMOVED (catalog never rewritten for images); dedupe is exact-URL only; vdDisplayImgs() render guard drops known-broken and other-products' default images, falls back to the product's own default gallery; grid/modal/bundle onerror falls back to the correct default image instead of hiding; bc-standard default cover/gallery now use existing live files only. Arrows stay deleted (v9.7.67). Carousel untouched. -->
 <!-- Visualet Designs site v9.7.67 (2026-12-16) — GALLERY ARROWS REMOVED ENTIRELY (Nathan: arrows still showing on click-to-expand after v9.7.65/v9.7.66 dedupe fixes): product-modal pmPrev/pmNext and lightbox lbPrev/lbNext buttons, their CSS and JS handlers are deleted from the DOM/code — no catalog state (duplicates, distinct photos, backend sync) can render them. Multi-photo products navigate by swipe (modal + lightbox), tappable dots (modal + lightbox + grid cards), desktop thumbs, and lightbox keyboard arrows. Hero carousel untouched. -->
 <!-- Visualet Designs site v9.7.66 (2026-12-16) — MODAL ARROWS STILL SHOWING (Nathan, after v9.7.65 live): v9.7.65 deduped only byte-identical URLs, but a saved/backend-synced catalog can carry the SAME photo under different URL forms (relative images/table-cover-6ft.jpg vs https://visualetdesigns.com/images/table-cover-6ft.jpg?v=2, Drive uc?id= vs thumbnail?id=, .jpg vs .jpeg) — gallery length stayed 2 and arrows showed. Reproduced in jsdom on v9.7.65 (galLen 2, arrows visible). Fix: vdImgKey() canonicalizes each image (scheme/host/www/query/hash stripped, Drive file-id extracted, extension + copy/scaled suffixes normalized) and vdUniqueImgs() dedupes by that key — door-hangers-750 vs -1000 and the 4 business-card photos stay distinct. Catalog heal dedupes images[] on load and after backend pullSync; materializeSyncPhotos uploads an identical data-URL once and reuses it (img vs images[0] no longer become two Drive files); admin Save dedupes photos; solo arrows also get inline display:none as belt-and-braces. NO carousel changes. -->
 <!-- Visualet Designs site v9.7.65 (2026-12-16) — PRODUCT MODAL ARROWS (per Nathan screenshot: 6FT Table Cover modal showed left/right gallery arrows that should not be showing): root cause — gallery length counted raw images[] entries, so a saved/backend-synced catalog carrying the same photo twice (or blank/duplicate entries) made a 1-photo product look multi-photo and the solo-hide never engaged; the .solo hide also lived only inside the max-width:860px query with no !important/hidden state. Fix: vdUniqueImgs() dedupes/trims gallery URLs in the modal, grid dots and lightbox; solo arrows get .solo + hidden + aria-hidden with a global display:none!important rule and start hidden in markup. Multi-photo products (business cards 4, door hangers 2) keep working wrap-around arrows; Click to Expand unchanged (lightbox works with 1 photo, its nav already hides solo). NO carousel changes. -->
@@ -1498,8 +1499,8 @@ footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle
 <script>
 /* ================= DATA ================= */
 const DEFAULT_PRODUCTS = [
-{id:"bc-standard",name:"Business Cards — Standard",nameEs:"Tarjetas de Presentación — Estándar",cat:"Business Cards",img:"images/business-cards-gsweets.jpg",
- gallery:["images/business-cards-gsweets.jpg","images/business-cards-variety.jpg","images/business-cards-qr.jpg","images/business-cards-before-after.jpg"],
+{id:"bc-standard",name:"Business Cards — Standard",nameEs:"Tarjetas de Presentación — Estándar",cat:"Business Cards",img:"images/business-cards-variety.jpg",
+ gallery:["images/business-cards-variety.jpg","images/business-cards-qr.jpg","images/business-cards-before-after.jpg"],
  badge:"Best Seller",badgeEs:"Más Vendido",turnaround:"2–5 business days",turnaroundEs:"2–5 días hábiles",active:true,
  desc:"2\" × 3.5\" full-color business cards on thick 16pt stock. Your card is more than paper — it's your brand.",descEs:"Tarjetas de presentación de 2\" × 3.5\" a todo color en cartulina gruesa de 16pt. Tu tarjeta es más que papel — es tu marca.",
  includes:["16pt premium cardstock","Full-color double-sided print","High gloss UV or matte coating","Custom design included","$20 off with print-ready art","Free shipping"],includesEs:["Cartulina premium de 16pt","Impresión a todo color por ambos lados","Acabado brillo UV o mate","Diseño personalizado incluido","$20 de descuento con arte listo para imprimir","Envío gratis"],
@@ -2370,8 +2371,7 @@ products.forEach(p=>{
   p.img=p.images[0]||p.img||"";
   delete p.gallery;
 });
-vdHealGalleries(products); /* v9.7.66: same photo under different URL forms collapses to one — no phantom arrows */
-save(LS.products,products);
+/* v9.7.68: NO catalog heal/persist for images — v9.7.66 heal dropped newer photos and saved the damage. Display guard vdDisplayImgs() handles stale entries at render only. */
 /* v9.6.2: defaults mirror the live site covers (synced 2026-10-15) so the first
    paint shows the current photos even before the backend sync answers */
 const DEFAULT_COVERS=[
@@ -2725,40 +2725,35 @@ function renderHeadshot(){
   $("#marqueeTrack").innerHTML = half + half;
 })();
 
-/* v9.7.66: canonical image identity — the SAME photo can sit in a saved/backend-synced
-   catalog under different URL forms (relative vs absolute, ?v= cache-buster, Drive
-   uc?id= vs thumbnail?id=, .jpg vs .jpeg/.png). Byte-identical dedupe (v9.7.65) missed
-   those, so a 1-photo product still looked multi-photo and modal arrows showed.
-   vdImgKey() reduces each entry to what photo it IS; vdUniqueImgs() keeps the first
-   entry per key. Distinct photos keep distinct keys (door-hangers-750 vs -1000). */
-function vdImgKey(u){
-  u=String(u||"").trim(); if(!u) return "";
-  if(u.indexOf("data:")===0) return "data:"+u.length+":"+u.slice(0,64)+":"+u.slice(-32);
-  let s=u;
-  try{ s=decodeURIComponent(s); }catch(e){}
-  const drive=s.match(/(?:drive\.google\.com|docs\.google\.com)\/(?:file\/d\/|(?:uc|thumbnail|open)\?(?:[^#]*&)?id=)([A-Za-z0-9_-]{8,})/);
-  if(drive) return "drive:"+drive[1];
-  s=s.split("#")[0].split("?")[0].toLowerCase();
-  s=s.replace(/^[a-z][a-z0-9+.-]*:\/\//,"").replace(/^www\./,"");
-  s=s.replace(/^visualetdesigns\.com\//,"").replace(/^\.?\//,"");
-  s=s.replace(/\.(jpe?g|png|webp|gif|avif)$/,"");
-  s=s.replace(/[-_ ]?(copy|scaled|edited|final|new)([-_ ]?\d+)?$/,"").replace(/[-_ ]?\(\d+\)$/,"");
-  return "path:"+s;
+/* v9.7.68: image display guard — NON-DESTRUCTIVE. The v9.7.66 canonical-key
+   dedupe (stripping -new/-final/-copy suffixes) collapsed NEW photo files into
+   OLD ones, kept the old first entry, and the healed catalog was persisted —
+   newer images vanished and old/non-relevant ones showed. Now: dedupe is
+   exact-URL only, the saved/synced catalog is never rewritten for images, and
+   vdDisplayImgs() only decides what to RENDER: it drops known-broken files and
+   default images belonging to a DIFFERENT product (stale synced catalog), and
+   falls back to the product's own shipped default gallery. Admin-set images
+   (Drive/data/any other URL) always pass through untouched. */
+function vdUniqueImgs(list){return [...new Set((list||[]).map(x=>String(x||"").trim()).filter(Boolean))]}
+const VD_BROKEN_IMGS=new Set(["images/business-cards-gsweets.jpg"]); /* verified 404 live 2026-12-16 */
+const VD_DEFAULT_BY_ID={}; const VD_DEFAULT_OWNER={};
+DEFAULT_PRODUCTS.forEach(dp=>{VD_DEFAULT_BY_ID[dp.id]=dp;(dp.gallery&&dp.gallery.length?dp.gallery:[dp.img]).forEach(u=>{if(u)VD_DEFAULT_OWNER[u]=dp.id})});
+function vdImgPath(u){return String(u||"").trim().split("#")[0].split("?")[0].replace(/^https?:\/\/(www\.)?visualetdesigns\.com\//,"").replace(/^\.?\//,"")}
+function vdDefaultImgs(p){const dp=p&&VD_DEFAULT_BY_ID[p.id];return dp?vdUniqueImgs(dp.gallery&&dp.gallery.length?dp.gallery:[dp.img]):[]}
+function vdDisplayImgs(p){
+  let imgs=vdUniqueImgs(p&&p.images&&p.images.length?p.images:(p&&p.img?[p.img]:[]));
+  imgs=imgs.filter(u=>{const path=vdImgPath(u);
+    if(VD_BROKEN_IMGS.has(path)) return false;
+    const owner=VD_DEFAULT_OWNER[path];
+    if(owner&&p&&owner!==p.id) return false; /* another product's default = stale catalog */
+    return true;});
+  if(!imgs.length) imgs=vdDefaultImgs(p);
+  return imgs;
 }
-function vdUniqueImgs(list){
-  const seen=new Set(),out=[];
-  (list||[]).forEach(x=>{const v=String(x||"").trim();if(!v)return;const k=vdImgKey(v);if(seen.has(k))return;seen.add(k);out.push(v)});
-  return out;
-}
-/* v9.7.66: heal a catalog in place — dedupe every product gallery so modal, grid
-   dots and lightbox all agree, and the cleaned catalog is what gets persisted. */
-function vdHealGalleries(list){
-  (list||[]).forEach(p=>{
-    if(!p) return;
-    const imgs=vdUniqueImgs(Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[]));
-    if(imgs.length){ p.images=imgs; p.img=imgs[0]; }
-  });
-  return list;
+function vdImgFallback(el,pid){ /* onerror: swap to this product's correct default, never hide-and-pray */
+  const dp=VD_DEFAULT_BY_ID[pid]; const fb=dp?vdDefaultImgs(dp)[0]:"";
+  if(fb&&el.getAttribute("src")!==fb){el.onerror=null;el.src=fb;}
+  else el.style.display="none";
 }
 /* ================= SHOP ================= */
 function renderPills(){
@@ -2767,10 +2762,10 @@ function renderPills(){
 }
 function productCard(p,i){ /* v9.7.26: index i from Array.map — first 4 grid photos load eager/high-priority */
   const from = Math.min(...p.rungs.map(r=>r.price));
-  const imgs = vdUniqueImgs(p.images&&p.images.length?p.images:[p.img]);
+  const imgs = vdDisplayImgs(p);
   const dots = imgs.length>1 ? `<div class="pdots">${imgs.map((_,i)=>`<button data-dot="${i}" class="${i===0?"on":""}" aria-label="${tt("View photo {a} of {b}",{a:i+1,b:imgs.length})}"></button>`).join("")}</div>` : "";
   return `<article class="pcard tilt reveal" data-id="${p.id}" tabindex="0" role="button" aria-label="${tt("View {name}",{name:esc(pName(p))})}">
-    <div class="pimg" data-pimg="${p.id}"><img src="${esc(imgs[0]||"")}" alt="${esc(pName(p))}" loading="${i<4?"eager":"lazy"}" ${i<4?'fetchpriority="high" ':''}decoding="async" onerror="this.style.display='none'">
+    <div class="pimg" data-pimg="${p.id}"><img src="${esc(imgs[0]||"")}" alt="${esc(pName(p))}" loading="${i<4?"eager":"lazy"}" ${i<4?'fetchpriority="high" ':''}decoding="async" onerror="vdImgFallback(this,'${esc(p.id)}')">
       ${p.badge?`<span class="pbadge">${esc(pBadge(p))}</span>`:""}
       <span class="pturn">${esc(pTurn(p))}</span>${dots}</div>
     <div class="pbody"><div class="pcat">${esc(tCat(p.cat))}</div><h3 class="pname">${esc(pName(p))}</h3>
@@ -2798,7 +2793,7 @@ function renderGrid(){
     `<div class="empty-shop"><h3 style="margin-bottom:8px;color:var(--ink-soft)">${t("No products found")}</h3><p>${t("Try a different search or category.")}</p></div>`;
   $$("#productGrid .pcard").forEach(card=>{
     const p=products.find(x=>x.id===card.dataset.id);
-    const imgs=vdUniqueImgs(p.images&&p.images.length?p.images:[p.img]);
+    const imgs=vdDisplayImgs(p);
     const imgEl=card.querySelector(".pimg img");
     const dots=Array.from(card.querySelectorAll(".pdots button"));
     const setIdx=i=>{card.dataset.gi=i;if(imgEl&&imgs[i])imgEl.src=imgs[i];dots.forEach((d,j)=>d.classList.toggle("on",j===i))};
@@ -2825,7 +2820,7 @@ function renderBundles(){
   g.innerHTML=bs.length?bs.map(p=>{
     const r=(p.rungs&&p.rungs[0])||{price:0};
     return `<div class="spot reveal in"><div class="spot-in">
-      <div class="spot-media"><img decoding="async" src="${esc(p.img)}" alt="${esc(pName(p))}" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="spot-media"><img decoding="async" src="${esc(vdDisplayImgs(p)[0]||"")}" alt="${esc(pName(p))}" loading="lazy" onerror="vdImgFallback(this,'${esc(p.id)}')"></div>
       <div>
         <div class="eyebrow"><span class="dot"></span>${esc(p.badge?pBadge(p):t("Bundle & Save"))}</div>
         <h3 style="font-size:clamp(24px,3vw,34px);margin-bottom:8px">${esc(pName(p))}</h3>
@@ -2866,10 +2861,11 @@ function openProduct(id){
   pmState = {product:p, rungIdx: p.rungs.findIndex(r=>r.tag)||0, opts:{}, gi:0, art:{front:null,back:null}, reward:false};
   if(pmState.rungIdx<0) pmState.rungIdx=0;
   (p.options||[]).forEach(o=>pmState.opts[o.name]=o.choices[0]);
-  $("#pmImg").src=p.img; $("#pmImg").alt=pName(p);
+  const gal=vdDisplayImgs(p); /* v9.7.68: stale/broken entries filtered, own default fallback */
+  $("#pmImg").onerror=()=>vdImgFallback($("#pmImg"),p.id);
+  $("#pmImg").src=gal[0]||""; $("#pmImg").alt=pName(p);
   const pmBg=u=>{const m=$("#pmImg").closest(".pm-media");if(m)m.style.setProperty("--pmbg",`url("${u}")`)}; /* v9.5.2: blurred backdrop follows the photo */
-  pmBg(p.img);
-  const gal=vdUniqueImgs(p.images&&p.images.length?p.images:[p.img]); /* v9.7.65: dedupe — see vdUniqueImgs */
+  pmBg(gal[0]||"");
   $("#pmThumbs").innerHTML=gal.length>1?gal.map((g,i)=>`<img decoding="async" src="${esc(g)}" data-gi="${i}" class="${i===0?"on":""}" alt="${tt("View photo {a} of {b}",{a:i+1,b:gal.length})}" loading="eager" /* v9.7.26: thumbs eager — lazy thumbs showed black on open */>`).join(""):"";
   pmState.gal=gal;pmState.gi=0;
   $("#pmDots").innerHTML=gal.length>1?gal.map((g,i)=>`<button type="button" data-gi="${i}" class="${i===0?"on":""}" aria-label="${tt("View photo {a} of {b}",{a:i+1,b:gal.length})}"></button>`).join(""):""; /* v9.7.67: dots replace arrows */
@@ -4127,7 +4123,7 @@ async function materializeSyncPhotos(st){
   const uploaded={}; /* v9.7.66: identical data-URL uploads once — img and images[0] must not become two Drive files of the same photo */
   const fix=async(url,name)=>{
     if(!url||url.indexOf("data:")!==0) return url;
-    const k=vdImgKey(url);
+    const k=url; /* v9.7.68: exact data-URL cache only */
     if(uploaded[k]) return uploaded[k];
     const u=await uploadSyncPhoto(url,name);
     if(!u) ok=false;
@@ -4138,7 +4134,6 @@ async function materializeSyncPhotos(st){
     if(Array.isArray(p.images)) for(let i=0;i<p.images.length;i++) p.images[i]=await fix(p.images[i],"product-"+p.id+"-"+i);
     if(p.img) p.img=await fix(p.img,"product-"+p.id+"-cover");
   }
-  vdHealGalleries(st.products); /* v9.7.66: collapse any same-photo duplicates before the catalog syncs */
   if(Array.isArray(st.covers)) for(let i=0;i<st.covers.length;i++) if(st.covers[i].img) st.covers[i].img=await fix(st.covers[i].img,"cover-"+i);
   if(st.headshot) st.headshot=await fix(st.headshot,"headshot");
   return ok;
@@ -4221,7 +4216,7 @@ async function pullSync(){
       const live=j&&j.ok&&j.state;
       if(!live||!Array.isArray(live.products)||!live.products.length) return;
       if((+live.updated||0)>load(LS_SYNC.updated,0)){
-        products=vdHealGalleries(live.products);persistProducts(); /* v9.7.66: dedupe synced galleries before render/persist */
+        products=live.products;persistProducts(); /* v9.7.68: synced catalog stored as-is; vdDisplayImgs guards rendering */
         if(Array.isArray(live.deletedIds)) save(LS.deleted,live.deletedIds);
         if(live.payments){paySettings=Object.assign({},DEFAULT_PAY,live.payments);savePay()}
         if(Array.isArray(live.promos)){promos=live.promos;savePromos();if(appliedPromoCode&&cart.length&&!promoCalc().valid){appliedPromoCode="";saveAppliedPromo();renderCart()}}
