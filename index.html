@@ -1,42 +1,8 @@
 <!DOCTYPE html>
-
-<head><!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1704383388001217');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1704383388001217&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code --></head>
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1704383388001217');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1704383388001217&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 <html lang="en">
 <head>
+<!-- Visualet Designs site v9.7.64 (2026-12-16) — MOBILE ANCHOR / TRACK MY ORDER FIX (per Nathan: mobile Track My Order fails to redirect): root cause was content-visibility:auto + contain-intrinsic-size:auto 800px on every section before #track — on phones those sections are thousands of px taller than 800px, so the native smooth anchor scroll aimed at a position far above the real Client Portal (live v9.7.55 has no mitigation; v9.7.63 deep-link re-anchoring raced the native smooth scroll and never fired on a repeat tap with #track already in the URL). Fix: every in-page anchor tap (nav, mobile menu, hero Track My Order/Shop, canopy/bundle/contact/shop links, chat timeline, cart-empty shop link) is intercepted — content-visibility is switched off for the session, menu/veil close and scroll unlocks first, layout is forced, then a smooth scroll to the TRUE section position with settle corrections if late images shift layout (cancelled by any user touch/wheel/key). Repeat taps with the same hash scroll again. Checkout Track buttons + chat timeline use the same vdGoToSection(). Hashed loads (#shop etc.) also disable content-visibility so the load re-anchor is accurate. Also: checkout step-1 "Back to Cart" only closed checkout instead of returning to the cart — now reopens the cart drawer; cart drawer is visibility:hidden while closed (was only translated off-screen, still focusable); invisible 44px hit areas for EN/ES toggle buttons, admin .mini, chat quick chips, artwork remove, paid-popup close (visuals unchanged); admin promo form Save/Cancel had duplicate pf_save/pf_cancel IDs shared with the product form (promo Save dead if both forms open) — renamed prf_save/prf_cancel. Modal backdrop tap now closes the modal (it covered the overlay, so outside taps did nothing). Carousel byte-identical to v9.7.63. -->
+<!-- Visualet Designs site v9.7.63 (2026-12-15) — ROUNDED CARDS CUT STAGE: finishing label now "Cutting & rounding corners" (cut to size first, then corners rounded) EN/ES. v9.7.62 — PRODUCT-SPECIFIC STAGE WORDING: same 10 stage keys, labels/descriptions per product (all 12 catalog products EN/ES; canopy sewing/finishing + client assembly, banner hemming & grommets, yard-sign stakes, logo concepts->files sent digital wording, unknown=generic). v9.7.61 — PRODUCTION-STAGE TRACKING: Client Portal timeline now renders all 10 stages (Order received -> In design -> Proof sent -> Proof approved -> Batch positioned -> Printing -> Die cutting for door hangers / Cutting & finishing otherwise -> Quality check -> Shipped -> Delivered) with completed/current/upcoming states, EN/ES. Stage + productType come from the backend track response (CRM Orders column T via WebsiteBackend-EmailFix vdApplyTrackStage_); if absent (old backend / local order) the stage derives from the coarse status and the finishing label from the items text, so tracking never breaks. Track deep-link prefill/auto-track, premium emails, banner logo, multi-file attach, quantity, ship-to and carousel all untouched. v9.7.60 (2026-12-11) — PREMIUM ORDER EMAILS: baked logo banner image (assets/email-header.png, upload to /assets/), gold 3-5 day turnaround band, black footer w/ small logo; Gmail cannot invert the header. v9.7.59 — ORDER EMAILS AUDITED + RENDER-PROVEN: greeting + turnaround rows, promo-row bgcolor unified, plain-text alertText/confirmationText ride the payload. v9.7.58 — DARK-MODE-PROOF ORDER EMAILS: alert/confirmation rebuilt as solid dark tables (#0a0f22 card on #04060d, bgcolor+inline bg on every cell, white/#dbe4ff text, muted #9fb0d8) so Gmail dark mode cannot wash them out; track button now gradient/white. v9.7.57 — EMAIL LOGO FIX (per Nathan: logo tiny in huge header band): root cause was the logo asset itself — logo.png is mostly transparent padding (actual logo ~39% of width, ~25% of height), so width:210px rendered an ~82px logo in a ~128px-tall band. Alert/confirmation email header now uses the tight-cropped official logo (assets/logo-promo.png) at width:300px;max-width:80%, centered, 24px band padding, duplicate tagline line removed. v9.7.56 — TRACK-ORDER DEEP LINK (per Nathan: Track order from the confirmation email landed on the logo packages section): emails/invoice now link to https://visualetdesigns.com/#track/<ORDER>?email=<EMAIL>; on load the site opens the Client Portal (#track), prefills order number + email and auto-runs the lookup. Root cause of the wrong landing: no deep-link existed (emails carried no track link at all) and a plain #track jump is unreliable because sections use content-visibility:auto with an 800px intrinsic-size estimate — the logo-packages section (#design, directly above #track) expands past its estimate as it renders, pushing the portal down after the jump. Deep-link loads now disable content-visibility and re-anchor until layout settles (cancelled by any user touch/scroll). /#contact handling, i18n gate and carousel untouched. -->
 <!-- Visualet Designs site v9.7.55 (2026-12-10) — ORDER CONFIRMATION / INVOICE / EMAIL FIXES (per Nathan, order VD-H7BE5F): (1) [object Object] BUG FIXED — ordRungStr passed the whole rung object to tQtyStr, so invoice/confirmation/track item lines printed "([object Object])" instead of the print quantity; now passes r.qty and guards object-shaped rungs from backend-reconstructed orders. (2) Invoice redesigned in the site style: dark navy glass card, gradient accents, logo locked in a black band, gradient-border Print pill, items with print quantity + readable options, ship-to block; print/PDF still works. (3) Order payload now carries structured shipping {street,city,zip}, shipAddress string, per-item printQty + optionsText, an itemsText summary, and pre-rendered branded dark alertHtml/confirmationHtml for the backend emails. NO carousel changes, NO price/checkout-math changes. -->
 <!-- Visualet Designs site v9.7.54 (2026-12-04) — CANOPY CTA PHONE STACK + SPANISH COMPLETENESS PASS (per Nathan: the Request a Quote button is clipped on mobile, and the translation has to cover every single text): (1) at 640px and under, the canopy CTA row (.canopy-cta) stacks vertically with both buttons full-width — side by side, the row's nowrap pills flex-shrink until the longer Text Us pill takes its full min-content and squeezes Request a Quote so narrow that .btn.solid's overflow:hidden (the shine sweep) clips its centered label on both ends ("equest a Quot"); desktop and tablet rendering unchanged, and no other CTA row shares the pattern (hero CTAs already stack full-width on phones). (2) Spanish completeness audit: the dictionary, product Es fields and chat L() pairs were already near-complete (all 110 data-i18n keys and all 244 t()/tt() strings resolve) — the actual gaps were the Reviews quotes + attributions, the phone-band paragraph (translated only after a manual toggle, never on first load), the canopy video fallback text, the invoice overlay's Print / Save PDF / Close / Invoice (built raw, now t()), the chat Expand/Collapse labels (now t()), and static aria-labels the swap pass could not reach — applyI18n now also swaps [data-i18n-aria] and [data-i18n-title], and 25 visitor-facing chrome elements carry them (menu, cart, search, product + checkout modals, lightbox, chat). 35 dictionary entries added. Still English by design: admin + order records, hero cover text, product/brand names, prices, promo codes, URLs. NO carousel changes (the fan is byte-identical), NO scroll changes, NO price, product-data or checkout-math changes. v9.7.53 addendum (same day): deep-link fix — links landing on a #section (e.g. the campaign email TEXT US button to #contact) now scroll reliably on mobile: the on-load hash handler retries until the layout settles instead of abandoning the scroll when the target moved more than 400px while images loaded; a real user tap/scroll still cancels it. Email link itself was already correct. v9.7.54 addendum (same day): SPANISH TRANSLATION FIXES (per Nathan: the translation has a delay and doesn't translate every text element including products): (1) NO MORE ENGLISH FLASH — a tiny head gate script mirrors the LANG init and, when this device will render in Spanish, adds an i18n-pending class that keeps the body hidden until applyI18n() swaps the static text; applyI18n() now ALSO runs synchronously at the end of the i18n script (every static element sits above that script, so the swap lands before first paint) instead of only on DOMContentLoaded, and it lifts the gate in a finally block; a 900ms failsafe in the gate guarantees the page can never stay blank. (2) PRODUCT NAMES TRANSLATE — every product now carries a proper nameEs and a new pName() helper (Spanish nameEs in ES, English fallback) feeds every display site: grid cards (heading, aria-label, photo alt), the product modal (name, photo alt, lightbox caption), bundles, the cart drawer, checkout line items, the add-to-cart toast, the promo scope label and Ask Visualet's answers; renderGrid search also matches nameEs. healProducts() now heals nameEs into browser-saved catalogs. Display only — cart keys, order records, product matching and admin keep p.name. (3) COVERAGE — cart and checkout quantity strings now go through rQty(), product-modal thumb alts use the existing 'View photo {a} of {b}' string, and the artwork/contact aria labels in the checkout builders go through t()/tt() (5 dictionary entries added); the programmatic audit is clean: every data-i18n* key and every t()/tt() literal resolves in I18N_ES. NO carousel changes (the fan is byte-identical), NO scroll changes beyond the i18n-pending visibility rule, NO price, product-data (nameEs fields aside) or checkout-math changes. -->
 <!-- Visualet Designs site v9.7.51 (2026-12-03) — FOOTER EN/ES TOGGLE POSITION + GLOBE ICON (per Nathan: the footer toggle sits squeezed against the Text Us pill — fix positioning and maybe include an icon): the footer toggle now pairs with the Text Us pill properly — same 54px height, both middle-aligned as a centered pair with a real 12px gap instead of touching at mismatched heights, and on narrow phones it wraps to its own centered line under the pill instead of crowding it; a globe icon (new #i-globe sprite symbol, same stroke style as the rest of the icon set) now leads the EN/ES labels on all three toggles — header, mobile menu and footer — in the muted label color, and only the EN/ES labels take the active pill background. Language switching itself is untouched from v9.7.50. v9.7.50 (2026-12-03) — FULL-SITE SPANISH (per Nathan: incorporate a feature that can translate the whole website to Spanish by asking the chatbot): the whole site now speaks Spanish — ask Ask Visualet for español (or tap the EN/ES toggle in the header, the mobile menu or the footer) and every visitor-facing string flips instantly with no reload: nav, hero, shop, product pages, cart, promo UI, checkout steps, payment/Zelle instructions, thank-you and confirmation screens, order tracking and the bot itself — Ask Visualet's reply templates, quick prompts and product/price answers all have Spanish variants reading the same live catalog data. Product names stay as-is; descriptions, includes, quantities, rung tags, options, badges and turnarounds carry Spanish fields (descEs/includesEs/qtyEs/tagEs/turnaroundEs/badgeEs/nameEs/choicesEs) with English fallback, so the shop actually reads in Spanish. Spanish messages are detected (accents, ¿/¡, common words like hola/precio/cuánto/quiero) and routed through a Spanish-to-English intent shim so the rule-based brain still answers — in Spanish — and offers the full-site switch; saying sí flips it. The language choice is remembered per device (vd_lang_v1) and a Spanish-language browser lands in Spanish on first visit. Stripe's own embedded form keeps whatever the backend session serves (this file passes no locale); the printable invoice follows the site language. Admin stays English. NO carousel changes — the fan is byte-identical to v9.7.49; NO scroll changes (no new backdrop-filters or will-change); NO price, product-data or checkout-math changes. v9.7.49 (2026-12-02) — CAROUSEL RESTORED TO THE ORIGINAL v9.7.38 BUILD (per Nathan: the cover changes were not it — restore the original mobile carousel, that part only): every hero fan carousel rule is back to its exact v9.7.38 state, byte-for-byte — the side covers fold at 38deg again with the 5px blur and brightness/saturate dim (base rules + the phone 860px block), the animated filter transition and will-change:transform,filter are back on .car-card, the ::after bottom shade fades again (its 1.25s opacity transition and bottom-only gradient restored), the phone block's side-cover filter + opacity:.62 rule and the active cover's tack-sharp filter rule are restored, the late phone block hides both cover pseudo-elements again, and the v9.7.44/45 phone animation gates in that block (fan-float animation:none, active-cover animation:none!important) are removed — the carousel behaves and renders exactly as it did in v9.7.38, on desktop and phones. This undoes the carousel parts of v9.7.41, v9.7.44, v9.7.45, v9.7.46, v9.7.47 and v9.7.48. ONE exception kept: the cover tag (.car-card .tag) keeps its v9.7.46 gradient outline — separate request, not part of the animation. The fan JS was diffed line-by-line against v9.7.38 and was already identical (the fanStatic gate came out in v9.7.45), so no JS changed. EVERYTHING ELSE from today stands — scroll fixes, outline buttons, Inter, 58px phone logo, outline Best Seller badge, deeper navy catalog fade. Visualet Designs site v9.7.48 (2026-12-02) — PHONE SIDE COVERS GET THE OVERLAY DIM TOO (per Nathan: mobile similar to desktop): v9.7.47 moved the side-cover dim onto the .car-card::after overlay, but a pre-existing rule in the late max-width:860px block hid both cover pseudo-elements on phones, so the dim never painted there — that rule now hides only ::before (the gloss stays off on phones, as before) and ::after paints again, so phone side covers dim exactly like desktop. One rule changed; nothing else touched. Visualet Designs site v9.7.47 (2026-12-02) — COVER GLITCH ROOT-CAUSED: FILTERS OFF THE COVERS (per Nathan: the cover photo still has the glitch and the animation is just gross — keep the 3D effect and render everything fully): the animated FILTER was the bug all along — the covers carried a CSS filter (brightness .55 / saturate .85 on the side covers, blur(0) brightness(1.02) on the active one) and .car-card transitioned that filter over the same 1.25s as the swing; a filter (or will-change:filter) on a preserve-3d child flattens the 3D grouping in WebKit, so on the iPhone the covers stopped depth-sorting, painted over each other and flickered mid-swing. Filters are now OFF the covers entirely: .car-card transitions transform + box-shadow only and will-change is transform only; pos-0/pos-2 lose the brightness/saturate filter; pos-1 loses the blur/brightness filter; the phone block's matching filter overrides (brightness .52 / saturate .65 on the sides, blur(0) on the active) are deleted. The side-cover dim is now the plain dark ::after overlay that already existed, deepened from a bottom-only shade to a full-cover fade — rgba(4,7,17,.40) at the top, .52 at 55%, .70 at the bottom — so it replaces the lost brightness dim; overlay opacity behavior is unchanged (0 on the active cover, 1 on the sides, still no fade transition on it). Every cover is now a solid, fully-rendered 3D plane on a pure transform swing — the 3D transforms, 1.25s swing, auto-advance, dots and swipe are all unchanged, on desktop and phones. NO scroll changes, NO button/badge/font/tag changes, NO JS changes — every v9.7.39–v9.7.46 fix stands. v9.7.46 (2026-12-02) — COVER FADE GLITCH REMOVED + GRADIENT OUTLINE ON THE COVER TAG (per Nathan: there is a glitch in the animation fade, just remove the fade — and the text on the cover photo needs the outer stroke gradient, it looks empty without): (1) the fade is out — in the 860px block the side covers (.car-card.pos-0/.pos-2) drop their opacity:.62, so they are fully opaque again; the dim (brightness .52 / saturate .65) stays, the see-through goes, and the covers no longer ghost through each other mid-swing. The side covers' ::after bottom shade stops fading too — its opacity transition is removed, so the shade switches instantly with the position class; the shade itself and its opacity values are unchanged. The 1.25s transform/filter swing transition is untouched on desktop and phones, and no carousel JS changed. (2) The cover tag (.car-card .tag — e.g. "Business Cards from $75") gets the site's gradient outline: 1px transparent border with the blue-to-magenta gradient on the border-box layer over its translucent dark fill on the padding-box layer, replacing the flat glass border; backdrop blur, padding, radius, position and white text unchanged. NO scroll changes, NO other buttons/badges, NO font or carousel-geometry changes — every v9.7.39–v9.7.45 fix stands. v9.7.45 (2026-12-02) — MOBILE COVERS SWING LIKE DESKTOP AGAIN (per Nathan: the still covers were not it — keep it similar to the desktop one, he likes the 3D, just don't include the effects the desktop version has, to insure optimization for the mobile version): the v9.7.44 still-covers pass went too far, so phones get the desktop 3D swing back — the .car-card transition:none override under 860px is removed (position changes animate with the same 1.25s transform transition as desktop) and the fanStatic gate is out of restartFan, so the 4.2s auto-advance runs on phones exactly like desktop (the v9.7.28 off-screen pause and the prefers-reduced-motion fanReduced gate are untouched). Only the continuous decorative effects stay off on phones for performance: the fan-float bob stays animation:none and the active cover's rotating conic outline (carspin) and outline shift (carline) stay animation:none under 860px — the gradient outline itself remains, static; the side covers also stay blur-free at rotateY(14deg) from v9.7.41. Everything else from v9.7.44 stands — phone logo 58px with the 4px pill growth, outline Best Seller badge, deeper navy cover fade, Inter throughout, every scroll fix. v9.7.44 (2026-12-02) — BIGGER PHONE LOGO, OUTLINE BADGE, DEEPER COVER FADE, STILL COVERS ON PHONES (per Nathan): (1) phone header logo 44px→58px with a stronger resting glow (drop-shadow 16px at .85, phones only; desktop keeps 54px and the softer glow) — the pill grows just 4px total because the phone nav vertical padding drops 8px→3px to absorb the rest, and the cart badge (top:-4px) still lands inside the pill edge; 360px fit re-checked (logo is 133px wide at the artwork's 2.3:1 ratio, plus the three 44px buttons and gaps — fits with room to spare). (2) The catalog Best Seller badge (.pbadge) retires the filled gradient for the outline style of the buttons — dark #070b16 fill, gradient border, blue-bright text; size, position and shadow unchanged. (3) Catalog cover photos (.pimg) get a deeper navy bottom fade — transparent to 40%, rgba(5,8,20,.38) at 66%, rgba(6,10,28,.78) at 86%, rgba(7,13,34,.94) at the bottom edge — depth only, the photo itself untouched; hero covers and the modal photo unchanged. (4) Phones: the hero covers hold still — position changes snap instead of the 1.25s swing, the float is off, the active cover's rotating gradient outline is off (the outline itself stays, static), and the 4.2s auto-advance timer never starts on touch or small screens (fanStatic gate in restartFan, same matchMedia idiom as fanReduced); dots, card taps and swipe still change covers instantly, and the desktop carousel keeps all of its motion. Hero orbs/glow were already display:none under 860px, so there was nothing left to stop there. NO scroll regressions — nothing here adds blur, layers or will-change, closed overlays stay hidden; every v9.7.39–v9.7.43 fix stands. v9.7.43 (2026-12-02) — INTER FOR EVERYONE (per Nathan: same font on every device — changed his mind from v9.7.42): the SF Pro system stack is out — every font-family on the site (all 30 declarations: body, headings, prices, product names, buttons, inputs, chat, modals, admin) plus the Stripe checkout appearance font and the invoice print template now use an Inter-first stack (Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif), so Apple devices load the same Inter from Google Fonts as everyone else instead of rendering their built-in SF Pro; the system fonts remain only as a fallback if the webfont fails to load. The Google Fonts link is unchanged (Inter only, same weights). The v9.7.42 letter-spacing:-.01em tightening on the large display numbers stays — it suits Inter too. All sizes, weights and layout unchanged. NO scroll changes, NO button-style changes, NO carousel changes — every v9.7.39–v9.7.41 fix stands. v9.7.42 (2026-12-02) — SF PRO THROUGHOUT (per Nathan: modern clean tech vibe, not a fan of the old fonts): Space Grotesk is out — every font-family on the site (body, headings, prices, product names, buttons, inputs, chat, modals, admin, the Stripe checkout appearance and the invoice print template) now uses the SF Pro system stack (-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, "Segoe UI", Arial, sans-serif), so Apple devices render genuine SF Pro and Windows/Android fall back to Inter; the Google Fonts link now loads Inter only (same weights) as that fallback. All sizes, weights and layout unchanged; the only nuance is letter-spacing:-.01em added to the large display numbers/headings that had none (.cp-amount, .hstat b, .big-price, .tier .tprice, .pm-total b, .pay-amt, .paid-pop-card h2) for SF’s tighter Apple-style tracking. NO scroll changes, NO button-style changes, NO carousel changes — every v9.7.39–v9.7.41 fix stands. v9.7.41 (2026-12-02) — COVER-PHOTO TRANSITION (per Nathan: the hero fan transition looked like half the image disappears): the side covers (.car-card.pos-0 / .pos-2) no longer fold away — their rotation is softened from 38deg to 14deg on desktop and in the mobile/tablet override, and the 5px blur on the side covers is removed; the dim (brightness/saturate), scale, translateZ depth, fan layout, 1.25s transition and float animation are all unchanged, so covers now swing gently instead of folding. NO scroll changes — every v9.7.39/v9.7.40 scroll fix stands and no button styles were touched. v9.7.40 (2026-12-02) — BUTTON RESTYLE, MATCH-ALL (per Nathan: match it all): the outline style from v9.7.39 (dark #070b16 fill, 1px gradient border, blue-bright text) now covers every remaining filled-gradient button — the footer Text Us pill (.foot-text, which also gains the shine sweep), the admin .mini.go buttons, the chat-bubble agent link (.cmsg a.cagent), the selected states (.pill.on, .seg button.on, .atab.on — gradient border + blue text keep the selection obvious) and the hover/open states (.icon-btn:hover, the open-menu burger, .lb-btn:hover, .lb-nav:hover — dark fill + gradient border + blue icon where the filled gradient used to flash; resting states untouched). Not buttons, not changed: .pbadge, the tracking status pill/dots, .cmsg.user bubbles, #chatSend, the big-check medallion, photo cover tags, the cart-count badge, gradient text and the scrollbar keep the filled gradient. NO scroll changes — every v9.7.39 scroll fix stands and nothing here adds blur, layers or will-change (the one new ::after is the same hover-only shine sweep .addbtn already had). v9.7.39 (2026-12-02) — BUTTON RESTYLE + SCROLL PASS (per Nathan: feature the Track My Order button design across the catalog, and the scroll is still a major problem):  BUTTONS — the filled blue-to-magenta gradient is retired from the primary buttons: .btn.solid and the product-card Customize button (.addbtn) now use the outline style of the base .btn (dark #070b16 fill, 1px blue-to-magenta gradient border via the padding-box/border-box technique, blue-bright text). Customize keeps its shine sweep on hover exactly as it was; .btn.solid gains the same sweep; both hover glows are blue now, not magenta. Ghost buttons, badges, pills, segment/tab selected states and the chat are unchanged. SCROLL — what was left after v9.7.38: (1) every closed overlay was still a live backdrop-blur layer sitting at opacity:0 — .overlay, .modal (with its blurred .sheet), #chatPanel, .lb, .reward-pop, .paid-pop and .menu-veil now also take visibility:hidden while closed, with the flip delayed until each fade/slide-out finishes, so opens and closes animate exactly as before; WebKit keeps sampling backdrop-filter on fixed opacity:0 layers, so the page was carrying five-plus full-screen blurs through every scroll. (2) The fixed header's backdrop blur was still the old 26px at saturate 180% — tuned to 16px/1.5, the values the mobile menu was tuned to in v9.7.20; the chat FAB glass (the other always-on-screen blur) matches. Same frosted look. (3) Every product card was permanently promoted to its own layer — .pcard carried will-change:transform and initTilt set the same hint inline on every card; both now apply only on hover-capable fine-pointer devices (touch press tilt unchanged). (4) The hero parallax rewrites #heroVisual's transform on every scroll frame, but the element inherits .reveal's .85s transform transition, so each write chased the last and the hero trailed the scroll — #heroVisual now transitions opacity only (it ships with .in applied; no reveal lost). (5) On touch screens the .blob glows already stop drifting; they now also drop will-change (display:none under 560px regardless). Checked and left alone: all three window scroll listeners are passive and rAF/throttled, reveals animate opacity/transform only, sections keep content-visibility, the cart drawer sits fully off-canvas with contain:paint. No layout, copy, price or checkout changes. v9.7.38 (2026-11-28) — SCROLL LATENCY FIX (per Nathan, voice call: fast scrolling has a delay, and swipes from the other half of the screen are not as responsive to touch — tested on a second device, so it is the website, not the phone): (1) touch-action is now pan-y on the product scroller and manipulation on everything inside it — v9.7.33's touch-action:auto made the browser disambiguate every touch (tap vs double-tap-zoom vs pinch vs scroll) before scrolling, which is the delay, worst where the buttons are (quantity rungs, photo arrows, Click to Expand); v9.7.22 had manipulation on those buttons and no auto override. (2) the scroll-indicator update now runs at most once per animation frame instead of on every scroll event — it reads layout and writes styles, so calling it on every scroll event forced a full re-layout on every frame of a fast scroll (the lag when scrolling fast). No visual, layout, blur, chat or lock changes; v9.7.37's body-pin restoration kept. v9.7.37 (2026-11-28) — MOBILE SCROLL RESTORED TO v9.7.22 (per Nathan: use the old version as reference, keep all new visuals, just fix mobile scroll): the diff proved the scroll broke when v9.7.31 stopped pinning the body for the product modal — v9.7.22 pins the body (position:fixed) on openModal, so the page behind cannot scroll and every finger swipe goes to the product grid; the light lock (overflow:hidden only) never actually stopped iOS touch scrolling, which is why the page scrolled instead of the quantities and it "took effort". Restored: openModal calls lockScroll() and syncScrollLock holds the lock for ANY open modal (including the product modal); the product grid is back to v9.7.22's plain flex-column scroller with no touch-action override. All visual updates kept (header, logo, chat, thumbnails hidden, blur layers, v9.7.35 reset fix). v9.7.36 (2026-11-28) — FINAL (per Nathan: the page scrolls instead of the product quantities, and the thumbnails under Click to Expand were never asked for): (1) the product scroller is back to overscroll-behavior:contain — v9.7.35's auto let the swipe chain past the product grid to the page behind, so the website scrolled instead of the quantities; contain keeps the swipe inside the product view; momentum kept; the delayed-reset removal from v9.7.35 stays (that was the "stops" fix). (2) thumbnails removed from the click-to-expand photo area — they showed clear photos under the blurred preview, which defeats the whole purpose; photo switching still works via the arrows and the lightbox. No other changes. v9.7.35 (2026-11-28) — PRODUCT VIEW SCROLL STOPS ON REPEAT/REVERSE (per Nathan: mobile only, first swipe moves, a swipe back up or a repeat swipe stops): (1) the product scroller no longer uses overscroll-behavior:contain — on iOS it locks a momentum scroller after the first swipe, swallowing the reverse/repeat swipe; the body is already locked while the modal is open, so chaining is harmless; momentum scrolling is kept; (2) the delayed scroll-to-top resets (60ms/350ms) are removed — they could fire mid-swipe and yank scrollTop to 0, which iOS reads as the scroll being cancelled; the immediate + next-frame reset still puts the listing at the top on open, and the touch guard now listens on the whole sheet (a swipe can start on the footer). No visual or layout changes. v9.7.34 (2026-11-28) — NATURAL UP/DOWN TOUCH SCROLL (per Nathan: whole site, up/down only, scrollbar stays): (1) natural overscroll restored on the page — the overscroll-behavior:none on html/body is removed so the top and bottom bounce naturally instead of stopping dead; (2) the fixed header's frosted blur is moved to a layer behind the header (same frosted look, same .62 translucency) so swipes starting on the header scroll the page — same pattern as the live v9.7.33 product-sheet fix (iPhone Safari mis-routes swipes inside backdrop-filter elements). No left/right changes, no visual or layout changes, scrollbar untouched. v9.7.33 (2026-11-28) — (1) PRODUCT VIEW TOUCH SCROLL: swipes anywhere on the product view scroll it — touch-action reset to default inside the scroller, the sheet's frosted blur moved to a layer behind it (same look; iPhone Safari mis-routes swipes inside backdrop-filter elements), page animations behind the veil pause while it is open, and the open-at-top reset no longer yanks back a swipe already in progress; (2) chat window opens slightly higher on phones; (3) nav bar + logo restored to v9.7.23: 54px desktop / 44px phone, static glow, logo animation removed. -->
@@ -203,7 +169,8 @@ section{padding:112px 0;position:relative;scroll-margin-top:110px}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .85s ease,transform .85s var(--ease-premium)} /* v9.7.28: no blur animation on scroll-in — animating filter:blur made every section reveal expensive; fade + rise kept, all static blur untouched (phones already had filter:none via the 560px override) */
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-#shop,#canopies,#how,#mobile,#bundles,#design,#track,#reviews,#about,#contact{content-visibility:auto;contain-intrinsic-size:auto 800px} /* v9.7.28: browser skips layout/paint for off-screen sections until you scroll to them — no visual change, scrolling much lighter */
+#shop,#canopies,#how,#mobile,#bundles,#design,#track,#reviews,#about,#contact{content-visibility:auto;contain-intrinsic-size:auto 800px}
+html.vd-tracklink #shop,html.vd-tracklink #canopies,html.vd-tracklink #how,html.vd-tracklink #mobile,html.vd-tracklink #bundles,html.vd-tracklink #design,html.vd-tracklink #track,html.vd-tracklink #reviews,html.vd-tracklink #about,html.vd-tracklink #contact,html.vd-anchor #shop,html.vd-anchor #canopies,html.vd-anchor #how,html.vd-anchor #mobile,html.vd-anchor #bundles,html.vd-anchor #design,html.vd-anchor #track,html.vd-anchor #reviews,html.vd-anchor #about,html.vd-anchor #contact{content-visibility:visible} /* v9.7.64: vd-anchor = in-page anchor navigation (see vdGoToSection) */ /* v9.7.56: track deep-link loads render every section at true height so the portal anchor cannot drift */ /* v9.7.28: browser skips layout/paint for off-screen sections until you scroll to them — no visual change, scrolling much lighter */
 
 /* ============ HERO ============ */
 .hero{min-height:100svh;display:flex;align-items:center;padding:150px 0 70px;position:relative;overflow:hidden}
@@ -579,8 +546,8 @@ footer img{height:58px;margin:0 auto 16px;opacity:.98;filter:drop-shadow(0 0 18p
 /* ============ CART DRAWER ============ */
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);z-index:2200;display:flex;flex-direction:column;
   background:rgba(7,10,22,.88);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-left:1px solid rgba(77,157,255,.2);contain:paint; /* v9.7.20: frosted glass restored (was blur(30px) in v9.7.13 — tuned to 18px); contain:paint scopes repaint to the drawer box (drawer has no overflow clip of its own; its shadow is the element's own and unaffected) */
-  transform:translateX(105%);transition:transform .42s cubic-bezier(.2,.8,.25,1);box-shadow:-40px 0 100px rgba(0,0,0,.6)}
-.drawer.show{transform:none}
+  transform:translateX(105%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.25,1),visibility 0s linear .42s;box-shadow:-40px 0 100px rgba(0,0,0,.6)} /* v9.7.64: closed drawer leaves the tab/tap order entirely (was only translated off-screen) */
+.drawer.show{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.8,.25,1),visibility 0s}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:24px 26px;border-bottom:1px solid rgba(77,157,255,.14)}
 .drawer-head h3{font-size:20px}
 .drawer-items{flex:1;overflow-y:auto;padding:20px 26px;display:flex;flex-direction:column;gap:16px;scrollbar-width:thin;scrollbar-color:rgba(77,157,255,.35) transparent}
@@ -929,6 +896,11 @@ section{overflow-x:clip}
 .lang-toggle .lang-ic{display:inline-flex;align-items:center;padding:0 1px 0 5px;color:var(--ink-soft)} /* v9.7.51: globe lead-in on every toggle — muted like the labels, never takes the active pill */
 .lang-toggle .lang-ic svg{width:15px;height:15px}
 .lang-toggle-menu{margin:4px auto 2px}
+/* v9.7.64: invisible 44px touch hit areas, visuals unchanged (same ::after pattern as .qty button / chat controls) — EN/ES buttons were ~22px tall, admin .mini ~33px, chat chips ~34px, artwork remove ~26px, paid-popup close 38px */
+.lang-toggle button{position:relative}.lang-toggle button::after{content:"";position:absolute;inset:-11px 0}
+.mini,.cchip{position:relative}.mini::after,.cchip::after{content:"";position:absolute;inset:-6px 0}
+.art-rm::after{content:"";position:absolute;inset:-9px}
+.paid-pop-x::after{content:"";position:absolute;inset:-3px}
 .lang-toggle-foot{height:54px;padding:0 6px;margin:22px 0 0 12px;vertical-align:middle} /* v9.7.51: same 54px height as the Text Us pill, middle-aligned beside it with a real 12px gap; wraps to its own centered line when the pair doesn't fit */
 footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle above — middles coincide on the shared line */
 @media(max-width:1120px){.lang-toggle-head{display:none}}
@@ -1879,6 +1851,137 @@ const I18N_ES={
 "Please check your card details and try again.":"Por favor revisa los datos de tu tarjeta e inténtalo de nuevo.",
 "We couldn't reach the payment service. Please check your connection and try again.":"No pudimos contactar el servicio de pagos. Revisa tu conexión e inténtalo de nuevo.",
 "Something went wrong with the payment. Please try again — you haven't been charged.":"Algo salió mal con el pago. Inténtalo de nuevo — no se te hizo ningún cargo.",
+/* ---- production stages (v9.7.61) ---- */
+"Order received":"Pedido recibido",
+"In design":"En diseño",
+"Proof sent":"Prueba enviada",
+"Proof approved":"Prueba aprobada",
+"Batch positioned":"Lote en posición",
+"Printing":"Imprimiendo",
+"Cutting & finishing":"Corte y acabado",
+"Quality check":"Control de calidad",
+"Shipped":"Enviado",
+"Delivered":"Entregado",
+"Die cutting":"Troquelado",
+/* ---- product-specific stage wording (v9.7.62) ---- */
+"Designing your cards":"Diseñando tus tarjetas",
+"Card proof sent":"Prueba de tarjetas enviada",
+"Cards in print batch":"Tarjetas en lote de impresión",
+"Your cards are batched and in position on the press sheet.":"Tus tarjetas están en lote y en posición en la hoja de impresión.",
+"Printing your cards":"Imprimiendo tus tarjetas",
+"Your business cards are on the press, full color both sides.":"Tus tarjetas de presentación están en la imprenta, a todo color por ambos lados.",
+"Your cards are being trimmed to size and finished.":"Tus tarjetas se están cortando a medida y terminando.",
+"Card quality check":"Control de calidad de tarjetas",
+"Printing your rounded cards":"Imprimiendo tus tarjetas redondeadas",
+"Your rounded-corner cards are on the press, full color both sides.":"Tus tarjetas de esquinas redondeadas están en la imprenta, a todo color por ambos lados.",
+"Cutting & rounding corners":"Corte y redondeo de esquinas",
+"Cards are cut to size first, then each corner is rounded and finished.":"Primero las tarjetas se cortan a la medida y luego se redondea y termina cada esquina.",
+"Designing your door hangers":"Diseñando tus colgadores",
+"Door hanger proof sent":"Prueba de colgadores enviada",
+"Hangers in print batch":"Colgadores en lote de impresión",
+"Your door hangers are batched and in position on the press sheet.":"Tus colgadores están en lote y en posición en la hoja de impresión.",
+"Printing your door hangers":"Imprimiendo tus colgadores",
+"Your door hangers are on the press, full color front and back.":"Tus colgadores están en la imprenta, a todo color frente y reverso.",
+"Your door hangers are being die cut to shape, hanger hole included.":"Tus colgadores se están troquelando a su forma, con el orificio para colgar.",
+"Hanger quality check":"Control de calidad de colgadores",
+"Designing your canopy":"Diseñando tu carpa",
+"Canopy proof sent":"Prueba de carpa enviada",
+"Fabric & frame preparation":"Preparación de tela y marco",
+"Your canopy fabric and frame are being prepared for production.":"La tela y el marco de tu carpa se están preparando para producción.",
+"Dye-sublimation printing":"Impresión por sublimación",
+"Your canopy fabric is being dye-sublimation printed in full color.":"La tela de tu carpa se está imprimiendo por sublimación a todo color.",
+"Sewing & finishing":"Costura y acabado",
+"Your canopy top is being sewn and finished, ready to fit over the frame.":"El techo de tu carpa se está cosiendo y terminando, listo para colocarse sobre el marco.",
+"Frame packed & final check":"Marco empacado y revisión final",
+"Final check done — your frame and printed top are packed together.":"Revisión final lista — tu marco y el techo impreso están empacados juntos.",
+"Your canopy frame and top are on their way!":"¡El marco y el techo de tu carpa van en camino!",
+"Ready to assemble":"Listo para armar",
+"Delivered! You assemble the canopy — follow the setup instructions in the box to pop up the frame and fit the top.":"¡Entregado! Tú armas la carpa — sigue las instrucciones de armado en la caja para abrir el marco y colocar el techo.",
+"Canopy shipped":"Carpa enviada",
+"Designing your A-frame signs":"Diseñando tus letreros A-Frame",
+"Sign proof sent":"Prueba de letrero enviada",
+"Signs in production queue":"Letreros en fila de producción",
+"Your A-frame sign panels are in the production queue.":"Los paneles de tu letrero A-Frame están en la fila de producción.",
+"UV printing your signs":"Impresión UV de tus letreros",
+"Your sign panels are being UV printed, double-sided.":"Los paneles de tu letrero se están imprimiendo con tinta UV, por ambos lados.",
+"Mounting in A-frame":"Montaje en marco A-Frame",
+"Your panels are being mounted into the A-frame.":"Tus paneles se están montando en el marco A-Frame.",
+"Sign quality check":"Control de calidad del letrero",
+"Designing your table cover":"Diseñando tu mantel",
+"Table cover proof sent":"Prueba de mantel enviada",
+"Fabric in production queue":"Tela en fila de producción",
+"Your table cover fabric is in the production queue.":"La tela de tu mantel está en la fila de producción.",
+"Your table cover is being dye-sublimation printed in full color.":"Tu mantel se está imprimiendo por sublimación a todo color.",
+"Sewing & fitted finishing":"Costura y acabado ajustado",
+"Your cover is being sewn and fitted for a 6ft table.":"Tu mantel se está cosiendo y ajustando para una mesa de 6 pies.",
+"Cover quality check":"Control de calidad del mantel",
+"Designing your banner":"Diseñando tu banner",
+"Banner proof sent":"Prueba de lonas enviada",
+"Banner in production queue":"Banner en fila de producción",
+"Your retractable banner is in the production queue.":"Tu banner retráctil está en la fila de producción.",
+"Printing your banner":"Imprimiendo tu banner",
+"Your banner graphic is being printed in full color.":"El gráfico de tu banner se está imprimiendo a todo color.",
+"Mounting on retractable stand":"Montaje en base retráctil",
+"Your banner is being mounted and tensioned on its retractable stand.":"Tu banner se está montando y tensando en su base retráctil.",
+"Banner & stand check":"Revisión de banner y base",
+"Designing your banners":"Diseñando tus lonas",
+"Banners in production queue":"Lonas en fila de producción",
+"Your vinyl banners are in the production queue.":"Tus lonas de vinil están en la fila de producción.",
+"Large-format printing":"Impresión de gran formato",
+"Your banners are being large-format printed on gloss vinyl.":"Tus lonas se están imprimiendo en gran formato sobre vinil brillante.",
+"Hemming & grommets":"Dobladillo y ojillos",
+"Your banners are being hemmed and fitted with grommets for hanging.":"Tus lonas se están dobladillando y se les están poniendo ojillos para colgar.",
+"Banner quality check":"Control de calidad de lonas",
+"Designing your yard signs":"Diseñando tus letreros de jardín",
+"Signs in print batch":"Letreros en lote de impresión",
+"Your yard signs are batched and in position for printing.":"Tus letreros de jardín están en lote y en posición para imprimir.",
+"Printing your yard signs":"Imprimiendo tus letreros de jardín",
+"Your yard signs are being printed double-sided in full color.":"Tus letreros de jardín se están imprimiendo por ambos lados a todo color.",
+"Cutting & stakes packed":"Corte y estacas empacadas",
+"Your signs are being cut to size and packed with their metal stakes.":"Tus letreros se están cortando a medida y empacando con sus estacas de metal.",
+"Designing your magnets":"Diseñando tus imanes",
+"Magnet proof sent":"Prueba de imán enviada",
+"Magnets in print batch":"Imanes en lote de impresión",
+"Your vehicle magnets are batched and in position for printing.":"Tus imanes para vehículo están en lote y en posición para imprimir.",
+"Printing your magnets":"Imprimiendo tus imanes",
+"Your magnets are being printed in full color on thick 30mil stock.":"Tus imanes se están imprimiendo a todo color en material grueso de 30mil.",
+"Cutting to size":"Corte a medida",
+"Your magnets are being cut to size and finished.":"Tus imanes se están cortando a medida y terminando.",
+"Magnet quality check":"Control de calidad de imanes",
+"Designing your bundle":"Diseñando tu paquete",
+"Bundle proofs sent":"Pruebas del paquete enviadas",
+"Bundle in production queue":"Paquete en fila de producción",
+"Your flyers, yard signs, cards and door hangers are queued for production.":"Tus volantes, letreros, tarjetas y colgadores están en fila de producción.",
+"Printing flyers, cards & signs":"Imprimiendo volantes, tarjetas y letreros",
+"Your bundle pieces are on the press — flyers, cards, signs and hangers.":"Las piezas de tu paquete están en la imprenta — volantes, tarjetas, letreros y colgadores.",
+"Die cutting & finishing bundle":"Troquelado y acabado del paquete",
+"Your door hangers are being die cut and the rest of the bundle finished.":"Tus colgadores se están troquelando y el resto del paquete se está terminando.",
+"Bundle quality check":"Control de calidad del paquete",
+"Bundle shipped":"Paquete enviado",
+"Designing logo concepts":"Diseñando conceptos de logo",
+"Nathan is designing your custom logo concepts — no templates, no AI.":"Nathan está diseñando los conceptos de tu logo personalizado — sin plantillas, sin IA.",
+"Logo concepts sent":"Conceptos de logo enviados",
+"Your logo concepts are ready — check your email and pick your favorite.":"Tus conceptos de logo están listos — revisa tu correo y elige tu favorito.",
+"Concept approved":"Concepto aprobado",
+"Concept approved — now we refine it into your final logo.":"Concepto aprobado — ahora lo refinamos hasta tu logo final.",
+"Final artwork preparation":"Preparación del arte final",
+"Your approved concept is being prepared as final artwork.":"Tu concepto aprobado se está preparando como arte final.",
+"Revisions & polish":"Revisiones y pulido",
+"Your logo is in revisions and final polish.":"Tu logo está en revisiones y pulido final.",
+"Exporting final files":"Exportando archivos finales",
+"Your final logo files are being exported (PNG, JPG and print files).":"Tus archivos finales de logo se están exportando (PNG, JPG y archivos de impresión).",
+"Final file check":"Revisión final de archivos",
+"We check every file before sending your logo pack.":"Revisamos cada archivo antes de enviar tu paquete de logo.",
+"Files sent":"Archivos enviados",
+"Your logo files have been sent — check your email.":"Tus archivos de logo fueron enviados — revisa tu correo.",
+"Delivered — check your inbox":"Entregado — revisa tu correo",
+"Delivered. Your logo pack is in your inbox — enjoy!":"Entregado. Tu paquete de logo está en tu correo — ¡disfrútalo!",
+"Your proof is ready — check your email and approve it so production can start.":"Tu prueba está lista — revisa tu correo y apruébala para que empiece la producción.",
+"Proof approved — your job is cleared for production.":"Prueba aprobada — tu trabajo está listo para producción.",
+"Your job is batched and in position in the production queue.":"Tu trabajo está en lote y en posición en la fila de producción.",
+"Your job is being cut to size and finished.":"Tu trabajo se está cortando a medida y terminando.",
+"We inspect every piece before it ships.":"Inspeccionamos cada pieza antes del envío.",
+"Your door hangers are being die cut to shape.":"Tus colgadores de puerta se están troquelando a su forma.",
 /* ---- tracking ---- */
 "We've got your order and it's in the studio queue.":"Recibimos tu pedido y está en la fila del estudio.",
 "Nathan is designing your artwork / prepping files.":"Nathan está diseñando tu arte / preparando los archivos.",
@@ -3023,8 +3126,8 @@ function invoiceHTML(o){
 <style>
   *{box-sizing:border-box} body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#eef2ff;background:#04060d;background-image:radial-gradient(700px 380px at 15% -40px,rgba(28,77,255,.22),transparent 70%),radial-gradient(640px 360px at 95% 10%,rgba(255,47,156,.14),transparent 70%);padding:24px 12px 40px}
   .inv{max-width:680px;margin:0 auto;background:rgba(9,14,32,.92);border:1px solid rgba(77,157,255,.28);border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
-  .inv-band{background:#000;padding:20px 26px 16px;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#1c4dff,#ff2f9c) 1}
-  .inv-band img{width:210px;max-width:70%;height:auto;display:block}
+  .inv-band{background:#000;padding:24px 26px;text-align:center;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#1c4dff,#ff2f9c) 1}
+  .inv-band img{width:300px;max-width:80%;height:auto;display:block;margin:0 auto}
   .inv-band .tag{font-size:11px;letter-spacing:3px;color:#9db4e8;margin-top:8px;font-weight:700}
   .inv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:22px 26px 6px}
   .inv-head h1{margin:0;font-size:30px;letter-spacing:3px;color:#fff}
@@ -3032,7 +3135,7 @@ function invoiceHTML(o){
   .paid-pill{display:inline-block;padding:7px 16px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1px;color:#fff;background:linear-gradient(90deg,#1c4dff,#ff2f9c)}
   .inv-body{padding:16px 26px 24px}
   .inv-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:10px 0 20px}
-  .inv-card{background:rgba(15,24,48,.72);border:1px solid rgba(77,157,255,.18);border-radius:16px;padding:15px 17px;font-size:14px;line-height:1.65;color:#dbe4ff}
+  .inv-card{background:rgba(15,24,48,.72);border:1px solid rgba(77,157,255,.18);border-radius:16px;padding:15px 17px;font-size:14px;line-height:1.65;color:#c6d4f5}
   .inv-card h3{margin:0 0 6px;font-size:11px;letter-spacing:2px;color:#4d9dff;text-transform:uppercase}
   table{width:100%;border-collapse:collapse;font-size:14.5px}
   th{text-align:left;font-size:11px;letter-spacing:2px;color:#4d9dff;text-transform:uppercase;padding:10px 0;border-bottom:1px solid rgba(77,157,255,.35)}
@@ -3047,7 +3150,7 @@ function invoiceHTML(o){
 </style></head><body>
 <div class="printbar"><button onclick="window.print()">${t("Print / Save PDF")}</button></div>
 <div class="inv">
-  <div class="inv-band"><img decoding="async" src="https://visualetdesigns.com/logo.png" alt="Visualet Designs" onerror="this.style.display='none'"><div class="tag">${t("DESIGN • PRINT • BRANDING")}</div></div>
+  <div class="inv-band"><img decoding="async" src="https://visualetdesigns.com/assets/logo-promo.png" alt="Visualet Designs" onerror="this.style.display='none'"></div>
   <div class="inv-head"><div><h1>${t("INVOICE")}</h1><p>${tt("Order {num}",{num:esc(o.number)})}${dateStr?`<br>${esc(dateStr)}`:""}</p></div>
   <span class="paid-pill">${dep?t("DEPOSIT PAID"):t("PAID IN FULL")}</span></div>
   <div class="inv-body">
@@ -3063,7 +3166,7 @@ function invoiceHTML(o){
     ${dep?`<tr class="tot"><td>${t("Paid today (deposit)")}</td><td style="text-align:right" class="paid">${money(o.dueToday||0)}</td></tr><tr class="tot"><td>${t("Balance due before production")}</td><td style="text-align:right">${money(o.balanceDue)}</td></tr>`:`<tr class="tot"><td>${t("Paid today")}</td><td style="text-align:right" class="paid">${money(o.dueToday||o.total)}</td></tr>`}
     </table>
   </div>
-  <div class="inv-foot">${tt("Thank you for your order — Visualet Designs • visualetdesigns.com • Call or text 951-806-1586<br>Track your order anytime at visualetdesigns.com with order number {num}.",{num:esc(o.number)})}</div>
+  <div class="inv-foot">${tt("Thank you for your order — Visualet Designs • visualetdesigns.com • Call or text 951-806-1586<br>Track your order anytime at visualetdesigns.com with order number {num}.",{num:esc(o.number)})}<br><a href="${vdTrackUrl(o.number,o.email)}" style="color:#4d9dff;font-weight:700;text-decoration:none">${t("Track Your Order")} &#8594;</a></div>
 </div>
 <script>setTimeout(function(){try{window.print()}catch(e){}},500);<\/script>
 </body></html>`;
@@ -3225,7 +3328,7 @@ function renderCheckout(){
     const o=coData.order, pm=o.paymentMethodKey;
     if(coData.confirmed&&o&&o.paid){
       box.innerHTML=confirmHTML(o);
-      const oct=$("#ocTrack");if(oct)oct.onclick=()=>{closeAll();document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
+      const oct=$("#ocTrack");if(oct)oct.onclick=()=>{closeAll();if(window.vdGoToSection)vdGoToSection("#track");else document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
       const oci=$("#ocInvoice");if(oci)oci.onclick=()=>downloadInvoice(o);
       $$("#coBody [data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
       return;
@@ -3240,7 +3343,7 @@ function renderCheckout(){
       <p>${t("Your card was accepted, but we couldn't confirm it on our side yet — please don't pay again. We'll verify it and email your receipt.")}</p>
       <div class="pay-panel"><h3 style="justify-content:flex-start">${payIcon("i-check","lt")}${t("What happens next")}</h3><p>${tt("We verify every payment with Stripe before production. Once yours is verified — usually within a few minutes — your confirmation email goes out and your job enters the studio queue. Questions? Text us at <b>951-806-1586</b> with your order number <b>{num}</b>.",{num:esc(o.number)})}</p></div>
       <div class="co-nav" style="justify-content:center"><button class="btn solid" id="goTrack">${t("Track My Order")}</button><button class="btn ghost" data-close="coModal">${t("Continue Shopping")}</button></div></div>`;
-      $("#goTrack").onclick=()=>{closeAll();document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
+      $("#goTrack").onclick=()=>{closeAll();if(window.vdGoToSection)vdGoToSection("#track");else document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
       $$("#coBody [data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
       return;
     }
@@ -3289,10 +3392,10 @@ function renderCheckout(){
     <div class="co-nav" style="justify-content:center"><button class="btn solid" id="goTrack">${t("Track My Order")}</button><button class="btn ghost" data-close="coModal">${t("Continue Shopping")}</button></div></div>`;
     const cz=$("#copyZ"); if(cz) cz.onclick=()=>copyText(paySettings.zelle_number,t("Zelle number copied"));
     const sr=$("#stripeRetry"); if(sr) sr.onclick=()=>{sr.style.display="none";mountStripeForm(true)};
-    const gt=$("#goTrack"); if(gt) gt.onclick=()=>{closeAll();document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
+    const gt=$("#goTrack"); if(gt) gt.onclick=()=>{closeAll();if(window.vdGoToSection)vdGoToSection("#track");else document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
     if(isStripe&&!o.paid&&o.number) mountStripeForm();
   }
-  $$("#coBody [data-close]").forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+  $$("#coBody [data-close]").forEach(b=>b.onclick=()=>{if(coStep===1){closeModal("coModal");openCart()}else closeModal(b.dataset.close)}); /* v9.7.64: step-1 "Back to Cart" only closed checkout and dumped the customer back on the page — it now reopens the cart drawer as labelled */
 }
 /* v9.6.3: button loading state — spinner + staged label so a slow save never
    looks frozen; the button stays bright (not dimmed) while working */
@@ -3310,48 +3413,78 @@ function resetPlacing(btn){
    confirmation) rendered client-side and carried on the order payload
    as alertHtml/confirmationHtml so the backend can send them verbatim.
    Logo locked in a black band so it stays visible in light/dark mode. */
+/* v9.7.56: canonical track deep link — portal prefilled + auto-lookup */
+function vdTrackUrl(number,email){
+  return "https://visualetdesigns.com/#track/"+encodeURIComponent(String(number||"").trim())+
+    (email?"?email="+encodeURIComponent(String(email).trim().toLowerCase()):"");
+}
+/* v9.7.64: alert/confirmation templates unified to the canonical email spec (EMAIL-AUDIT-v3: 600px card, deep-magenta #d81b7a text gradients / #ff4fa8 bars, full-bleed gold band, 17x46 button + Outlook VML, preheader) — matches CRM + backend renderers. */
 function vdOrderEmailHtml(o,kind){
   const alert=kind==="alert";
   const items=(o.items||[]).map(it=>{
     const rung=ordRungStr(it), opts=it.optionsText||ordOptsStr(it).replace(/^, /,"");
     const detail=[rung?"Quantity: "+rung:"",opts,it.qty+" set(s)"].filter(Boolean).join(" • ");
-    return `<tr><td style="padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#ffffff !important;"><b>${esc(it.name)}</b><div style="font-size:13px;color:#9db4e8;margin-top:3px;">${esc(detail)}</div></td><td align="right" style="padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#ffffff !important;white-space:nowrap;">${money(it.line)}</td></tr>`;
+    return `<tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#ffffff !important;"><b>${esc(it.name)}</b><div style="font-size:13px;color:#9fb0d8 !important;margin-top:3px;">${esc(detail)}</div></td><td align="right" bgcolor="#0a0f22" style="background-color:#0a0f22;padding:12px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#ffffff !important;white-space:nowrap;">${money(it.line)}</td></tr>`;
   }).join("");
   const paid=o.paid||o.dueToday>0;
-  const pill=paid?`<span style="display:inline-block;padding:7px 16px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;color:#ffffff;background:linear-gradient(90deg,#1c4dff,#ff2f9c);">${o.balanceDue>0?"DEPOSIT PAID":"PAID"}</span>`:`<span style="display:inline-block;padding:7px 16px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;color:#ffcf7d;border:1.5px solid #ffcf7d;">AWAITING PAYMENT</span>`;
+  const pill=paid?`<span style="display:inline-block;padding:7px 16px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;color:#ffffff !important;background-color:#1c4dff;background:linear-gradient(90deg,#1c4dff,#d81b7a);">${o.balanceDue>0?"DEPOSIT PAID":"PAID"}</span>`:`<span style="display:inline-block;padding:7px 16px;border-radius:999px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:800;letter-spacing:1px;color:#ffcf7d !important;background-color:#0a0f22;border:1.5px solid #ffcf7d;">AWAITING PAYMENT</span>`;
   const ship=o.shipAddress||o.addr||"";
-  const row=(k,v)=>v?`<tr><td style="padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#4d9dff !important;white-space:nowrap;">${k}</td><td style="padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#ffffff !important;">${v}</td></tr>`:"";
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head>
-<body style="margin:0;padding:24px 12px;background:#04060d;">
-<div style="max-width:640px;margin:0 auto;background:#070b16;border:1px solid rgba(77,157,255,.28);border-radius:20px;overflow:hidden;">
-<div style="background:#000000;padding:20px 26px 16px;border-bottom:3px solid #ff2f9c;">
-<img src="https://visualetdesigns.com/logo.png" alt="Visualet Designs" width="210" style="display:block;width:210px;max-width:70%;height:auto;border:0;">
-<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;color:#9db4e8;margin-top:8px;">DESIGN • PRINT • BRANDING</div></div>
-<div style="padding:24px 26px 8px;">
-<div style="font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:800;color:#ffffff !important;">${alert?"New website order!":"Thank you — your order is confirmed!"}</div>
-<div style="margin:12px 0 4px;">${pill} <span style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#c6d4f5 !important;">Order ${esc(o.number)}</span></div>
-</div>
-<div style="padding:14px 26px 24px;">
-<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid rgba(77,157,255,.22);border-radius:14px;overflow:hidden;margin-bottom:16px;">
+  const row=(k,v)=>v?`<tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#9fb0d8 !important;white-space:nowrap;">${k}</td><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:9px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#ffffff !important;">${v}</td></tr>`:"";
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><style>:root{color-scheme:dark;supported-color-schemes:dark;}@media (prefers-color-scheme: dark){body,.vd-outer{background-color:#04060d !important;}.vd-card{background-color:#0a0f22 !important;}.vd-logo{background-color:#000000 !important;}}[data-ogsc] .vd-card,[data-ogsb] .vd-card{background-color:#0a0f22 !important;}[data-ogsc] .vd-logo,[data-ogsb] .vd-logo{background-color:#000000 !important;}@media only screen and (max-width:480px){.vd-pad{padding-left:20px !important;padding-right:20px !important;}.vd-btn-tbl{width:100% !important;}.vd-btn-tbl a{display:block !important;padding-left:10px !important;padding-right:10px !important;text-align:center !important;white-space:nowrap !important;}}</style></head>
+<body class="vd-outer" bgcolor="#04060d" style="margin:0;padding:0;background-color:#04060d;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">${esc((alert?"New website order ":"Order ")+(o.number||"")+(alert?"":" confirmed")+" — Visualet Designs")}&zwnj;&nbsp;&#8199;&shy;&zwnj;&nbsp;&#8199;&shy;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="vd-outer" bgcolor="#04060d" style="background-color:#04060d;"><tr><td align="center" class="vd-outer" bgcolor="#04060d" style="padding:24px 12px;background-color:#04060d;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="vd-card" bgcolor="#0a0f22" style="max-width:600px;width:100%;background-color:#0a0f22;border:1px solid #294a9b;border-radius:20px;overflow:hidden;">
+<tr><td bgcolor="#1c4dff" style="height:5px;line-height:5px;font-size:0;background-color:#1c4dff;background:linear-gradient(90deg,#1c4dff,#ff4fa8);">&nbsp;</td></tr>
+<tr><td align="center" class="vd-logo" bgcolor="#000000" style="padding:0;background-color:#000000;font-size:0;line-height:0;">
+<img src="https://visualetdesigns.com/assets/email-header.png" alt="VISUALET DESIGNS — DESIGN PRINT BRANDING" width="600" style="display:block;width:100%;max-width:600px;height:auto;margin:0 auto;border:0;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:800;letter-spacing:2px;color:#ffffff;">
+</td></tr>
+<tr><td align="center" bgcolor="#f5b921" style="padding:14px 20px;text-align:center;background-color:#f5b921;background:linear-gradient(90deg,#f59e0b,#f5c542,#f59e0b);font-family:Arial,Helvetica,sans-serif;"><div style="font-size:11px;font-weight:800;letter-spacing:3px;color:#3a2600 !important;">&#9889; FAST TURNAROUND &#9889;</div><div style="font-size:22px;font-weight:800;letter-spacing:1px;color:#1a1200 !important;margin-top:2px;">3-5 BUSINESS DAYS</div><div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#3a2600 !important;">PRINTED &amp; SHIPPED</div></td></tr>
+<tr><td class="vd-pad" bgcolor="#0a0f22" style="padding:24px 26px 8px;background-color:#0a0f22;">
+${alert?"":`<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;color:#ffffff !important;margin-bottom:10px;">Hello ${esc(o.name)},</div>`}<div style="font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:800;color:#ffffff !important;">${alert?"New website order!":"Thank you — your order is confirmed!"}</div>
+<div style="margin:12px 0 4px;">${pill} <span style="font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;color:#dbe4ff !important;">Order ${esc(o.number)}</span></div>
+</td></tr>
+<tr><td class="vd-pad" bgcolor="#0a0f22" style="padding:14px 26px 24px;background-color:#0a0f22;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0f22" style="background-color:#0a0f22;border:1px solid #294a9b;border-radius:14px;overflow:hidden;margin-bottom:16px;">
 ${row("CUSTOMER",esc(o.name)+(o.co?" — "+esc(o.co):""))}
 ${row("EMAIL",esc(o.email))}
 ${row("PHONE",esc(o.phone))}
-${row("SHIP TO",esc(o.name)+(ship?"<br>"+esc(ship):""))}
+${ship?row("SHIP TO",esc(o.name)+"<br>"+esc(ship)):""}
 ${row("PAYMENT",esc(o.paymentMethod||""))}
+${row("TURNAROUND",esc(o.turnaround||"3-5 Business Days"))}
 ${o.notes?row("NOTES",esc(o.notes)):""}
 ${o.design?row("DESIGN","Customer requested design help — send a proof for approval."):""}
 </table>
-<table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid rgba(77,157,255,.22);border-radius:14px;overflow:hidden;">
-<tr><td style="padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#4d9dff !important;">ITEMS</td><td align="right" style="padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#4d9dff !important;">AMOUNT</td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0f22" style="background-color:#0a0f22;border:1px solid #294a9b;border-radius:14px;overflow:hidden;">
+<tr bgcolor="#141f3d"><td bgcolor="#141f3d" style="background-color:#141f3d;padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#9fb0d8 !important;">ITEMS</td><td align="right" bgcolor="#141f3d" style="background-color:#141f3d;padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#9fb0d8 !important;">AMOUNT</td></tr>
 ${items}
-${o.promoCode&&o.promoDiscount>0?`<tr><td style="padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#7dffb0 !important;">Promo ${esc(o.promoCode)}</td><td align="right" style="padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#7dffb0 !important;">−${money(o.promoDiscount)}</td></tr>`:""}
-<tr><td style="padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;color:#ffffff !important;border-top:2px solid #1c4dff;">ORDER TOTAL</td><td align="right" style="padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:800;color:#ffffff !important;border-top:2px solid #1c4dff;">${money(o.total)}</td></tr>
-${o.balanceDue>0?`<tr><td style="padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#c6d4f5 !important;">Paid today (deposit)</td><td align="right" style="padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#7dffb0 !important;">${money(o.dueToday||0)}</td></tr><tr><td style="padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#c6d4f5 !important;">Balance due before production</td><td align="right" style="padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#ffffff !important;">${money(o.balanceDue)}</td></tr>`:""}
+${o.promoCode&&o.promoDiscount>0?`<tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#7dffb0 !important;">Promo ${esc(o.promoCode)}</td><td align="right" bgcolor="#0a0f22" style="background-color:#0a0f22;padding:10px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#7dffb0 !important;">−${money(o.promoDiscount)}</td></tr>`:""}
+<tr bgcolor="#141f3d"><td bgcolor="#141f3d" style="background-color:#141f3d;padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;color:#ffffff !important;border-top:2px solid #1c4dff;">ORDER TOTAL</td><td align="right" bgcolor="#141f3d" style="background-color:#141f3d;padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:800;color:#ffffff !important;border-top:2px solid #1c4dff;">${money(o.total)}</td></tr>
+${o.balanceDue>0?`<tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#dbe4ff !important;">Paid today (deposit)</td><td align="right" bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#7dffb0 !important;">${money(o.dueToday||0)}</td></tr><tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#dbe4ff !important;">Balance due before production</td><td align="right" bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#ffffff !important;">${money(o.balanceDue)}</td></tr>`:""}
 </table>
-<p style="font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.7;color:#9db4e8 !important;margin:18px 0 0;">${alert?"Open the CRM to import this order — shipping address, items, and quantity are in the WebsiteOrders sheet and this email.":"We prepare your artwork and send a proof for approval — nothing prints until you approve. Questions? Call or text 951-806-1586 with your order number."}</p>
-</div>
-<div style="padding:16px 26px;background:#000000;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#9db4e8 !important;text-align:center;">Visualet Designs • Upland, California • visualetdesigns.com • 951-806-1586</div>
-</div></body></html>`;
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0f22" style="background-color:#0a0f22;"><tr><td align="center" bgcolor="#0a0f22" style="padding:22px 0 4px;background-color:#0a0f22;text-align:center;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(vdTrackUrl(o.number,o.email))}" style="height:56px;v-text-anchor:middle;width:340px;" arcsize="50%" stroke="f" fillcolor="#1c4dff"><v:textbox inset="0,0,0,0"><center style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;">${alert?"Track This Order":"Track Your Order"} &#8594;</center></v:textbox></v:roundrect><![endif]--><!--[if !mso]><!--><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="vd-btn-tbl" bgcolor="#1c4dff" style="margin:0 auto;background-color:#1c4dff;border-radius:999px;"><tr><td align="center" bgcolor="#1c4dff" style="border-radius:999px;background-color:#1c4dff;background:linear-gradient(135deg,#1c4dff,#d81b7a);"><a href="${esc(vdTrackUrl(o.number,o.email))}" style="display:inline-block;padding:17px 46px;border-radius:999px;background-color:#1c4dff;background:linear-gradient(135deg,#1c4dff,#d81b7a);color:#ffffff !important;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:16px;letter-spacing:.5px;white-space:nowrap;text-align:center;">${alert?"Track This Order":"Track Your Order"} &nbsp;&#8594;</a></td></tr></table><!--<![endif]--></td></tr></table>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.7;color:#9fb0d8 !important;margin:18px 0 0;">${alert?"Open the CRM to import this order — shipping address, items, and quantity are in the WebsiteOrders sheet and this email.":"We prepare your artwork and send a proof for approval — nothing prints until you approve. Questions? Call or text 951-806-1586 with your order number."}</p>
+</td></tr>
+<tr><td align="center" bgcolor="#000000" style="padding:20px 26px;text-align:center;background-color:#000000;border-top:3px solid #ff4fa8;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#9fb0d8 !important;"><img src="https://visualetdesigns.com/assets/logo-promo.png" alt="Visualet Designs" width="180" style="display:block;width:180px;max-width:60%;height:auto;margin:0 auto 8px auto;border:0;">Visualet Designs &bull; Upland, California &bull; visualetdesigns.com &bull; 951-806-1586<br>visualetdesigns@gmail.com<br><span style="color:#9fb0d8 !important;">DESIGN &bull; PRINT &bull; BRANDING</span></td></tr>
+<tr><td bgcolor="#ff4fa8" style="height:5px;line-height:5px;font-size:0;background-color:#ff4fa8;background:linear-gradient(90deg,#ff4fa8,#1c4dff);">&nbsp;</td></tr>
+</table></td></tr></table></body></html>`;
+}
+function vdOrderEmailText(o,kind){
+  const alert=kind==="alert",ship=o.shipAddress||o.addr||"";
+  const L=["Visualet Designs — "+(alert?"New Website Order":"Order Confirmation"),""];
+  if(!alert)L.push("Hello "+(o.name||"")+",","Thank you — your order is confirmed!","");
+  L.push("Order: "+(o.number||""),"Customer: "+(o.name||"")+(o.co?" — "+o.co:""),"Email: "+(o.email||""),"Phone: "+(o.phone||""));
+  if(ship)L.push("Ship to: "+(o.name||"")+", "+ship);
+  if(o.paymentMethod)L.push("Payment: "+o.paymentMethod);
+  L.push("Turnaround: "+(o.turnaround||"3-5 Business Days"),"","Items:");
+  (o.items||[]).forEach(it=>{const rung=ordRungStr(it),opts=it.optionsText||ordOptsStr(it).replace(/^, /,"");
+    L.push("- "+it.name+(rung?" — Quantity: "+rung:"")+(opts?" ("+opts+")":"")+" — "+it.qty+" set(s) — "+money(it.line));});
+  if(o.promoCode&&o.promoDiscount>0)L.push("","Promo "+o.promoCode+": -"+money(o.promoDiscount));
+  L.push("","Order total: "+money(o.total));
+  if(o.balanceDue>0){L.push("Paid today (deposit): "+money(o.dueToday||0));L.push("Balance due before production: "+money(o.balanceDue));}
+  if(o.notes)L.push("","Notes: "+o.notes);
+  L.push("","Track your order: "+vdTrackUrl(o.number,o.email),"","Questions? Call or text 951-806-1586.","Visualet Designs, Upland, California — visualetdesigns.com");
+  return L.join("\n");
 }
 async function placeOrder(){
   /* v9.4.7: design-image acknowledgment is mandatory for every order */
@@ -3383,7 +3516,7 @@ async function placeOrder(){
     order.notes=((order.notes||"")+" [Promo "+pcOrder.code+": −"+money(pcOrder.discountCents/100)+" on "+promoScopeLabel(pcOrder.promo)+"]").trim();
   }
   /* v9.7.55: branded dark emails ride on the payload for the backend */
-  try{order.alertHtml=vdOrderEmailHtml(order,"alert");order.confirmationHtml=vdOrderEmailHtml(order,"confirmation");}catch(e){}
+  try{order.alertHtml=vdOrderEmailHtml(order,"alert");order.confirmationHtml=vdOrderEmailHtml(order,"confirmation");order.alertText=vdOrderEmailText(order,"alert");order.confirmationText=vdOrderEmailText(order,"confirmation");}catch(e){}
   // try backend
   const backend=load(LS.backend,DEFAULT_BACKEND);
   let backendOk=false, artOk=true, orderError="", timedOut=false;
@@ -3437,17 +3570,82 @@ async function placeOrder(){
 </script>
 <script>
 /* ================= TRACK ORDER ================= */
+/* v9.7.61: production stages — keys mirror CRM Orders column T.
+   order.stage/productType ride the backend track response; when
+   absent (old backend, local-only order) the stage derives from
+   the coarse status and the finishing label from the items text. */
+const VD_STAGES=[
+    {key:"received",label:"Order received",desc:"We've got your order and it's in the studio queue."},
+    {key:"design",label:"In design",desc:"Nathan is designing your artwork / prepping files."},
+    {key:"proof_sent",label:"Proof sent",desc:"Your proof is ready — check your email and approve it so production can start."},
+    {key:"proof_approved",label:"Proof approved",desc:"Proof approved — your job is cleared for production."},
+    {key:"batch",label:"Batch positioned",desc:"Your job is batched and in position in the production queue."},
+    {key:"printing",label:"Printing",desc:"Your job is on the press."},
+    {key:"finishing",label:"Cutting & finishing",desc:"Your job is being cut to size and finished."},
+    {key:"quality",label:"Quality check",desc:"We inspect every piece before it ships."},
+    {key:"shipped",label:"Shipped",desc:"Your order left the studio — on its way!"},
+    {key:"delivered",label:"Delivered",desc:"Delivered. Enjoy!"}
+  ];
+function vdStageKey(o){
+  const raw=String((o&&o.stage)||"").trim().toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+  const syn={order_received:"received",processing:"received",in_design:"design",designing:"design",proof:"proof_sent",approved:"proof_approved",batch_positioned:"batch",batch_in_position:"batch",in_production_queue:"batch",production_queue:"batch",queued:"batch",print:"printing",on_press:"printing",die_cutting:"finishing",die_cut:"finishing",cutting:"finishing",cutting_and_finishing:"finishing",quality_check:"quality",qc:"quality"};
+  const key=syn[raw]||raw;
+  if(VD_STAGES.some(s=>s.key===key)) return key;
+  const st=String((o&&o.status)||"").toLowerCase();
+  if(/\bdelivered\b/.test(st)) return "delivered";
+  if(/\bshipped\b|out for delivery/.test(st)) return "shipped";
+  if(/proof.*approv/.test(st)) return "proof_approved";
+  if(/proof/.test(st)) return "proof_sent";
+  if(/production|printing|press/.test(st)) return "batch";
+  if(/design/.test(st)) return "design";
+  return "received";
+}
+const VD_STAGE_WORDING={"business_cards": {"design": {"label": "Designing your cards"}, "proof_sent": {"label": "Card proof sent"}, "batch": {"label": "Cards in print batch", "desc": "Your cards are batched and in position on the press sheet."}, "printing": {"label": "Printing your cards", "desc": "Your business cards are on the press, full color both sides."}, "finishing": {"label": "Cutting & finishing", "desc": "Your cards are being trimmed to size and finished."}, "quality": {"label": "Card quality check"}}, "rounded_cards": {"design": {"label": "Designing your cards"}, "proof_sent": {"label": "Card proof sent"}, "batch": {"label": "Cards in print batch", "desc": "Your cards are batched and in position on the press sheet."}, "printing": {"label": "Printing your rounded cards", "desc": "Your rounded-corner cards are on the press, full color both sides."}, "finishing": {"label": "Cutting & rounding corners", "desc": "Cards are cut to size first, then each corner is rounded and finished."}, "quality": {"label": "Card quality check"}}, "door_hangers": {"design": {"label": "Designing your door hangers"}, "proof_sent": {"label": "Door hanger proof sent"}, "batch": {"label": "Hangers in print batch", "desc": "Your door hangers are batched and in position on the press sheet."}, "printing": {"label": "Printing your door hangers", "desc": "Your door hangers are on the press, full color front and back."}, "finishing": {"label": "Die cutting", "desc": "Your door hangers are being die cut to shape, hanger hole included."}, "quality": {"label": "Hanger quality check"}}, "canopy": {"design": {"label": "Designing your canopy"}, "proof_sent": {"label": "Canopy proof sent"}, "batch": {"label": "Fabric & frame preparation", "desc": "Your canopy fabric and frame are being prepared for production."}, "printing": {"label": "Dye-sublimation printing", "desc": "Your canopy fabric is being dye-sublimation printed in full color."}, "finishing": {"label": "Sewing & finishing", "desc": "Your canopy top is being sewn and finished, ready to fit over the frame."}, "quality": {"label": "Frame packed & final check", "desc": "Final check done — your frame and printed top are packed together."}, "shipped": {"label": "Canopy shipped", "desc": "Your canopy frame and top are on their way!"}, "delivered": {"label": "Ready to assemble", "desc": "Delivered! You assemble the canopy — follow the setup instructions in the box to pop up the frame and fit the top."}}, "aframe": {"design": {"label": "Designing your A-frame signs"}, "proof_sent": {"label": "Sign proof sent"}, "batch": {"label": "Signs in production queue", "desc": "Your A-frame sign panels are in the production queue."}, "printing": {"label": "UV printing your signs", "desc": "Your sign panels are being UV printed, double-sided."}, "finishing": {"label": "Mounting in A-frame", "desc": "Your panels are being mounted into the A-frame."}, "quality": {"label": "Sign quality check"}}, "table_cover": {"design": {"label": "Designing your table cover"}, "proof_sent": {"label": "Table cover proof sent"}, "batch": {"label": "Fabric in production queue", "desc": "Your table cover fabric is in the production queue."}, "printing": {"label": "Dye-sublimation printing", "desc": "Your table cover is being dye-sublimation printed in full color."}, "finishing": {"label": "Sewing & fitted finishing", "desc": "Your cover is being sewn and fitted for a 6ft table."}, "quality": {"label": "Cover quality check"}}, "retractable": {"design": {"label": "Designing your banner"}, "proof_sent": {"label": "Banner proof sent"}, "batch": {"label": "Banner in production queue", "desc": "Your retractable banner is in the production queue."}, "printing": {"label": "Printing your banner", "desc": "Your banner graphic is being printed in full color."}, "finishing": {"label": "Mounting on retractable stand", "desc": "Your banner is being mounted and tensioned on its retractable stand."}, "quality": {"label": "Banner & stand check"}}, "vinyl_banner": {"design": {"label": "Designing your banners"}, "proof_sent": {"label": "Banner proof sent"}, "batch": {"label": "Banners in production queue", "desc": "Your vinyl banners are in the production queue."}, "printing": {"label": "Large-format printing", "desc": "Your banners are being large-format printed on gloss vinyl."}, "finishing": {"label": "Hemming & grommets", "desc": "Your banners are being hemmed and fitted with grommets for hanging."}, "quality": {"label": "Banner quality check"}}, "yard_signs": {"design": {"label": "Designing your yard signs"}, "proof_sent": {"label": "Sign proof sent"}, "batch": {"label": "Signs in print batch", "desc": "Your yard signs are batched and in position for printing."}, "printing": {"label": "Printing your yard signs", "desc": "Your yard signs are being printed double-sided in full color."}, "finishing": {"label": "Cutting & stakes packed", "desc": "Your signs are being cut to size and packed with their metal stakes."}, "quality": {"label": "Sign quality check"}}, "vehicle_magnets": {"design": {"label": "Designing your magnets"}, "proof_sent": {"label": "Magnet proof sent"}, "batch": {"label": "Magnets in print batch", "desc": "Your vehicle magnets are batched and in position for printing."}, "printing": {"label": "Printing your magnets", "desc": "Your magnets are being printed in full color on thick 30mil stock."}, "finishing": {"label": "Cutting to size", "desc": "Your magnets are being cut to size and finished."}, "quality": {"label": "Magnet quality check"}}, "roofing_bundle": {"design": {"label": "Designing your bundle"}, "proof_sent": {"label": "Bundle proofs sent"}, "batch": {"label": "Bundle in production queue", "desc": "Your flyers, yard signs, cards and door hangers are queued for production."}, "printing": {"label": "Printing flyers, cards & signs", "desc": "Your bundle pieces are on the press — flyers, cards, signs and hangers."}, "finishing": {"label": "Die cutting & finishing bundle", "desc": "Your door hangers are being die cut and the rest of the bundle finished."}, "quality": {"label": "Bundle quality check"}, "shipped": {"label": "Bundle shipped"}}, "logo_design": {"design": {"label": "Designing logo concepts", "desc": "Nathan is designing your custom logo concepts — no templates, no AI."}, "proof_sent": {"label": "Logo concepts sent", "desc": "Your logo concepts are ready — check your email and pick your favorite."}, "proof_approved": {"label": "Concept approved", "desc": "Concept approved — now we refine it into your final logo."}, "batch": {"label": "Final artwork preparation", "desc": "Your approved concept is being prepared as final artwork."}, "printing": {"label": "Revisions & polish", "desc": "Your logo is in revisions and final polish."}, "finishing": {"label": "Exporting final files", "desc": "Your final logo files are being exported (PNG, JPG and print files)."}, "quality": {"label": "Final file check", "desc": "We check every file before sending your logo pack."}, "shipped": {"label": "Files sent", "desc": "Your logo files have been sent — check your email."}, "delivered": {"label": "Delivered — check your inbox", "desc": "Delivered. Your logo pack is in your inbox — enjoy!"}}};
+function vdStageProductTypeFromText(text){
+  var s = String(text || "").toLowerCase();
+  if (/roofing|paquete de marketing/.test(s)) return "roofing_bundle";
+  if (/logo/.test(s)) return "logo_design";
+  if (/door\s*hanger|colgador/.test(s)) return "door_hangers";
+  if (/rounded|redondeada/.test(s)) return "rounded_cards";
+  if (/canopy|carpa/.test(s)) return "canopy";
+  if (/a-?frame/.test(s)) return "aframe";
+  if (/table\s*cover|mantel/.test(s)) return "table_cover";
+  if (/retractable|retr[áa]ctil|pull-?up/.test(s)) return "retractable";
+  if (/yard\s*sign|letreros? de jard[íi]n/.test(s)) return "yard_signs";
+  if (/magnet|im[áa]n/.test(s)) return "vehicle_magnets";
+  if (/vinyl\s*banner|banner\s*duo|lona|banner/.test(s)) return "vinyl_banner";
+  if (/business\s*card|tarjeta/.test(s)) return "business_cards";
+  return "other";
+}
+function vdStageProductType(o){
+  if(o&&o.productType&&VD_STAGE_WORDING[String(o.productType).toLowerCase()]) return String(o.productType).toLowerCase();
+  const txt=[o&&o.itemsText,o&&o.product].concat(((o&&o.items)||[]).map(it=>it&&(it.name||it.product))).filter(Boolean).join(" ");
+  return vdStageProductTypeFromText(txt);
+}
+function vdStageWording(o,key){const byType=VD_STAGE_WORDING[vdStageProductType(o)];return (byType&&byType[key])||null;}
+function vdStageLabel(o,key){
+  const w=vdStageWording(o,key); if(w&&w.label) return t(w.label);
+  const s=VD_STAGES.find(x=>x.key===key);
+  return s?t(s.label):t("Order received");
+}
+function vdStageDesc(o,key){
+  const w=vdStageWording(o,key); if(w&&w.desc) return t(w.desc);
+  const s=VD_STAGES.find(x=>x.key===key);
+  return s?t(s.desc):"";
+}
 function tlHTML(o){
-  const idx=STATUSES.indexOf(o.status);
-  const descs=["We've got your order and it's in the studio queue.","Nathan is designing your artwork / prepping files.","Your job is on the press.","Your order left the studio — on its way!","Delivered. Enjoy!"].map(x=>t(x));
-  const steps=STATUSES.map((s,i)=>{
-    const cls=i<idx?"done":(i===idx?(idx===4?"done":"now"):"");
-    return `<div class="tl-step ${cls}"><div class="tl-dot"><svg class="ic"><use href="#i-${i<idx?"check":(i===idx&&idx<4?"clock":"check")}"/></svg></div>
-    <div><b>${tStatus(s)}</b><small>${i<=idx?descs[i]:t("Pending")}</small></div></div>`;
+  const curKey=vdStageKey(o);
+  const idx=Math.max(0,VD_STAGES.findIndex(s=>s.key===curKey));
+  const steps=VD_STAGES.map((s,i)=>{
+    const last=VD_STAGES.length-1;
+    const cls=i<idx?"done":(i===idx?(idx===last?"done":"now"):"");
+    const desc=vdStageDesc(o,s.key);
+    return `<div class="tl-step ${cls}" data-stage="${s.key}"><div class="tl-dot"><svg class="ic"><use href="#i-${i<idx?"check":(i===idx&&idx<last?"clock":"check")}"/></svg></div>
+    <div><b>${esc(vdStageLabel(o,s.key))}</b><small>${i<=idx?desc:t("Pending")}</small></div></div>`;
   }).join("");
-  const items=o.items.map(it=>`<div><span>${it.qty} × ${esc(it.name)} <small style="color:var(--ink-faint)">(${esc(ordRungStr(it))})</small></span><b>${money(it.line)}</b></div>`).join("");
+  const items=(o.items||[]).map(it=>`<div><span>${it.qty} × ${esc(it.name||it.product||"")} <small style="color:var(--ink-faint)">(${esc(ordRungStr(it))})</small></span><b>${money(it.line)}</b></div>`).join("");
   const payLine=o.paid?`<span style="color:#7dffb0">${t("Paid ✓")}</span>`:o.awaitingPayment?`<span style="color:#ffcf7d">${t("Awaiting payment")}${o.paymentMethod?" — "+esc(o.paymentMethodKey?payLabelL(o.paymentMethodKey):o.paymentMethod):""}</span>`:`<span>${t("Proof-first — pay on approval")}</span>`;
-  return `<div class="tl-head"><b>${tt("Order {num}",{num:esc(o.number)})}</b><span class="tl-status">${esc(tStatus(o.status))}</span></div>
+  return `<div class="tl-head"><b>${tt("Order {num}",{num:esc(o.number)})}</b><span class="tl-status">${esc(vdStageLabel(o,curKey))}</span></div>
   <div style="font-size:13.5px;color:var(--ink-faint);margin-bottom:6px">${tt("Placed {date}",{date:new Date(o.date).toLocaleDateString(dateLocale(),{month:"long",day:"numeric",year:"numeric"})})} • ${t("Total")} ${money(o.total)} • ${payLine}</div>${steps}
   <div class="tl-items"><b style="font-size:14px">${t("Items")}</b>${items}</div>`;
 }
@@ -3477,6 +3675,95 @@ async function doTrack(){
 $("#trackBtn").onclick=doTrack;
 $("#trackEmail").addEventListener("keydown",e=>{if(e.key==="Enter")doTrack()});
 $("#trackNum").addEventListener("keydown",e=>{if(e.key==="Enter")doTrack()});
+/* v9.7.56: track deep link — #track/<ORDER>?email=<EMAIL> (also
+   ?order=&email= with #track). Opens the Client Portal prefilled and
+   auto-runs the lookup; one tap on Track if email is missing.
+   content-visibility is disabled for this load and the anchor is
+   re-applied until layout settles, so the portal cannot end up
+   pushed below the logo-packages section. Any user touch/scroll
+   cancels the re-anchoring. Plain #track / #contact unaffected. */
+function vdParseTrackLink(hash,search){
+  const m=/^#track(?:\/([^?]+))?(?:\?(.*))?$/.exec(hash||"");
+  if(!m) return null;
+  const q=new URLSearchParams(m[2]||search||"");
+  let num=""; try{num=decodeURIComponent(m[1]||q.get("order")||"")}catch(e){num=m[1]||""}
+  return {number:num.trim().toUpperCase(),email:(q.get("email")||"").trim().toLowerCase()};
+}
+function vdOpenTrackLink(){
+  const link=vdParseTrackLink(location.hash,location.search);
+  if(!link) return false;
+  document.documentElement.classList.add("vd-tracklink");
+  if(link.number) $("#trackNum").value=link.number;
+  if(link.email) $("#trackEmail").value=link.email;
+  const sec=$("#track"); if(!sec) return true;
+  let userMoved=false;
+  ["touchstart","wheel","keydown"].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{passive:true,once:true}));
+  const jump=()=>{ if(userMoved) return;
+    const h=document.documentElement,p=h.style.scrollBehavior;
+    h.style.scrollBehavior="auto"; sec.scrollIntoView(); h.style.scrollBehavior=p; };
+  jump(); requestAnimationFrame(jump);
+  [350,800,1500,2500].forEach(ms=>setTimeout(jump,ms));
+  if(link.number&&link.email) doTrack();
+  return true;
+}
+vdOpenTrackLink();
+addEventListener("hashchange",()=>{ vdOpenTrackLink(); });
+/* v9.7.64: MOBILE ANCHOR FIX — Track My Order root cause. Every section
+   before #track carries content-visibility:auto with an 800px intrinsic
+   estimate, but on phones #shop alone is several thousand px tall, so a
+   native smooth anchor scroll aims far above the real section and Safari
+   (no scroll-anchoring compensation for content-visibility size changes)
+   never corrects it. vdGoToSection switches content-visibility off for
+   the session, closes the mobile menu/veil and releases the scroll lock,
+   forces layout, then smooth-scrolls to the true position and re-checks
+   after late-loading images settle (any user touch/wheel/key cancels the
+   corrections). All in-page anchor taps route through it, including a
+   repeat tap when the hash is already in the URL (no hashchange fires
+   then, so the old code did nothing at all). */
+let _vdNavToken=0;
+function vdGoToSection(target){
+  const el=typeof target==="string"?document.querySelector(target):target;
+  if(!el) return false;
+  const token=++_vdNavToken;
+  document.documentElement.classList.add("vd-anchor");
+  const mm=$("#mobileMenu"),veil=$("#menuVeil");
+  if(mm)mm.classList.remove("show");
+  if(veil)veil.classList.remove("show");
+  try{syncScrollLock()}catch(e){}
+  try{el.querySelectorAll(".reveal:not(.in)").forEach(r=>r.classList.add("in"))}catch(e){}
+  void el.getBoundingClientRect().top; /* force layout at true heights before aiming */
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({behavior:reduce?"auto":"smooth"});
+  let userMoved=false;
+  ["touchstart","wheel","keydown"].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{passive:true,once:true}));
+  [800,1600,2600].forEach(ms=>setTimeout(()=>{
+    if(userMoved||token!==_vdNavToken) return;
+    const margin=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
+    if(Math.abs(el.getBoundingClientRect().top-margin)>28){
+      const h=document.documentElement,p=h.style.scrollBehavior;
+      h.style.scrollBehavior="auto"; el.scrollIntoView(); h.style.scrollBehavior=p;
+    }
+  },ms));
+  return true;
+}
+document.addEventListener("click",e=>{
+  if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+  const a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+  if(!a) return;
+  const hash=a.getAttribute("href");
+  if(!hash||hash.length<2) return;
+  let el=null; try{el=document.getElementById(decodeURIComponent(hash.slice(1)))}catch(_){el=document.getElementById(hash.slice(1))}
+  if(!el) return;
+  e.preventDefault();
+  if(location.hash!==hash){try{history.pushState(null,"",hash)}catch(_){}}
+  vdGoToSection(el);
+});
+/* v9.7.64: a hashed load (#shop, #contact, ...) renders sections at true
+   height so the load-time re-anchor in the patch block lands correctly;
+   #track deep links already do this via vd-tracklink above. */
+if(/^#(shop|canopies|how|mobile|bundles|design|reviews|about|contact|home)$/.test(location.hash)){
+  document.documentElement.classList.add("vd-anchor");
+}
 
 /* ================= LIGHTBOX ================= */
 let lbImgs=[],lbIdx=0,lbScale=1,lbTX=0,lbTY=0;
@@ -3674,11 +3961,11 @@ function renderPromoForm(){
     <div class="field"><label>Product *</label><select id="pf_pid">${products.map(pr=>`<option value="${pr.id}" ${p.pid===pr.id?"selected":""}>${esc(pr.name)}</option>`).join("")}</select><p class="hint">The code only works on this product.</p></div>
     <div class="field"><label>Quantity *</label><select id="pf_rung"></select><p class="hint">The exact quantity the code applies to \u2014 e.g. 1,000 cards. Other quantities of the same product pay full price.</p></div>
   </div>
-  <div class="co-nav"><button class="mini go" id="pf_save" style="padding:12px 30px;font-size:14px">Save Promo Code</button><button class="mini" id="pf_cancel">Cancel</button></div></div>`;
+  <div class="co-nav"><button class="mini go" id="prf_save" style="padding:12px 30px;font-size:14px">Save Promo Code</button><button class="mini" id="prf_cancel">Cancel</button></div></div>`;
   $("#pf_pid").onchange=()=>fillPromoRungs($("#pf_pid").value,"");
   fillPromoRungs(p.pid||(products[0]&&products[0].id)||"",p.rung||"");
-  $("#pf_cancel").onclick=()=>{w.innerHTML=""};
-  $("#pf_save").onclick=()=>{
+  $("#prf_cancel").onclick=()=>{w.innerHTML=""}; /* v9.7.64: promo form had the same pf_save/pf_cancel IDs as the product form — with both forms open, $("#pf_save") bound the first (product) button and promo Save was dead */
+  $("#prf_save").onclick=()=>{
     const code=(promoEditing||$("#pf_code").value.trim().toUpperCase());
     if(!/^[A-Z0-9]{2,24}$/.test(code)){toast("Code must be 2\u201324 letters or numbers");return}
     if(!promoEditing&&promoFind(code)){toast("That code already exists");return}
@@ -4332,6 +4619,7 @@ $("#burger").onclick=e=>{e.stopPropagation();const on=$("#mobileMenu").classList
 $$("#mobileMenu a").forEach(a=>a.onclick=()=>{$("#mobileMenu").classList.remove("show");$("#menuVeil").classList.remove("show");syncScrollLock()}); /* v9.7.18: unlock inside the click handler so the anchor jump still lands */
 document.addEventListener("click",e=>{if(!e.target.closest("#mobileMenu")&&!e.target.closest("#burger")){$("#mobileMenu").classList.remove("show");$("#menuVeil").classList.remove("show");syncScrollLock()}});
 $("#overlay").onclick=closeAll;
+$$(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModal(m.id)})); /* v9.7.64: backdrop tap closes the modal — the open modal covers the overlay, so overlay.onclick could never fire while a modal was up and tapping outside the sheet did nothing */
 $$("[data-close]").forEach(b=>{if(!b.closest("#coBody"))b.addEventListener("click",()=>closeModal(b.dataset.close))});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 
@@ -4961,8 +5249,8 @@ $("#chatSend").onclick=()=>chatSend();
 $("#chatText").addEventListener("keydown",e=>{if(e.key==="Enter")chatSend()});
 $("#chatMsgs").addEventListener("click",e=>{
   const a=e.target.closest("[data-gotrack]");
-  if(a){closeChat();
-    const t=$("#track");if(t)t.scrollIntoView({behavior:"smooth"});}
+  if(a){e.preventDefault();closeChat(); /* v9.7.64: preventDefault stops the native #track jump + hashchange race; vdGoToSection lands on the true portal position */
+    if(window.vdGoToSection)vdGoToSection("#track");else{const t=$("#track");if(t)t.scrollIntoView({behavior:"smooth"})}}
 });
 </script>
 <!-- ===== VISUALET COMBINED PATCH v9.5.6 (friend adjustments) ===== -->
