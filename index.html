@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Visualet Designs site v9.7.66 (2026-12-16) — MODAL ARROWS STILL SHOWING (Nathan, after v9.7.65 live): v9.7.65 deduped only byte-identical URLs, but a saved/backend-synced catalog can carry the SAME photo under different URL forms (relative images/table-cover-6ft.jpg vs https://visualetdesigns.com/images/table-cover-6ft.jpg?v=2, Drive uc?id= vs thumbnail?id=, .jpg vs .jpeg) — gallery length stayed 2 and arrows showed. Reproduced in jsdom on v9.7.65 (galLen 2, arrows visible). Fix: vdImgKey() canonicalizes each image (scheme/host/www/query/hash stripped, Drive file-id extracted, extension + copy/scaled suffixes normalized) and vdUniqueImgs() dedupes by that key — door-hangers-750 vs -1000 and the 4 business-card photos stay distinct. Catalog heal dedupes images[] on load and after backend pullSync; materializeSyncPhotos uploads an identical data-URL once and reuses it (img vs images[0] no longer become two Drive files); admin Save dedupes photos; solo arrows also get inline display:none as belt-and-braces. NO carousel changes. -->
 <!-- Visualet Designs site v9.7.65 (2026-12-16) — PRODUCT MODAL ARROWS (per Nathan screenshot: 6FT Table Cover modal showed left/right gallery arrows that should not be showing): root cause — gallery length counted raw images[] entries, so a saved/backend-synced catalog carrying the same photo twice (or blank/duplicate entries) made a 1-photo product look multi-photo and the solo-hide never engaged; the .solo hide also lived only inside the max-width:860px query with no !important/hidden state. Fix: vdUniqueImgs() dedupes/trims gallery URLs in the modal, grid dots and lightbox; solo arrows get .solo + hidden + aria-hidden with a global display:none!important rule and start hidden in markup. Multi-photo products (business cards 4, door hangers 2) keep working wrap-around arrows; Click to Expand unchanged (lightbox works with 1 photo, its nav already hides solo). NO carousel changes. -->
 <!-- Visualet Designs site v9.7.64 (2026-12-16) — MOBILE ANCHOR / TRACK MY ORDER FIX (per Nathan: mobile Track My Order fails to redirect): root cause was content-visibility:auto + contain-intrinsic-size:auto 800px on every section before #track — on phones those sections are thousands of px taller than 800px, so the native smooth anchor scroll aimed at a position far above the real Client Portal (live v9.7.55 has no mitigation; v9.7.63 deep-link re-anchoring raced the native smooth scroll and never fired on a repeat tap with #track already in the URL). Fix: every in-page anchor tap (nav, mobile menu, hero Track My Order/Shop, canopy/bundle/contact/shop links, chat timeline, cart-empty shop link) is intercepted — content-visibility is switched off for the session, menu/veil close and scroll unlocks first, layout is forced, then a smooth scroll to the TRUE section position with settle corrections if late images shift layout (cancelled by any user touch/wheel/key). Repeat taps with the same hash scroll again. Checkout Track buttons + chat timeline use the same vdGoToSection(). Hashed loads (#shop etc.) also disable content-visibility so the load re-anchor is accurate. Also: checkout step-1 "Back to Cart" only closed checkout instead of returning to the cart — now reopens the cart drawer; cart drawer is visibility:hidden while closed (was only translated off-screen, still focusable); invisible 44px hit areas for EN/ES toggle buttons, admin .mini, chat quick chips, artwork remove, paid-popup close (visuals unchanged); admin promo form Save/Cancel had duplicate pf_save/pf_cancel IDs shared with the product form (promo Save dead if both forms open) — renamed prf_save/prf_cancel. Modal backdrop tap now closes the modal (it covered the overlay, so outside taps did nothing). Carousel byte-identical to v9.7.63. -->
 <!-- Visualet Designs site v9.7.63 (2026-12-15) — ROUNDED CARDS CUT STAGE: finishing label now "Cutting & rounding corners" (cut to size first, then corners rounded) EN/ES. v9.7.62 — PRODUCT-SPECIFIC STAGE WORDING: same 10 stage keys, labels/descriptions per product (all 12 catalog products EN/ES; canopy sewing/finishing + client assembly, banner hemming & grommets, yard-sign stakes, logo concepts->files sent digital wording, unknown=generic). v9.7.61 — PRODUCTION-STAGE TRACKING: Client Portal timeline now renders all 10 stages (Order received -> In design -> Proof sent -> Proof approved -> Batch positioned -> Printing -> Die cutting for door hangers / Cutting & finishing otherwise -> Quality check -> Shipped -> Delivered) with completed/current/upcoming states, EN/ES. Stage + productType come from the backend track response (CRM Orders column T via WebsiteBackend-EmailFix vdApplyTrackStage_); if absent (old backend / local order) the stage derives from the coarse status and the finishing label from the items text, so tracking never breaks. Track deep-link prefill/auto-track, premium emails, banner logo, multi-file attach, quantity, ship-to and carousel all untouched. v9.7.60 (2026-12-11) — PREMIUM ORDER EMAILS: baked logo banner image (assets/email-header.png, upload to /assets/), gold 3-5 day turnaround band, black footer w/ small logo; Gmail cannot invert the header. v9.7.59 — ORDER EMAILS AUDITED + RENDER-PROVEN: greeting + turnaround rows, promo-row bgcolor unified, plain-text alertText/confirmationText ride the payload. v9.7.58 — DARK-MODE-PROOF ORDER EMAILS: alert/confirmation rebuilt as solid dark tables (#0a0f22 card on #04060d, bgcolor+inline bg on every cell, white/#dbe4ff text, muted #9fb0d8) so Gmail dark mode cannot wash them out; track button now gradient/white. v9.7.57 — EMAIL LOGO FIX (per Nathan: logo tiny in huge header band): root cause was the logo asset itself — logo.png is mostly transparent padding (actual logo ~39% of width, ~25% of height), so width:210px rendered an ~82px logo in a ~128px-tall band. Alert/confirmation email header now uses the tight-cropped official logo (assets/logo-promo.png) at width:300px;max-width:80%, centered, 24px band padding, duplicate tagline line removed. v9.7.56 — TRACK-ORDER DEEP LINK (per Nathan: Track order from the confirmation email landed on the logo packages section): emails/invoice now link to https://visualetdesigns.com/#track/<ORDER>?email=<EMAIL>; on load the site opens the Client Portal (#track), prefills order number + email and auto-runs the lookup. Root cause of the wrong landing: no deep-link existed (emails carried no track link at all) and a plain #track jump is unreliable because sections use content-visibility:auto with an 800px intrinsic-size estimate — the logo-packages section (#design, directly above #track) expands past its estimate as it renders, pushing the portal down after the jump. Deep-link loads now disable content-visibility and re-anchor until layout settles (cancelled by any user touch/scroll). /#contact handling, i18n gate and carousel untouched. -->
@@ -2378,6 +2379,7 @@ products.forEach(p=>{
   p.img=p.images[0]||p.img||"";
   delete p.gallery;
 });
+vdHealGalleries(products); /* v9.7.66: same photo under different URL forms collapses to one — no phantom arrows */
 save(LS.products,products);
 /* v9.6.2: defaults mirror the live site covers (synced 2026-10-15) so the first
    paint shows the current photos even before the backend sync answers */
@@ -2732,8 +2734,41 @@ function renderHeadshot(){
   $("#marqueeTrack").innerHTML = half + half;
 })();
 
-/* v9.7.65: unique gallery URLs — duplicate/blank entries in a saved or backend-synced catalog must not make a 1-photo product look multi-photo (arrows/dots/lightbox nav) */
-function vdUniqueImgs(list){return [...new Set((list||[]).map(x=>String(x||"").trim()).filter(Boolean))]}
+/* v9.7.66: canonical image identity — the SAME photo can sit in a saved/backend-synced
+   catalog under different URL forms (relative vs absolute, ?v= cache-buster, Drive
+   uc?id= vs thumbnail?id=, .jpg vs .jpeg/.png). Byte-identical dedupe (v9.7.65) missed
+   those, so a 1-photo product still looked multi-photo and modal arrows showed.
+   vdImgKey() reduces each entry to what photo it IS; vdUniqueImgs() keeps the first
+   entry per key. Distinct photos keep distinct keys (door-hangers-750 vs -1000). */
+function vdImgKey(u){
+  u=String(u||"").trim(); if(!u) return "";
+  if(u.indexOf("data:")===0) return "data:"+u.length+":"+u.slice(0,64)+":"+u.slice(-32);
+  let s=u;
+  try{ s=decodeURIComponent(s); }catch(e){}
+  const drive=s.match(/(?:drive\.google\.com|docs\.google\.com)\/(?:file\/d\/|(?:uc|thumbnail|open)\?(?:[^#]*&)?id=)([A-Za-z0-9_-]{8,})/);
+  if(drive) return "drive:"+drive[1];
+  s=s.split("#")[0].split("?")[0].toLowerCase();
+  s=s.replace(/^[a-z][a-z0-9+.-]*:\/\//,"").replace(/^www\./,"");
+  s=s.replace(/^visualetdesigns\.com\//,"").replace(/^\.?\//,"");
+  s=s.replace(/\.(jpe?g|png|webp|gif|avif)$/,"");
+  s=s.replace(/[-_ ]?(copy|scaled|edited|final|new)([-_ ]?\d+)?$/,"").replace(/[-_ ]?\(\d+\)$/,"");
+  return "path:"+s;
+}
+function vdUniqueImgs(list){
+  const seen=new Set(),out=[];
+  (list||[]).forEach(x=>{const v=String(x||"").trim();if(!v)return;const k=vdImgKey(v);if(seen.has(k))return;seen.add(k);out.push(v)});
+  return out;
+}
+/* v9.7.66: heal a catalog in place — dedupe every product gallery so modal, grid
+   dots and lightbox all agree, and the cleaned catalog is what gets persisted. */
+function vdHealGalleries(list){
+  (list||[]).forEach(p=>{
+    if(!p) return;
+    const imgs=vdUniqueImgs(Array.isArray(p.images)&&p.images.length?p.images:(p.img?[p.img]:[]));
+    if(imgs.length){ p.images=imgs; p.img=imgs[0]; }
+  });
+  return list;
+}
 /* ================= SHOP ================= */
 function renderPills(){
   $("#catPills").innerHTML = CATS.map(c=>`<button class="pill${c===activeCat?" on":""}" data-cat="${esc(c)}">${esc(tCat(c))}</button>`).join("");
@@ -2849,7 +2884,7 @@ function openProduct(id){
   const pmGo=i=>{pmState.gi=(i+gal.length)%gal.length;$("#pmImg").src=gal[pmState.gi];pmBg(gal[pmState.gi]);$$("#pmThumbs img").forEach(x=>x.classList.toggle("on",+x.dataset.gi===pmState.gi))};
   $$("#pmThumbs img").forEach(t=>t.onclick=e=>{e.stopPropagation();pmGo(+t.dataset.gi)});
   const solo=gal.length<2; /* v9.5.0: glass arrows cycle the gallery; frosted band opens the lightbox */
-  ["#pmPrev","#pmNext"].forEach(sel=>{const b=$(sel);b.classList.toggle("solo",solo);b.hidden=solo;b.setAttribute("aria-hidden",solo?"true":"false");b.tabIndex=solo?-1:0}); /* v9.7.65: hard-hide solo arrows */
+  ["#pmPrev","#pmNext"].forEach(sel=>{const b=$(sel);b.classList.toggle("solo",solo);b.hidden=solo;b.style.display=solo?"none":"";b.setAttribute("aria-hidden",solo?"true":"false");b.tabIndex=solo?-1:0}); /* v9.7.66: hard-hide solo arrows — class + hidden + inline display */
   $("#pmPrev").onclick=e=>{e.stopPropagation();pmGo(pmState.gi-1)};
   $("#pmNext").onclick=e=>{e.stopPropagation();pmGo(pmState.gi+1)};
   $("#pmExpand").onclick=()=>openLightbox(gal,pmState.gi,pName(p));
@@ -4038,7 +4073,7 @@ function renderPForm(){
     if(!$("#pf_name").value.trim()||!rungs.length){toast("Name and at least one quantity/price are required");return}
     const opts=$("#pf_opts").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(":");return i>0?{name:l.slice(0,i).trim(),choices:l.slice(i+1).split(",").map(s=>s.trim()).filter(Boolean)}:null}).filter(Boolean);
     const data={id:p.id,name:$("#pf_name").value.trim(),cat:$("#pf_cat").value,badge:$("#pf_badge").value.trim(),turnaround:$("#pf_turn").value.trim()||"3–7 business days",
-      desc:$("#pf_desc").value.trim(),images:pfImages,img:pfImages[0]||"",
+      desc:$("#pf_desc").value.trim(),images:vdUniqueImgs(pfImages),img:vdUniqueImgs(pfImages)[0]||"", /* v9.7.66: never save the same photo twice */
       depositPct:Math.max(0,Math.min(100,parseFloat($("#pf_deposit").value)||0)),
       rungs,options:opts,includes:$("#pf_inc").value.split("\n").map(s=>s.trim()).filter(Boolean),active:p.active!==false};
     if(editingId){const i=products.findIndex(x=>x.id===editingId);products[i]=data}
@@ -4094,16 +4129,21 @@ async function uploadSyncPhoto(dataUrl,name){
    is reported so it can be retried. Returns true only if every upload worked. */
 async function materializeSyncPhotos(st){
   let ok=true;
+  const uploaded={}; /* v9.7.66: identical data-URL uploads once — img and images[0] must not become two Drive files of the same photo */
   const fix=async(url,name)=>{
     if(!url||url.indexOf("data:")!==0) return url;
+    const k=vdImgKey(url);
+    if(uploaded[k]) return uploaded[k];
     const u=await uploadSyncPhoto(url,name);
     if(!u) ok=false;
+    if(u) uploaded[k]=u;
     return u||url;
   };
   for(const p of st.products){
-    if(p.img) p.img=await fix(p.img,"product-"+p.id+"-cover");
     if(Array.isArray(p.images)) for(let i=0;i<p.images.length;i++) p.images[i]=await fix(p.images[i],"product-"+p.id+"-"+i);
+    if(p.img) p.img=await fix(p.img,"product-"+p.id+"-cover");
   }
+  vdHealGalleries(st.products); /* v9.7.66: collapse any same-photo duplicates before the catalog syncs */
   if(Array.isArray(st.covers)) for(let i=0;i<st.covers.length;i++) if(st.covers[i].img) st.covers[i].img=await fix(st.covers[i].img,"cover-"+i);
   if(st.headshot) st.headshot=await fix(st.headshot,"headshot");
   return ok;
@@ -4186,7 +4226,7 @@ async function pullSync(){
       const live=j&&j.ok&&j.state;
       if(!live||!Array.isArray(live.products)||!live.products.length) return;
       if((+live.updated||0)>load(LS_SYNC.updated,0)){
-        products=live.products;persistProducts();
+        products=vdHealGalleries(live.products);persistProducts(); /* v9.7.66: dedupe synced galleries before render/persist */
         if(Array.isArray(live.deletedIds)) save(LS.deleted,live.deletedIds);
         if(live.payments){paySettings=Object.assign({},DEFAULT_PAY,live.payments);savePay()}
         if(Array.isArray(live.promos)){promos=live.promos;savePromos();if(appliedPromoCode&&cart.length&&!promoCalc().valid){appliedPromoCode="";saveAppliedPromo();renderCart()}}
