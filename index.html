@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Visualet Designs site v9.7.65 (2026-12-16) — PRODUCT MODAL ARROWS (per Nathan screenshot: 6FT Table Cover modal showed left/right gallery arrows that should not be showing): root cause — gallery length counted raw images[] entries, so a saved/backend-synced catalog carrying the same photo twice (or blank/duplicate entries) made a 1-photo product look multi-photo and the solo-hide never engaged; the .solo hide also lived only inside the max-width:860px query with no !important/hidden state. Fix: vdUniqueImgs() dedupes/trims gallery URLs in the modal, grid dots and lightbox; solo arrows get .solo + hidden + aria-hidden with a global display:none!important rule and start hidden in markup. Multi-photo products (business cards 4, door hangers 2) keep working wrap-around arrows; Click to Expand unchanged (lightbox works with 1 photo, its nav already hides solo). NO carousel changes. -->
 <!-- Visualet Designs site v9.7.64 (2026-12-16) — MOBILE ANCHOR / TRACK MY ORDER FIX (per Nathan: mobile Track My Order fails to redirect): root cause was content-visibility:auto + contain-intrinsic-size:auto 800px on every section before #track — on phones those sections are thousands of px taller than 800px, so the native smooth anchor scroll aimed at a position far above the real Client Portal (live v9.7.55 has no mitigation; v9.7.63 deep-link re-anchoring raced the native smooth scroll and never fired on a repeat tap with #track already in the URL). Fix: every in-page anchor tap (nav, mobile menu, hero Track My Order/Shop, canopy/bundle/contact/shop links, chat timeline, cart-empty shop link) is intercepted — content-visibility is switched off for the session, menu/veil close and scroll unlocks first, layout is forced, then a smooth scroll to the TRUE section position with settle corrections if late images shift layout (cancelled by any user touch/wheel/key). Repeat taps with the same hash scroll again. Checkout Track buttons + chat timeline use the same vdGoToSection(). Hashed loads (#shop etc.) also disable content-visibility so the load re-anchor is accurate. Also: checkout step-1 "Back to Cart" only closed checkout instead of returning to the cart — now reopens the cart drawer; cart drawer is visibility:hidden while closed (was only translated off-screen, still focusable); invisible 44px hit areas for EN/ES toggle buttons, admin .mini, chat quick chips, artwork remove, paid-popup close (visuals unchanged); admin promo form Save/Cancel had duplicate pf_save/pf_cancel IDs shared with the product form (promo Save dead if both forms open) — renamed prf_save/prf_cancel. Modal backdrop tap now closes the modal (it covered the overlay, so outside taps did nothing). Carousel byte-identical to v9.7.63. -->
 <!-- Visualet Designs site v9.7.63 (2026-12-15) — ROUNDED CARDS CUT STAGE: finishing label now "Cutting & rounding corners" (cut to size first, then corners rounded) EN/ES. v9.7.62 — PRODUCT-SPECIFIC STAGE WORDING: same 10 stage keys, labels/descriptions per product (all 12 catalog products EN/ES; canopy sewing/finishing + client assembly, banner hemming & grommets, yard-sign stakes, logo concepts->files sent digital wording, unknown=generic). v9.7.61 — PRODUCTION-STAGE TRACKING: Client Portal timeline now renders all 10 stages (Order received -> In design -> Proof sent -> Proof approved -> Batch positioned -> Printing -> Die cutting for door hangers / Cutting & finishing otherwise -> Quality check -> Shipped -> Delivered) with completed/current/upcoming states, EN/ES. Stage + productType come from the backend track response (CRM Orders column T via WebsiteBackend-EmailFix vdApplyTrackStage_); if absent (old backend / local order) the stage derives from the coarse status and the finishing label from the items text, so tracking never breaks. Track deep-link prefill/auto-track, premium emails, banner logo, multi-file attach, quantity, ship-to and carousel all untouched. v9.7.60 (2026-12-11) — PREMIUM ORDER EMAILS: baked logo banner image (assets/email-header.png, upload to /assets/), gold 3-5 day turnaround band, black footer w/ small logo; Gmail cannot invert the header. v9.7.59 — ORDER EMAILS AUDITED + RENDER-PROVEN: greeting + turnaround rows, promo-row bgcolor unified, plain-text alertText/confirmationText ride the payload. v9.7.58 — DARK-MODE-PROOF ORDER EMAILS: alert/confirmation rebuilt as solid dark tables (#0a0f22 card on #04060d, bgcolor+inline bg on every cell, white/#dbe4ff text, muted #9fb0d8) so Gmail dark mode cannot wash them out; track button now gradient/white. v9.7.57 — EMAIL LOGO FIX (per Nathan: logo tiny in huge header band): root cause was the logo asset itself — logo.png is mostly transparent padding (actual logo ~39% of width, ~25% of height), so width:210px rendered an ~82px logo in a ~128px-tall band. Alert/confirmation email header now uses the tight-cropped official logo (assets/logo-promo.png) at width:300px;max-width:80%, centered, 24px band padding, duplicate tagline line removed. v9.7.56 — TRACK-ORDER DEEP LINK (per Nathan: Track order from the confirmation email landed on the logo packages section): emails/invoice now link to https://visualetdesigns.com/#track/<ORDER>?email=<EMAIL>; on load the site opens the Client Portal (#track), prefills order number + email and auto-runs the lookup. Root cause of the wrong landing: no deep-link existed (emails carried no track link at all) and a plain #track jump is unreliable because sections use content-visibility:auto with an 800px intrinsic-size estimate — the logo-packages section (#design, directly above #track) expands past its estimate as it renders, pushing the portal down after the jump. Deep-link loads now disable content-visibility and re-anchor until layout settles (cancelled by any user touch/scroll). /#contact handling, i18n gate and carousel untouched. -->
 <!-- Visualet Designs site v9.7.55 (2026-12-10) — ORDER CONFIRMATION / INVOICE / EMAIL FIXES (per Nathan, order VD-H7BE5F): (1) [object Object] BUG FIXED — ordRungStr passed the whole rung object to tQtyStr, so invoice/confirmation/track item lines printed "([object Object])" instead of the print quantity; now passes r.qty and guards object-shaped rungs from backend-reconstructed orders. (2) Invoice redesigned in the site style: dark navy glass card, gradient accents, logo locked in a black band, gradient-border Print pill, items with print quantity + readable options, ship-to block; print/PDF still works. (3) Order payload now carries structured shipping {street,city,zip}, shipAddress string, per-item printQty + optionsText, an itemsText summary, and pre-rendered branded dark alertHtml/confirmationHtml for the backend emails. NO carousel changes, NO price/checkout-math changes. -->
@@ -1033,6 +1034,7 @@ footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle
     box-shadow:0 30px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22)}
 } /* v9.5.0: close the carousel phone query — the arrow/expand base rule below must stay global */
 .pm-arrow,.pm-expand{display:none} /* v9.5.0: mobile-only gallery controls */
+.pm-arrow.solo{display:none!important} /* v9.7.65: 1-photo products never show gallery arrows, any viewport */
 @media(min-width:861px){ /* v9.5.2: desktop also gets the click-to-expand concept over the left image */
   .pm-expand{display:flex;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;justify-content:center;pointer-events:none} /* v9.5.4: expand CTA centered on the photo */
   .pm-expand button{pointer-events:auto;display:flex;align-items:center;gap:9px;padding:10px 22px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13.5px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5);
@@ -1381,7 +1383,7 @@ footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle
 <div class="modal" id="pModal" role="dialog" aria-modal="true" aria-label="Product details" data-i18n-aria="aria.product"><div class="sheet">
   <button class="x" data-close="pModal" aria-label="Close" data-i18n-aria="aria.close">✕</button>
   <div class="pm-grid">
-    <div class="pm-media"><img decoding="async" id="pmImg" src="" alt=""><div class="pm-thumbs" id="pmThumbs"></div><button class="pm-arrow prev" id="pmPrev" aria-label="Previous photo" data-i18n-aria="aria.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pm-arrow next" id="pmNext" aria-label="Next photo" data-i18n-aria="aria.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="pm-expand" id="pmExpand"><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span data-i18n="pm.expand">Click to expand images</span></button></div></div>
+    <div class="pm-media"><img decoding="async" id="pmImg" src="" alt=""><div class="pm-thumbs" id="pmThumbs"></div><button class="pm-arrow prev solo" id="pmPrev" hidden aria-hidden="true" aria-label="Previous photo" data-i18n-aria="aria.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button class="pm-arrow next solo" id="pmNext" hidden aria-hidden="true" aria-label="Next photo" data-i18n-aria="aria.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="pm-expand" id="pmExpand"><button type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span data-i18n="pm.expand">Click to expand images</span></button></div></div>
     <div class="pm-body">
       <div class="pcat" id="pmCat"></div><h2 id="pmName"></h2>
       <p class="pm-desc" id="pmDesc"></p>
@@ -2730,6 +2732,8 @@ function renderHeadshot(){
   $("#marqueeTrack").innerHTML = half + half;
 })();
 
+/* v9.7.65: unique gallery URLs — duplicate/blank entries in a saved or backend-synced catalog must not make a 1-photo product look multi-photo (arrows/dots/lightbox nav) */
+function vdUniqueImgs(list){return [...new Set((list||[]).map(x=>String(x||"").trim()).filter(Boolean))]}
 /* ================= SHOP ================= */
 function renderPills(){
   $("#catPills").innerHTML = CATS.map(c=>`<button class="pill${c===activeCat?" on":""}" data-cat="${esc(c)}">${esc(tCat(c))}</button>`).join("");
@@ -2737,7 +2741,7 @@ function renderPills(){
 }
 function productCard(p,i){ /* v9.7.26: index i from Array.map — first 4 grid photos load eager/high-priority */
   const from = Math.min(...p.rungs.map(r=>r.price));
-  const imgs = (p.images&&p.images.length?p.images:[p.img]).filter(Boolean);
+  const imgs = vdUniqueImgs(p.images&&p.images.length?p.images:[p.img]);
   const dots = imgs.length>1 ? `<div class="pdots">${imgs.map((_,i)=>`<button data-dot="${i}" class="${i===0?"on":""}" aria-label="${tt("View photo {a} of {b}",{a:i+1,b:imgs.length})}"></button>`).join("")}</div>` : "";
   return `<article class="pcard tilt reveal" data-id="${p.id}" tabindex="0" role="button" aria-label="${tt("View {name}",{name:esc(pName(p))})}">
     <div class="pimg" data-pimg="${p.id}"><img src="${esc(imgs[0]||"")}" alt="${esc(pName(p))}" loading="${i<4?"eager":"lazy"}" ${i<4?'fetchpriority="high" ':''}decoding="async" onerror="this.style.display='none'">
@@ -2768,7 +2772,7 @@ function renderGrid(){
     `<div class="empty-shop"><h3 style="margin-bottom:8px;color:var(--ink-soft)">${t("No products found")}</h3><p>${t("Try a different search or category.")}</p></div>`;
   $$("#productGrid .pcard").forEach(card=>{
     const p=products.find(x=>x.id===card.dataset.id);
-    const imgs=((p.images&&p.images.length?p.images:[p.img])||[]).filter(Boolean);
+    const imgs=vdUniqueImgs(p.images&&p.images.length?p.images:[p.img]);
     const imgEl=card.querySelector(".pimg img");
     const dots=Array.from(card.querySelectorAll(".pdots button"));
     const setIdx=i=>{card.dataset.gi=i;if(imgEl&&imgs[i])imgEl.src=imgs[i];dots.forEach((d,j)=>d.classList.toggle("on",j===i))};
@@ -2839,13 +2843,13 @@ function openProduct(id){
   $("#pmImg").src=p.img; $("#pmImg").alt=pName(p);
   const pmBg=u=>{const m=$("#pmImg").closest(".pm-media");if(m)m.style.setProperty("--pmbg",`url("${u}")`)}; /* v9.5.2: blurred backdrop follows the photo */
   pmBg(p.img);
-  const gal=((p.images&&p.images.length?p.images:[p.img])||[]).filter(Boolean);
+  const gal=vdUniqueImgs(p.images&&p.images.length?p.images:[p.img]); /* v9.7.65: dedupe — see vdUniqueImgs */
   $("#pmThumbs").innerHTML=gal.length>1?gal.map((g,i)=>`<img decoding="async" src="${esc(g)}" data-gi="${i}" class="${i===0?"on":""}" alt="${tt("View photo {a} of {b}",{a:i+1,b:gal.length})}" loading="eager" /* v9.7.26: thumbs eager — lazy thumbs showed black on open */>`).join(""):"";
   pmState.gal=gal;pmState.gi=0;
   const pmGo=i=>{pmState.gi=(i+gal.length)%gal.length;$("#pmImg").src=gal[pmState.gi];pmBg(gal[pmState.gi]);$$("#pmThumbs img").forEach(x=>x.classList.toggle("on",+x.dataset.gi===pmState.gi))};
   $$("#pmThumbs img").forEach(t=>t.onclick=e=>{e.stopPropagation();pmGo(+t.dataset.gi)});
   const solo=gal.length<2; /* v9.5.0: glass arrows cycle the gallery; frosted band opens the lightbox */
-  $("#pmPrev").classList.toggle("solo",solo);$("#pmNext").classList.toggle("solo",solo);
+  ["#pmPrev","#pmNext"].forEach(sel=>{const b=$(sel);b.classList.toggle("solo",solo);b.hidden=solo;b.setAttribute("aria-hidden",solo?"true":"false");b.tabIndex=solo?-1:0}); /* v9.7.65: hard-hide solo arrows */
   $("#pmPrev").onclick=e=>{e.stopPropagation();pmGo(pmState.gi-1)};
   $("#pmNext").onclick=e=>{e.stopPropagation();pmGo(pmState.gi+1)};
   $("#pmExpand").onclick=()=>openLightbox(gal,pmState.gi,pName(p));
@@ -3769,7 +3773,7 @@ if(/^#(shop|canopies|how|mobile|bundles|design|reviews|about|contact|home)$/.tes
 let lbImgs=[],lbIdx=0,lbScale=1,lbTX=0,lbTY=0;
 const lbEl=$("#lightbox"),lbImg=$("#lbImg");
 function openLightbox(imgs,idx,cap){
-  lbImgs=(imgs||[]).filter(Boolean); if(!lbImgs.length)return;
+  lbImgs=vdUniqueImgs(imgs); if(!lbImgs.length)return; /* v9.7.65: dedupe so solo lightbox shows no nav/count */
   lbIdx=Math.max(0,Math.min(idx||0,lbImgs.length-1));
   lbEl.dataset.cap=cap||"";
   lbShow(); lbEl.classList.add("show"); lockScroll();
