@@ -1,16 +1,7 @@
-<!-- Visualet Designs site v9.7.81 (2026-12-17) — SEARCH FIX + BRIGHTER SHOP + NAV/TOOLBAR POLISH (Nathan v9.7.80 feedback): (1) SEARCH searches ALL products — typing ignores/resets the active category to All (pill springs to All), accent-insensitive multi-token matching over EN+ES names/descriptions/categories/includes + synonyms (tarjetas/cards, carpa/canopy, lona/banner, letrero/sign, imanes/magnets, colgadores/hangers, mantel/table cover, logo); clear (x) resets search + category. Root cause was category filter applied before search, so 'business cards' under Marketing found nothing. (2) SHOP BRIGHTER: gradient-mesh ambient lift, lighter luminous glass cards, brighter image stage, higher-contrast text. (3) NAV LOGO BIGGER desktop+mobile, contained inside pill. (4) Sticky shop toolbar denser glass when stuck (scroll-state .is-stuck, higher alpha+blur, shadow, z-index) so card text no longer ghosts through; card images object-position tuned; section scroll-margin-top raised so trust chips clear the nav. (5) Portal shell always renders; proof decision gracefully reports backend-pending until WebsiteBackend COMPLETE3 is deployed. Carousel untouched, arrows deleted, settings/EN-ES/perf kept. -->
 <!DOCTYPE html>
-<!-- Visualet Designs site v9.7.80 (2026-12-17) — PRINT SHOP REDESIGN + CLIENT PORTAL UPGRADE (Nathan): shop header composition + trust chips, category+search unified glass toolbar, richer product cards (4:3 glowing image stage, refined badge/turnaround, price hierarchy, prominent Customize, hover sheen/lift, spacing rhythm); portal becomes distinct app-like glass shell with order header/progress, PROOF APPROVAL (proof image/link when stage=proof_sent, Approve / Request changes + note -> backend proofDecision, order#+email auth), one-tap REORDER at current prices, tracking/support actions, EN/ES. Backend COMPLETE3, EXPECTED_BACKEND synced. Carousel untouched, arrows deleted, clear liquid glass + v79 perf budget kept. -->
-<!-- Visualet Designs site v9.7.79 (2026-12-17) — NAV/GLASS/PERF FIX + BUG SWEEP (Nathan live screenshots): old header logo.png restored contained (logo-promo rendered cramped/stretched in pill), mobile logo height-capped inside nav; active pill gray highlight removed -> dark navy glass, blue-magenta tint/glow edge, gradient text kept; How It Works / all nav anchors: vdGoToSection now computes true target Y, far jumps land instantly then settle-correct (long smooth scroll over content-visibility sections + heavy backdrop blur stalled/appeared dead), near jumps smooth; lag pass: backdrop blur 20-22px -> 12-14px on nav/category/menu/sheets, removed backdrop-filter from opaque buttons/icon-btns/menu items, blur-in reveals/cards/hero words -> opacity/transform only, will-change only while morphing, ring/gradient-text travel slowed, stagger capped; nav clearer glass (less frosted, crisper specular edge) + outer blue/magenta glow like Shop Print Products CTA; duplicate goTrack id in checkout templates renamed. Carousel untouched, arrows deleted, headshot/mobile settings, backend COMPLETE2, EN/ES preserved. -->
-<!-- Visualet Designs site v9.7.78 (2026-12-17) — ANIMATION PASS (Nathan: "needs more animation we are getting there"): section reveals fade+rise+blur-in staggered (existing IO, once); product cards blur/rise entrance stagger, desktop hover lift+sheen sweep, mobile tap press; buttons shine sweep hover/tap, press spring, gradient-border hue shift; nav/category pill morph spring stronger + active gradient text animates; modal sheet/drawer spring entrance + backdrop blur fade; hero headline word stagger (re-applied after EN/ES swap) + subtle CTA glow pulse, carousel mechanics untouched; price/total numbers tick on quantity/promo change; toasts spring in. Transform/opacity/filter only, prefers-reduced-motion off, translucent glass alphas kept, arrows deleted, headshot/mobile-photo settings kept, EXPECTED_BACKEND 2026-12-17-COMPLETE2 unchanged. -->
-<!-- Visualet Designs site v9.7.77 (2026-12-17) — TRUE TRANSLUCENT LIQUID GLASS + LOGO FIX (Nathan screenshot: nav was a solid purple/magenta gradient bar, logo showed alt text, 'where is the translucent liquid glass'): ROOT CAUSE — the living gradient was a border-box background layer UNDER translucent padding-box glass layers; a border-box layer paints the WHOLE box, so the opaque gradient showed through the translucent interior as a solid fill (the padding-box/border-box trick only works with an opaque interior). Fix: gradient now lives ONLY on a masked 1.5px ring pseudo-element (mask-composite:exclude) for nav, category bar (new .pills-wrap so the ring doesn't scroll) and mobile menu; interiors are genuinely translucent rgba(10,14,30,.38-.48) with backdrop blur(20px) saturate(160%) so page content shows through frosted. Active indicators lightened to translucent glass. Sheets/drawer/cards alphas lowered (.86/.88/.92 -> .52-.62) with blur kept, readability preserved. Nav logo: relative logo.png (broken in preview/local, alt box stretched the bar) -> absolute https://visualetdesigns.com/assets/logo-promo.png (live 200) with contained sizing + onerror fallback to absolute logo.png; footer/chat logos absolute too. Carousel untouched, arrows deleted, headshot/mobile-photo URL settings kept, EXPECTED_BACKEND 2026-12-17-COMPLETE2 unchanged. -->
-<!-- Visualet Designs site v9.7.76 (2026-12-17) — NAV BAR UI8 PILL + MOBILE PHOTO BY URL + MORE LIQUID GLASS (Nathan: 'nav bar too.. like site update', 'for mobile photo use https://visualetdesigns.com/assets/mobilephotoVD.jpg', 'option to configure on settings same thing with headshot', 'it needs more liquid glass'): (1) main nav gets the UI8 treatment — dark glass bar with living travelling gradient border, active section is a raised pill that slides/morphs (scrollspy + click), gradient active text, hover brighten; mobile menu items get a vertical sliding active pill + living border, 44px targets, no cart/chat overlap. Links/actions/EN-ES identical. (2) 'Order From Your Phone' photo defaults to assets/mobilephotoVD.jpg (verified live 200; NOT in hero carousel — carousel mechanics untouched), fallback to previous images/track-on-phone.jpg; Admin Settings 'Mobile Photo' URL field + Apply + preview + Reset, pushSync live for everyone, pullSync applies on clean+dirty paths, URL passes materialize untouched. (3) LIQUID GLASS pushed site-wide: stronger backdrop blur+saturate on nav/category bar/modals, translucent layered surfaces, specular top highlights, inner border light, refraction sheen, deeper soft shadows on cards/buttons — backdrop-filter layers kept limited for iPhone perf, contrast preserved. Category pill bar v9.7.75, arrows deleted, headshot-by-URL, EXPECTED_BACKEND 2026-12-17-COMPLETE2 unchanged. -->
-<!-- Visualet Designs site v9.7.75 (2026-12-17) — UI8 VIDEO REFINEMENT of the category pill bar (Nathan sent video frames): the container border is now a LIVING gradient (magenta/purple/blue hues travel continuously around the outline via animated background-position on a border-box layer, subtle glow); the active pill MORPHS while sliding (width transition overshoots so the pill elongates mid-travel, plus a squash/stretch keyframe on the independent scale property, then settles with the spring); active label is pink→purple→blue gradient text, inactive labels white/muted; desktop hover brightens inactive labels with a subtle pill preview. Same categories/function/EN-ES, mobile scroll + auto-center kept, prefers-reduced-motion disables the border animation and the slide/morph, carousel untouched, gallery arrows stay deleted, headshot-by-URL kept, EXPECTED_BACKEND 2026-12-17-COMPLETE2 unchanged. -->
-<!-- Visualet Designs site v9.7.74 (2026-12-17) — UI8 ANIMATED PILL BUTTONS (Nathan correction: he did NOT ask for Featured/Trending/Recent tabs or sorting — v9.7.73 discarded entirely; he wanted the UI8 animated pill BUTTON style as UI inspiration). Applied to the EXISTING shop category filter: the separate category buttons now live in ONE dark-glass segmented container (thin blue outline, backdrop blur) and the active category is a raised pill that SLIDES between categories with a springy overshoot (translateX+width, cubic-bezier(.34,1.45,.5,1)), text cross-fades, product grid cards stagger in on filter change. Categories, labels, EN/ES and filtering unchanged; container scrolls horizontally on phones with the indicator tracking the active pill inside the scroll content and the active pill auto-centering. Customize/cart/checkout buttons, hero carousel, headshot-by-URL, email Customize button and EXPECTED_BACKEND 2026-12-17-COMPLETE2 all untouched; gallery arrows stay deleted. -->
 <html lang="en">
 <head>
-<!-- Visualet Designs site v9.7.72 (2026-12-17) — EMAIL BUTTON = CUSTOMIZE STYLE (Nathan screenshot: confirmation Track button was filled gradient; wants website Customize look): order-email Track button dark #070b16 fill, blue->magenta gradient BORDER via nested tables (bgcolor fallbacks), #4d9dff text, pill; Outlook VML dark fill + solid #ff2f9c stroke (no gradient stroke in VML). Same change in CRM BUILD 2026-12-17-U + backend 2026-12-17-COMPLETE2; EXPECTED_BACKEND=COMPLETE2. Labels/links unchanged; headshot URL, arrows deleted, carousel untouched. -->
-<!-- Visualet Designs site v9.7.71 (2026-12-17) — HEADSHOT BY URL (Nathan: "headshot doesnt show on website have it be a url"): About photo is URL-first. Default https://visualetdesigns.com/assets/headshot.jpg (upload that file to repo /assets/ and it shows automatically); Admin Profile Photo gains a URL field + Apply (https:// or assets/... validated, preview + About update, pushSync live for everyone), upload option kept, Reset clears to default chain. Fallback chain custom/default -> assets/logo-promo.png -> empty frame: never broken icon, never VD initials. URL strings pass materializeSyncPhotos untouched (only data: uploads); pullSync applies headshot URL incl. dirty-device merge path; legacy data-URL headshots still render. Backend stamp unchanged 2026-12-17-COMPLETE1; arrows deleted; carousel untouched. -->
+<!-- Visualet Designs site v9.7.70-mobilepic (2026-12-17) — v9.7.70 restored, only change: "Order Right From Your Phone" photo defaults to https://visualetdesigns.com/assets/mobilephotoVD.jpg with fallback to images/track-on-phone.jpg. Backend COMPLETE1 unchanged, carousel untouched. -->
 <!-- Visualet Designs site v9.7.70 (2026-12-17) — BACKEND COMPLETE PAIRING: EXPECTED_BACKEND=2026-12-17-COMPLETE1 to match WebsiteBackend-COMPLETE.gs (single-file full-replacement backend: sync/track/orders/emails/Stripe). No other behavior change vs v9.7.69; arrows deleted, image guard, carousel untouched. -->
 <!-- Visualet Designs site v9.7.69 (2026-12-16) — BACKEND SYNC FIX (Nathan: "Backend: unreachable / Load failed", latest catalog photos not showing): live endpoint verified returning Google HTML error "Script function not found: doGet" AND "doPost" — the deployed WebsiteBackend has NO doGet/doPost, so no website-only change can pull the backend catalog; companion WebsiteBackend-COMPLETE.gs restores doGet/doPost (sync/saveSync/uploadPhoto/track/orders/createOrder/notifyOrder/uploadArtwork) and must be pasted + deployed as a NEW version. Website-side fixes: (1) pullSync no longer blocked forever by the dirty flag — a device with unsaved changes still pulls, merging server photos/covers into the local catalog without discarding local edits; (2) pushSync pulls+merges server photos first so a stale device can never clobber the latest catalog photos; (3) HTML/missing-handler backend responses are detected and reported plainly instead of generic "Load failed", deterministic backend errors are not retried; (4) Retry sync = pull-merge first, then push only if still dirty; (5) EXPECTED_BACKEND=2026-12-16-SYNC1. v9.7.68 image guard/defaults, deleted arrows, carousel untouched. -->
 <!-- Visualet Designs site v9.7.68 (2026-12-16) — IMAGE REGRESSION FIX (Nathan: some images not loading / old non-relevant images on v9.7.67): root causes in the v9.7.65/66 arrow fixes — (1) vdImgKey over-normalized filenames (stripped -new/-final/-copy/-scaled/-edited suffixes + extension), so a NEW photo file collapsed into the OLD one and dedupe kept the first (old) entry; (2) vdHealGalleries ran on load + after backend pullSync and the result was PERSISTED, permanently dropping newer gallery entries from the saved catalog; (3) shipped default cover images/business-cards-gsweets.jpg does not exist on the live site (404, verified) and grid onerror hid the img with no fallback. Fix: heal/persist REMOVED (catalog never rewritten for images); dedupe is exact-URL only; vdDisplayImgs() render guard drops known-broken and other-products' default images, falls back to the product's own default gallery; grid/modal/bundle onerror falls back to the correct default image instead of hiding; bc-standard default cover/gallery now use existing live files only. Arrows stay deleted (v9.7.67). Carousel untouched. -->
@@ -91,36 +82,19 @@ button,a,input,select,textarea,label,[role="button"]{touch-action:manipulation;-
 .skip:focus{left:16px;top:16px}
 nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(94%,1340px);z-index:1000;
   display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px 10px 22px;border-radius:999px;
-  /* v9.7.77 TRUE liquid glass: genuinely translucent interior (page shows through,
-     frosted by nav::after blur). The living gradient is ONLY the masked ring on
-     nav::before — never a background layer under the glass (v9.7.76 bug: opaque
-     border-box gradient showed through the translucent interior = solid purple bar). */
-  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 42%,rgba(10,14,30,.18)),rgba(10,14,30,.42);
-  border:1.5px solid rgba(255,255,255,.10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),inset 1px 0 0 rgba(255,255,255,.06),0 22px 70px rgba(0,0,0,.62),0 0 24px rgba(168,85,247,.20),0 0 90px rgba(28,77,255,.18);
+  background:rgba(6,9,22,.62); /* v9.7.34: backdrop-filter moved to nav::after (below) — the nav itself no longer carries the blur, so swipes starting on the header scroll the page (same pattern as the live v9.7.33 product-sheet fix); the .62 translucency and frosted look are unchanged */
+  border:1px solid var(--glass-brd);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 60px rgba(0,0,0,.6),0 0 90px rgba(28,77,255,.16);
   transition:box-shadow .3s}
-nav::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:linear-gradient(115deg,#ff2f9c,#a855f7,#1c4dff,#22d3ee,#a855f7,#ff2f9c);background-size:300% 300%;background-position:0% 50%;
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
-  animation:vdRingTravel 9s linear infinite}
-nav>*{position:relative;z-index:1}
-@keyframes vdRingTravel{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-nav::after{content:"";position:absolute;inset:0;border-radius:inherit;-webkit-backdrop-filter:blur(20px) saturate(1.6) brightness(1.06);backdrop-filter:blur(20px) saturate(1.6) brightness(1.06);z-index:-1;pointer-events:none} /* v9.7.34: the header's frosted blur lives on this layer behind the header (same blur, same look) — the header itself has no backdrop-filter, so iPhone Safari routes swipes starting on the header to the page scroll */ /* v9.7.39: radius tuned 26px/180% -> 16px/1.5 (the values the mobile menu was tuned to in v9.7.20) — the fixed header is the one backdrop blur on screen for every page scroll, and 26px was the heaviest radius left on the site */
+nav::before{content:"";position:absolute;top:1px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+nav::after{content:"";position:absolute;inset:0;border-radius:inherit;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);z-index:-1;pointer-events:none} /* v9.7.34: the header's frosted blur lives on this layer behind the header (same blur, same look) — the header itself has no backdrop-filter, so iPhone Safari routes swipes starting on the header to the page scroll */ /* v9.7.39: radius tuned 26px/180% -> 16px/1.5 (the values the mobile menu was tuned to in v9.7.20) — the fixed header is the one backdrop blur on screen for every page scroll, and 26px was the heaviest radius left on the site */
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
-.brand img{height:50px;width:auto;max-width:170px;object-fit:contain;display:block;filter:drop-shadow(0 0 10px rgba(28,77,255,.55))} /* v9.7.33: restored to v9.7.23 — 54px, static glow, logo animation removed per Nathan */
+.brand img{height:54px;width:auto;filter:drop-shadow(0 0 10px rgba(28,77,255,.55))} /* v9.7.33: restored to v9.7.23 — 54px, static glow, logo animation removed per Nathan */
 .brand b{font-family:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;font-size:15px;letter-spacing:.2px;white-space:nowrap}
 .brand b span{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.nav-links{position:relative;display:flex;gap:2px;align-items:center;padding:4px;border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.01));box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.05)}
-.nav-ind{position:absolute;top:4px;left:0;height:calc(100% - 8px);width:0;border-radius:999px;pointer-events:none;will-change:transform,width;transform-origin:center;
-  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 45%,rgba(62,72,112,.28)),rgba(48,58,96,.52);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.5),0 0 16px rgba(168,85,247,.30);
-  transition:transform .6s cubic-bezier(.34,1.45,.5,1),width .6s cubic-bezier(.3,1.9,.4,1)}
-.nav-ind.morph{animation:vdPillMorph .6s cubic-bezier(.34,1.3,.5,1)}
-.nav-links a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--ink-soft);transition:color .3s ease,background-color .25s ease;white-space:nowrap}
-.nav-links a:hover{color:#fff;background-color:rgba(255,255,255,.06)}
-.nav-links a.active{background:linear-gradient(90deg,#ff7ac3,#c084fc,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;padding:9px 17px;border-radius:999px;font-weight:600;font-size:13.5px;color:var(--ink-soft);transition:.22s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(77,157,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-brd);background:rgba(77,157,255,.07);
   color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.22s;backdrop-filter:blur(10px)}
@@ -140,7 +114,7 @@ body:has(#mobileMenu.show) #burger{background:linear-gradient(#070b16,#070b16) p
 .mobile-menu{display:none}
 
 /* ============ BUTTONS ============ */
-.btn{backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 32px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 32px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;
   text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:transform .22s,box-shadow .22s,background .22s,color .22s;
   background:linear-gradient(#070b16,#070b16) padding-box,linear-gradient(120deg,var(--blue-electric),var(--magenta-neon)) border-box;
   color:var(--blue-bright);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.45)}
@@ -281,65 +255,11 @@ html.vd-tracklink #shop,html.vd-tracklink #canopies,html.vd-tracklink #how,html.
 
 /* ============ SHOP ============ */
 .shop-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:34px}
-/* v9.7.75 UI8 video refinement: living gradient border, morphing active pill, gradient active text.
-   Border trick: dark glass on padding-box, travelling magenta/purple/blue gradient on border-box,
-   transparent border lets the gradient show as the outline; background-position animation makes
-   the hues travel around the pill continuously. Element backgrounds don't scroll with the
-   overflow content, so the outline stays put while categories scroll inside on phones. */
-.pills{position:relative;display:flex;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;padding:5px;border-radius:999px;
-  border:0;background:transparent}
-.pills-wrap{position:relative;max-width:100%;min-width:0;border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.01) 45%,rgba(10,14,30,.16)),rgba(10,14,30,.42);
-  border:1.5px solid rgba(255,255,255,.10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.04),0 18px 44px rgba(0,0,0,.48),0 0 22px rgba(168,85,247,.26),0 0 40px rgba(28,77,255,.18);
-  backdrop-filter:blur(20px) saturate(1.6) brightness(1.05);-webkit-backdrop-filter:blur(20px) saturate(1.6) brightness(1.05)}
-.pills-wrap::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:linear-gradient(115deg,#ff2f9c,#a855f7,#1c4dff,#22d3ee,#a855f7,#ff2f9c);background-size:300% 300%;background-position:0% 50%;
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
-  animation:vdRingTravel 7s linear infinite;z-index:2}
-@keyframes vdPillBorder{0%{background-position:0 0,0% 50%}50%{background-position:0 0,100% 50%}100%{background-position:0 0,0% 50%}}
-.pills::-webkit-scrollbar{display:none}
-/* Active pill morphs while sliding: width easing overshoots harder than transform, so the pill
-   elongates mid-travel and settles; .morph adds a squash/stretch on the independent `scale`
-   property (composes with the translateX transform instead of overriding it). */
-.pill-ind{position:absolute;top:5px;left:0;height:calc(100% - 10px);width:0;border-radius:999px;pointer-events:none;will-change:transform,width;transform-origin:center;
-  background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.05) 45%,rgba(62,72,112,.30)),rgba(48,58,96,.55);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.5),0 0 16px rgba(168,85,247,.28);
-  transition:transform .6s cubic-bezier(.34,1.45,.5,1),width .6s cubic-bezier(.3,1.9,.4,1)}
-.pill-ind.morph{animation:vdPillMorph .6s cubic-bezier(.34,1.3,.5,1)}
-@keyframes vdPillMorph{0%{scale:1 1}35%{scale:1.07 .93}65%{scale:.99 1.02}100%{scale:1 1}}
-.pill{position:relative;z-index:1;flex:0 0 auto;min-height:44px;padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;color:rgba(226,232,255,.72);
-  background:transparent;border:1px solid transparent;transition:color .3s ease,background-color .25s ease,box-shadow .25s ease;white-space:nowrap}
-.pill.on{background:linear-gradient(90deg,#ff7ac3,#c084fc,#60a5fa);-webkit-background-clip:text;background-clip:text;
-  color:transparent;-webkit-text-fill-color:transparent}
-@media(hover:hover) and (pointer:fine){
-  .pill:not(.on):hover{color:#fff;background-color:rgba(255,255,255,.06);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 0 0 1px rgba(255,255,255,.05)}
-}
-.pill:focus-visible{outline:2px solid var(--blue-bright);outline-offset:-2px}
-/* v9.7.76 LIQUID GLASS surfaces: translucent layered glass, specular top light,
-   inner border light, refraction sheen, deep soft shadows. Backdrop blur only on
-   large surfaces (modals/sheets) — cards use layered translucency + sheen without
-   per-card backdrop-filter, so iPhone scroll stays smooth. */
-.pcard,.step,.tier,.track-card,.phone-band,.canopy-frame{
-  background-image:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 38%,rgba(255,255,255,0) 60%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.04),inset 1px 0 0 rgba(255,255,255,.05),0 24px 60px rgba(0,0,0,.5),0 0 34px rgba(28,77,255,.10)}
-.sheet,.drawer{
-  background-image:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 55%);
-  -webkit-backdrop-filter:blur(22px) saturate(1.6) brightness(1.05);backdrop-filter:blur(22px) saturate(1.6) brightness(1.05);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.06),0 34px 90px rgba(0,0,0,.65),0 0 44px rgba(168,85,247,.16)}
-@media(prefers-reduced-motion:reduce){
-  .pills-wrap::before,nav::before,.mobile-menu::before{animation:none}
-  .pill-ind,.nav-ind,.menu-ind{transition:none}
-  .pill-ind.morph,.nav-ind.morph,.menu-ind.morph{animation:none}
-}
-@keyframes vdCardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.grid.vd-stagger .pcard{animation:vdCardIn .5s cubic-bezier(.22,1,.36,1) both}
-.grid.vd-stagger .pcard:nth-child(2){animation-delay:.045s}.grid.vd-stagger .pcard:nth-child(3){animation-delay:.09s}
-.grid.vd-stagger .pcard:nth-child(4){animation-delay:.135s}.grid.vd-stagger .pcard:nth-child(5){animation-delay:.18s}
-.grid.vd-stagger .pcard:nth-child(6){animation-delay:.225s}.grid.vd-stagger .pcard:nth-child(7){animation-delay:.27s}
-.grid.vd-stagger .pcard:nth-child(8){animation-delay:.315s}.grid.vd-stagger .pcard:nth-child(n+9){animation-delay:.36s}
+.pills{display:flex;gap:9px;flex-wrap:wrap}
+.pill{padding:10px 20px;border-radius:999px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink-faint);
+  background:rgba(77,157,255,.05);border:1px solid rgba(77,157,255,.16);transition:.22s}
+.pill:hover{color:#fff;border-color:rgba(77,157,255,.4)}
+.pill.on{background:linear-gradient(#070b16,#070b16) padding-box,linear-gradient(120deg,var(--blue-electric),var(--magenta-neon)) border-box;color:var(--blue-bright);border-color:transparent;box-shadow:0 8px 24px rgba(28,77,255,.45)}
 .search{position:relative}
 .search input{background:rgba(8,12,26,.8);border:1px solid var(--glass-brd);border-radius:999px;padding:11px 18px 11px 42px;color:var(--ink);
   font-size:14px;width:230px;outline:none;transition:.22s}
@@ -347,7 +267,7 @@ html.vd-tracklink #shop,html.vd-tracklink #canopies,html.vd-tracklink #how,html.
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--ink-faint)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
 .pcard{border-radius:var(--r-lg);overflow:hidden;position:relative;cursor:pointer;
-  background:linear-gradient(180deg,rgba(15,22,46,.62),rgba(8,12,26,.68));border:1px solid rgba(77,157,255,.14);
+  background:linear-gradient(180deg,rgba(15,22,46,.88),rgba(8,12,26,.92));border:1px solid rgba(77,157,255,.14);
   box-shadow:0 26px 70px rgba(0,0,0,.58),0 0 46px rgba(28,77,255,.08),inset 0 1px 0 rgba(255,255,255,.07);
   transition:transform .3s,box-shadow .35s,border-color .3s;transform-style:preserve-3d}
 .pcard:hover{box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 90px rgba(28,77,255,.28),inset 0 1px 0 rgba(255,255,255,.12);border-color:rgba(77,157,255,.4)}
@@ -383,7 +303,7 @@ html.vd-tracklink #shop,html.vd-tracklink #canopies,html.vd-tracklink #how,html.
 /* ============ HOW IT WORKS ============ */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px}
 .step{border-radius:var(--r-lg);padding:38px 32px;position:relative;overflow:hidden;
-  background:rgba(10,14,30,.50);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);
+  background:rgba(8,12,26,.7);border:1px solid rgba(77,157,255,.13);backdrop-filter:blur(20px);
   box-shadow:0 20px 60px rgba(0,0,0,.45);transition:.3s}
 .step:hover{transform:translateY(-6px);border-color:rgba(77,157,255,.32);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(28,77,255,.18)}
 .step .num{position:absolute;top:14px;right:22px;font-family:Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;font-size:64px;font-weight:700;opacity:.09}
@@ -412,7 +332,7 @@ html.vd-tracklink #shop,html.vd-tracklink #canopies,html.vd-tracklink #how,html.
 /* ============ DESIGN SERVICES ============ */
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .tier{border-radius:var(--r-lg);padding:40px 34px;position:relative;overflow:hidden;text-align:center;
-  background:rgba(10,14,30,.52);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(20px);transition:.3s}
+  background:rgba(8,12,26,.72);border:1px solid rgba(77,157,255,.14);backdrop-filter:blur(20px);transition:.3s}
 .tier:hover{transform:translateY(-8px)}
 .tier::before{content:"";position:absolute;top:0;left:0;right:0;height:4px}
 .tier.silver::before{background:linear-gradient(90deg,#cfd9df,#9bb8ff)}
@@ -435,7 +355,7 @@ html.vd-tracklink #shop,html.vd-tracklink #canopies,html.vd-tracklink #how,html.
 
 /* ============ TRACK ORDER ============ */
 .track-card{max-width:640px;margin:0 auto;border-radius:32px;padding:clamp(28px,4vw,48px);text-align:center;
-  background:rgba(10,14,30,.55);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(24px);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+  background:rgba(8,12,26,.78);border:1px solid rgba(77,157,255,.16);backdrop-filter:blur(24px);box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
 .track-card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.07),transparent 45%);pointer-events:none}
 .tform{display:flex;gap:10px;margin:26px 0 8px;flex-wrap:wrap}
 .tform input{flex:1;min-width:180px;background:rgba(4,7,17,.7);border:1px solid var(--glass-brd);border-radius:14px;padding:14px 18px;color:var(--ink);font-size:15px;outline:none;transition:.2s}
@@ -476,7 +396,7 @@ html.vd-tracklink #shop,html.vd-tracklink #canopies,html.vd-tracklink #how,html.
   background:rgba(6,9,22,.72);
   backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5); /* v9.7.39: same tuning as the header — a fixed always-on-screen blur */
   box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 12px 32px rgba(0,0,0,.6),0 0 44px rgba(28,77,255,.2)}
-#chatFab .fab-logo{position:absolute;inset:0;background:url('https://visualetdesigns.com/logo.png') center/68% no-repeat;opacity:.95;filter:saturate(1.25);pointer-events:none}
+#chatFab .fab-logo{position:absolute;inset:0;background:url('logo.png') center/68% no-repeat;opacity:.95;filter:saturate(1.25);pointer-events:none}
 #chatFab .chat-dot{position:absolute;z-index:2;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9dffb9,#22c55e 58%,#15803d);border:2px solid #070b18;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(34,197,94,.9)} /* v9.5.0: sits OUTSIDE the circle, always visible; v9.7.23: static — no pulse loop */
 #chatFab .chat-dot svg{width:10px;height:10px;fill:#052b12}
 #chatFab .chat-dot.hide{display:none}
@@ -588,7 +508,7 @@ footer img{height:58px;margin:0 auto 16px;opacity:.98;filter:drop-shadow(0 0 18p
 .modal{position:fixed;inset:0;z-index:2100;display:flex;align-items:center;justify-content:center;padding:18px;pointer-events:none;visibility:hidden;transition:visibility 0s linear .38s} /* v9.7.39: closed modals (and their blurred .sheet) leave the compositing stack entirely — the visibility flip waits out the sheet's .38s close animation */
 .modal.show{pointer-events:auto;visibility:visible;transition:visibility 0s}
 .sheet{width:100%;max-width:920px;max-height:92vh;max-height:92svh;overflow-y:auto;border-radius:30px;position:relative;scrollbar-width:thin;scrollbar-color:rgba(77,157,255,.35) transparent;
-  background:rgba(10,14,30,.58);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.14); /* v9.7.20: frosted glass restored (was blur(30px) saturate(160%) in v9.7.13 — radius tuned to 18px for perf; backdrop is static under the v9.7.18 scroll-lock) */
+  background:rgba(7,10,22,.86);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(77,157,255,.2); /* v9.7.20: frosted glass restored (was blur(30px) saturate(160%) in v9.7.13 — radius tuned to 18px for perf; backdrop is static under the v9.7.18 scroll-lock) */
   box-shadow:0 50px 140px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.1);
   opacity:0;transform:translateY(40px) scale(.97);transition:.38s cubic-bezier(.2,.8,.3,1)}
 .modal.show .sheet{opacity:1;transform:none}
@@ -632,7 +552,7 @@ footer img{height:58px;margin:0 auto 16px;opacity:.98;filter:drop-shadow(0 0 18p
 
 /* ============ CART DRAWER ============ */
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);z-index:2200;display:flex;flex-direction:column;
-  background:rgba(10,14,30,.60);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-left:1px solid rgba(255,255,255,.14);contain:paint; /* v9.7.20: frosted glass restored (was blur(30px) in v9.7.13 — tuned to 18px); contain:paint scopes repaint to the drawer box (drawer has no overflow clip of its own; its shadow is the element's own and unaffected) */
+  background:rgba(7,10,22,.88);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-left:1px solid rgba(77,157,255,.2);contain:paint; /* v9.7.20: frosted glass restored (was blur(30px) in v9.7.13 — tuned to 18px); contain:paint scopes repaint to the drawer box (drawer has no overflow clip of its own; its shadow is the element's own and unaffected) */
   transform:translateX(105%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.25,1),visibility 0s linear .42s;box-shadow:-40px 0 100px rgba(0,0,0,.6)} /* v9.7.64: closed drawer leaves the tab/tap order entirely (was only translated off-screen) */
 .drawer.show{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.8,.25,1),visibility 0s}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:24px 26px;border-bottom:1px solid rgba(77,157,255,.14)}
@@ -950,7 +870,7 @@ section{overflow-x:clip}
 
 /* ============ PHONE BAND (iPhone mockup) ============ */
 .phone-band{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;border-radius:var(--r-lg);padding:64px 60px;position:relative;overflow:hidden;
-  background:linear-gradient(135deg,rgba(28,77,255,.12),rgba(255,79,168,.09)),rgba(10,14,30,.52);border:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(135deg,rgba(28,77,255,.12),rgba(255,79,168,.09)),rgba(8,12,26,.72);border:1px solid rgba(77,157,255,.18);
   box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 80px rgba(28,77,255,.12),inset 0 1px 0 rgba(255,255,255,.08)}
 .phone-photo{margin:0;flex-shrink:0;width:100%;max-width:560px;justify-self:center;align-self:center}
 .phone-photo img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
@@ -997,19 +917,14 @@ footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle
   .menu-veil{display:block;position:fixed;inset:0;z-index:998;background:rgba(3,6,14,.55);backdrop-filter:blur(12px) saturate(1.3);-webkit-backdrop-filter:blur(12px) saturate(1.3);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s} /* v9.7.20: frosted veil restored (was blur(30px) saturate(1.4) in v9.7.13 — 12px low-end radius for the full-viewport surface) */
   .menu-veil.show{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease,visibility 0s}
   .mobile-menu{position:fixed;top:112px;left:50%;transform:translateX(-50%) translateY(-18px) scale(.98);width:min(92%,400px);z-index:999; /* v9.5.3: ~20px breathing room under the header */
-    border:1.5px solid rgba(255,255,255,.10);border-radius:28px; /* v9.7.77: true translucent glass, gradient only on masked ring (::before) */
-    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 40%,rgba(10,14,30,.18)),rgba(10,14,30,.46);
-    backdrop-filter:blur(20px) saturate(1.6) brightness(1.06);-webkit-backdrop-filter:blur(20px) saturate(1.6) brightness(1.06);
+    border:1px solid rgba(77,157,255,.22);border-radius:28px; /* v9.5.1: same glass as the header — dark, subtle, no white frost */
+    background:rgba(6,9,22,.72);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5); /* v9.7.20: frosted glass restored (was blur(26px) saturate(180%) in v9.7.13 — tuned to 16px/1.5) */
     max-height:calc(100dvh - 130px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(77,157,255,.35) transparent; /* v9.7.14: scrolls inside its own rounded rect on short screens; v9.7.18: no scroll chaining to the page */
     padding:14px;flex-direction:column;gap:8px;opacity:0;pointer-events:none;
     transition:opacity .32s ease,transform .32s cubic-bezier(.2,.9,.3,1.2);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.6),0 0 90px rgba(28,77,255,.14)}
   .mobile-menu::-webkit-scrollbar{width:8px}.mobile-menu::-webkit-scrollbar-track{background:transparent;margin:28px 0}.mobile-menu::-webkit-scrollbar-thumb{background:rgba(77,157,255,.35);border-radius:8px;border:2px solid transparent;background-clip:padding-box} /* v9.7.14: glass scrollbar, track margin = corner radius so the thumb stays inside the rounded rect */
-  .mobile-menu::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:linear-gradient(115deg,#ff2f9c,#a855f7,#1c4dff,#22d3ee,#a855f7,#ff2f9c);background-size:300% 300%;background-position:0% 50%;
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
-  animation:vdRingTravel 9s linear infinite;z-index:2}
+  .mobile-menu::before{content:"";position:absolute;top:1px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);pointer-events:none} /* header's top sheen */
   .mobile-menu.show{display:flex;opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0) scale(1)}
   .mobile-menu a{position:relative;display:block;flex-shrink:0;text-decoration:none;text-align:center;padding:15px 18px;border-radius:18px;font-weight:700;font-size:15.5px;letter-spacing:.01em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55); /* v9.7.14: flex-shrink:0 so links scroll instead of squashing when the menu hits its max-height */
     background:rgba(10,15,32,.32);backdrop-filter:blur(12px) saturate(1.4);-webkit-backdrop-filter:blur(12px) saturate(1.4); /* v9.5.4: clear glass center — the gradient lives ONLY on the border (::before); v9.7.20: pill frost restored (was blur(20px) saturate(160%) in v9.7.13 — tuned to 12px) */
@@ -1021,14 +936,6 @@ footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle
     -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
     pointer-events:none}
   .mobile-menu a span{color:#fff}
-  .menu-ind{position:absolute;left:14px;right:14px;top:0;height:0;border-radius:18px;pointer-events:none;z-index:0;will-change:transform,height;transform-origin:center;
-    background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 45%,rgba(62,72,112,.28)),rgba(48,58,96,.52);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(0,0,0,.35),0 8px 22px rgba(0,0,0,.5),0 0 16px rgba(168,85,247,.30);
-    transition:transform .6s cubic-bezier(.34,1.45,.5,1),height .6s cubic-bezier(.3,1.9,.4,1)}
-  .menu-ind.morph{animation:vdPillMorph .6s cubic-bezier(.34,1.3,.5,1)}
-  .mobile-menu a{z-index:1;min-height:52px;display:flex;align-items:center;justify-content:center}
-  .mobile-menu a.active{background:rgba(255,255,255,.04)}
-  .mobile-menu a.active span{background:linear-gradient(90deg,#ff7ac3,#c084fc,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
   .mobile-menu a:active{transform:scale(.96);filter:brightness(1.25)}
   .mobile-menu.show a{animation:menuPill .5s cubic-bezier(.2,.9,.3,1.15) both}
   .mobile-menu.show a:nth-child(2){animation-delay:.05s}.mobile-menu.show a:nth-child(3){animation-delay:.1s}
@@ -1050,7 +957,7 @@ footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle
 }
 @media(max-width:560px){
   nav{padding:3px 10px 3px 14px;gap:8px} /* v9.7.23: tighter phone header — at 360px the logo + 3 icon buttons crossed the right edge by 5px */ /* v9.7.44: vertical padding 8px→3px absorbs most of the bigger logo below — the pill grows 4px total and the cart badge (top:-4px) still lands inside the pill edge */
-  .brand img{height:54px;max-width:150px;filter:drop-shadow(0 0 16px rgba(28,77,255,.85))} /* v9.7.44: bigger + more visible on phones per Nathan (44px since v9.7.33) — stronger resting glow, phones only; desktop keeps 54px and the softer glow */
+  .brand img{height:58px;filter:drop-shadow(0 0 16px rgba(28,77,255,.85))} /* v9.7.44: bigger + more visible on phones per Nathan (44px since v9.7.33) — stronger resting glow, phones only; desktop keeps 54px and the softer glow */
   .nav-actions{gap:6px}
   .grid{grid-template-columns:1fr}
   .fan{--cw:min(280px,72vw);--fx:.34}
@@ -1159,173 +1066,6 @@ footer .foot-text{vertical-align:middle} /* v9.7.51: pair partner for the toggle
   .pm-expand svg{width:17px;height:17px}
   .pm-body{flex:1 1 auto}
 }
-
-/* ===== v9.7.78 ANIMATION PASS (Nathan: "needs more animation we are getting there") ===== */
-.reveal{filter:blur(9px);transition:opacity .85s ease,transform .85s var(--ease-premium),filter .85s ease}
-.reveal.in{filter:blur(0)}
-@keyframes vdCardIn78{from{opacity:0;transform:translateY(26px) scale(.97);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
-.pcard{animation:vdCardIn78 .65s cubic-bezier(.22,1.2,.36,1) both}
-.grid.vd-stagger .pcard{animation:vdCardIn78 .65s cubic-bezier(.22,1.2,.36,1) both}
-.pcard::before{content:"";position:absolute;top:0;bottom:0;left:-80%;width:55%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);transition:left .7s ease}
-@media(hover:hover) and (pointer:fine){.pcard:hover{transform:translateY(-8px) scale(1.015)}.pcard:hover::before{left:135%}}
-.pcard:active{transform:scale(.965);transition-duration:.12s}
-.btn,.addbtn{position:relative;overflow:hidden}
-.btn::after{content:"";position:absolute;top:0;bottom:0;left:-75%;width:48%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:skewX(-20deg);transition:left .6s ease}
-.btn:hover::after,.btn:active::after,.addbtn:active::after{left:145%}
-.btn:active,.addbtn:active{transform:scale(.95);transition:transform .13s cubic-bezier(.34,1.8,.5,1)}
-.btn{background-size:100% 100%,220% 220%;transition:transform .25s cubic-bezier(.34,1.45,.5,1),box-shadow .25s,background-position .8s ease,color .22s}
-.btn:hover{background-position:0 0,100% 50%}
-.pill-ind,.nav-ind,.menu-ind{transition:transform .68s cubic-bezier(.3,1.65,.4,1),width .68s cubic-bezier(.28,2.05,.4,1)}
-.pill-ind.morph,.nav-ind.morph,.menu-ind.morph{animation:vdPillMorph78 .68s cubic-bezier(.34,1.3,.5,1)}
-@keyframes vdPillMorph78{0%{scale:1 1}32%{scale:1.12 .90}58%{scale:.97 1.04}78%{scale:1.02 .99}100%{scale:1 1}}
-@keyframes vdGradText{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.nav-links a.active,.pill.active,#mobileMenu a.active{background-size:220% 220%;animation:vdGradText 3.2s ease-in-out infinite}
-.sheet{transform:translateY(52px) scale(.94);transition:opacity .42s ease,transform .52s cubic-bezier(.28,1.45,.4,1)}
-.drawer{transition:transform .52s cubic-bezier(.28,1.35,.4,1),visibility 0s linear .52s}
-.drawer.show{transition:transform .52s cubic-bezier(.28,1.35,.4,1),visibility 0s}
-.overlay{transition:opacity .42s ease,visibility 0s linear .42s}
-.overlay.show{transition:opacity .42s ease,visibility 0s}
-.hero h1 .vd-word{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2deg);filter:blur(8px);animation:vdWordIn .85s cubic-bezier(.22,1.25,.36,1) forwards;animation-delay:calc(var(--wi,0)*90ms)}
-.hero h1 .grad .vd-word{background:var(--grad);background-size:220% 220%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:vdWordIn .85s cubic-bezier(.22,1.25,.36,1) forwards,vdGradText 7s ease-in-out infinite;animation-delay:calc(var(--wi,0)*90ms),0s}
-@keyframes vdWordIn{to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes vdCtaGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.45),0 0 0 rgba(255,47,156,0)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 34px rgba(28,77,255,.35),0 0 34px rgba(255,47,156,.38)}}
-.hero-cta .btn.solid{animation:vdCtaGlow 2.8s ease-in-out infinite}
-#pmPrice.vd-tick,#cartTotal.vd-tick{display:inline-block;animation:vdTickPop .45s cubic-bezier(.34,1.7,.5,1)}
-@keyframes vdTickPop{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
-.toast{transform:translateX(-50%) translateY(110px) scale(.92);transition:transform .55s cubic-bezier(.3,1.65,.4,1),opacity .35s ease}
-.toast.show{transform:translateX(-50%) translateY(0) scale(1)}
-@media(prefers-reduced-motion:reduce){.reveal{filter:none}.hero h1 .vd-word{opacity:1;transform:none;filter:none;animation:none}.hero-cta .btn.solid,.nav-links a.active,.pill.active,#mobileMenu a.active{animation:none}.pcard::before,.btn::after{display:none}}
-
-/* ===== v9.7.79 NAV / CLEAR GLASS / PERF (Nathan screenshots) ===== */
-nav{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 42%,rgba(10,14,30,.10)),rgba(8,12,28,.30);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.55),0 0 34px rgba(255,47,156,.30),0 0 64px rgba(28,77,255,.42),0 10px 34px rgba(28,77,255,.30)}
-nav::after{-webkit-backdrop-filter:blur(12px) saturate(1.35) brightness(1.02);backdrop-filter:blur(12px) saturate(1.35) brightness(1.02)}
-nav::before,.mobile-menu::before{animation-duration:14s}
-.pills-wrap::before{animation-duration:12s}
-.brand{flex:0 1 auto;min-width:0;overflow:hidden}
-.brand img{height:52px;width:auto;max-width:158px;object-fit:contain;flex:none}
-.nav-ind,.menu-ind,.pill-ind{will-change:auto;
-  background:linear-gradient(120deg,rgba(28,77,255,.38),rgba(7,11,22,.92) 48%,rgba(255,47,156,.34)),#070b16;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),inset 0 0 0 1px rgba(96,165,250,.55),inset 0 -1px 0 rgba(255,47,156,.45),0 8px 22px rgba(0,0,0,.5),0 0 20px rgba(168,85,247,.42),0 0 34px rgba(28,77,255,.28)}
-.nav-ind.morph,.menu-ind.morph,.pill-ind.morph{will-change:scale}
-.pills-wrap{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.01) 45%,rgba(10,14,30,.10)),rgba(8,12,28,.30);
-  -webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 16px 40px rgba(0,0,0,.46),0 0 30px rgba(255,47,156,.22),0 0 52px rgba(28,77,255,.34)}
-.mobile-menu{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 40%,rgba(10,14,30,.10)),rgba(8,12,28,.34)!important;
-  -webkit-backdrop-filter:blur(12px) saturate(1.35)!important;backdrop-filter:blur(12px) saturate(1.35)!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 26px 70px rgba(0,0,0,.58),0 0 34px rgba(255,47,156,.26),0 0 64px rgba(28,77,255,.36)}
-.mobile-menu a{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(7,11,22,.55)}
-.sheet,.drawer{-webkit-backdrop-filter:blur(14px) saturate(1.35);backdrop-filter:blur(14px) saturate(1.35)}
-.btn,.icon-btn{-webkit-backdrop-filter:none;backdrop-filter:none}
-.reveal{filter:none;transition:opacity .6s ease,transform .6s var(--ease-premium)}
-.reveal.in{filter:none}
-.pcard,.grid.vd-stagger .pcard{animation:vdCardIn .5s cubic-bezier(.22,1,.36,1) both}
-.hero h1 .vd-word{filter:none}
-@keyframes vdWordIn{to{opacity:1;transform:none}}
-.nav-links a.active,.pill.active,#mobileMenu a.active{animation-duration:6s}
-.blob{will-change:auto}
-@media(max-width:560px){
-  nav{padding:6px 10px 6px 14px;gap:8px;min-height:58px}
-  .brand img{height:44px;max-width:122px}
-  .nav-actions{flex:none}
-}
-@media(prefers-reduced-motion:reduce){nav::before,.pills-wrap::before,.mobile-menu::before{animation:none}}
-
-/* ===== v9.7.80 PRINT SHOP REDESIGN + CLIENT PORTAL ===== */
-#shop{position:relative}
-#shop::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 420px at 12% 0%,rgba(28,77,255,.14),transparent 65%),radial-gradient(680px 400px at 92% 18%,rgba(255,47,156,.10),transparent 65%)}
-#shop .wrap{position:relative}
-.shop-chips{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}
-.shop-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink-soft);
-  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.01)),rgba(10,14,30,.34);border:1px solid rgba(255,255,255,.12);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 28px rgba(0,0,0,.35)}
-.shop-chip svg{width:15px;height:15px;color:var(--blue-bright)}
-.shop-chip b{color:#fff}
-.shop-bar{position:sticky;top:96px;z-index:40;padding:12px;border-radius:28px;gap:12px;
-  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 45%,rgba(10,14,30,.14)),rgba(10,14,30,.34);
-  border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 22px 54px rgba(0,0,0,.45),0 0 30px rgba(28,77,255,.14)}
-.shop-bar .pills-wrap{flex:1 1 auto;min-width:0}
-.shop-bar .search{flex:0 1 280px}
-.shop-bar .search input{width:100%;height:52px;background:rgba(4,7,17,.55)}
-.shop-bar .search input:focus{width:100%}
-.grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px}
-.pcard{border-radius:28px;background:linear-gradient(180deg,rgba(20,30,64,.50),rgba(8,12,26,.62));border-color:rgba(255,255,255,.10)}
-.pcard:hover{transform:translateY(-6px)}
-.pimg{aspect-ratio:4/3.1;background:radial-gradient(120% 110% at 50% 0%,rgba(77,157,255,.28),transparent 55%),radial-gradient(90% 90% at 85% 100%,rgba(255,47,156,.20),transparent 60%),linear-gradient(150deg,#1b2750,#0a1128 72%)}
-.pimg img{transition:transform .55s cubic-bezier(.2,.7,.3,1)}
-.pcard:hover .pimg img{transform:scale(1.07)}
-.pbadge{top:16px;left:16px;padding:8px 16px;letter-spacing:1.1px}
-.pturn{top:16px;right:16px;padding:8px 14px;background:rgba(4,7,17,.58);border-color:rgba(255,255,255,.14);backdrop-filter:none}
-.pbody{padding:24px 24px 26px}
-.pcat{margin-bottom:9px}
-.pname{font-size:20.5px;line-height:1.25;margin-bottom:9px}
-.pdesc{font-size:14px;line-height:1.55;margin-bottom:20px;min-height:43px}
-.prow{padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
-.price{font-size:29px}
-.price small{display:block;font-size:11.5px;letter-spacing:.4px;margin-top:2px}
-.addbtn{padding:13px 26px;font-size:14.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(28,77,255,.35),0 0 20px rgba(255,47,156,.16)}
-@media(max-width:720px){.shop-bar{top:84px;border-radius:24px}.shop-bar .search{flex:1 1 100%}.grid{grid-template-columns:1fr;gap:22px}.pimg{aspect-ratio:16/11}.shop-chips{margin-bottom:20px}}
-/* portal: distinct app-like shell */
-.track-card{max-width:760px;border-radius:36px;text-align:left;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01) 40%),rgba(9,13,30,.42);
-  border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px) saturate(1.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 34px 90px rgba(0,0,0,.55),0 0 44px rgba(28,77,255,.16),0 0 30px rgba(255,47,156,.10)}
-.tform{margin-top:4px}
-.portal{animation:fadeUp .45s ease}
-.portal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.09)}
-.portal-top h3{font-size:22px;color:#fff;margin:2px 0 4px}
-.portal-eyebrow{font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--blue-bright)}
-.portal-meta{font-size:13.5px;color:var(--ink-faint);line-height:1.6}
-.portal-progress{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin:18px 0 6px}
-.portal-progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue-electric),#a855f7,var(--magenta-neon));transition:width .7s cubic-bezier(.22,1,.36,1)}
-.portal-actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 4px}
-.portal-actions .btn{flex:1 1 150px;padding:14px 18px}
-.portal-proof{margin:22px 0;padding:20px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.01)),rgba(7,11,26,.50);
-  border:1px solid rgba(255,47,156,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 34px rgba(255,47,156,.14)}
-.portal-proof h4{color:#fff;font-size:18px;margin:0 0 6px}
-.portal-proof p{color:var(--ink-soft);font-size:14px;line-height:1.6;margin:0 0 14px}
-.portal-proof img{width:100%;max-height:520px;object-fit:contain;border-radius:16px;background:#fff;margin-bottom:14px}
-.portal-proof textarea{width:100%;min-height:76px;border-radius:14px;background:rgba(4,7,17,.65);border:1px solid var(--glass-brd);color:var(--ink);padding:13px 15px;font:inherit;font-size:16px;resize:vertical}
-.portal-proof .portal-actions{margin-bottom:0}
-.portal-note{margin:18px 0;padding:15px 18px;border-radius:16px;font-size:14px;line-height:1.55;color:var(--ink-soft);background:rgba(77,157,255,.08);border:1px solid rgba(77,157,255,.22)}
-.portal-note.ok{color:#b9ffd2;background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.35)}
-.tl-status{background:linear-gradient(#070b16,#070b16) padding-box,linear-gradient(120deg,var(--blue-electric),var(--magenta-neon)) border-box;border:1px solid transparent;color:var(--blue-bright)}
-
-/* ===== v9.7.81 SEARCH + BRIGHTER SHOP + NAV/TOOLBAR ===== */
-#shop{scroll-margin-top:132px}
-section{scroll-margin-top:124px}
-#shop::before{background:
-  radial-gradient(900px 520px at 8% -4%,rgba(28,77,255,.30),transparent 62%),
-  radial-gradient(820px 500px at 96% 10%,rgba(255,47,156,.22),transparent 62%),
-  radial-gradient(700px 620px at 50% 58%,rgba(124,58,237,.16),transparent 66%),
-  linear-gradient(180deg,rgba(28,50,120,.20),rgba(10,16,40,.06) 42%,rgba(255,47,156,.05))}
-#shop .sec-sub{color:#c3cbE6}
-.shop-chip{color:#e6ebff;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03)),rgba(18,28,64,.52);border-color:rgba(147,197,253,.28);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 32px rgba(0,0,0,.38),0 0 22px rgba(28,77,255,.16)}
-.shop-bar{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(16,24,56,.20)),rgba(14,20,46,.52);
-  border-color:rgba(147,197,253,.22);transition:background .3s ease,box-shadow .3s ease,border-color .3s ease}
-.shop-bar.is-stuck{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.01) 40%),rgba(8,12,30,.88);
-  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
-  border-color:rgba(147,197,253,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 26px 60px rgba(0,0,0,.62),0 0 36px rgba(28,77,255,.24),0 0 26px rgba(255,47,156,.16);z-index:60}
-.shop-bar .search input{background:rgba(6,10,26,.72);color:#fff;border-color:rgba(147,197,253,.30)}
-.shop-bar .search input::placeholder{color:#aeb9d8}
-.pcard{background:linear-gradient(180deg,rgba(38,54,112,.58),rgba(14,20,48,.72));border:1px solid rgba(147,197,253,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 24px 54px rgba(0,0,0,.46),0 0 28px rgba(28,77,255,.14)}
-.pcard:hover{border-color:rgba(255,122,195,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 30px 66px rgba(0,0,0,.52),0 0 38px rgba(255,47,156,.22),0 0 30px rgba(28,77,255,.24)}
-.pimg{background:radial-gradient(120% 110% at 50% 0%,rgba(96,165,250,.46),transparent 58%),radial-gradient(90% 90% at 85% 100%,rgba(255,47,156,.32),transparent 62%),linear-gradient(150deg,#2a3a78,#121d44 74%)}
-.pimg img{object-position:center 38%}
-.pimg::after{background:linear-gradient(180deg,transparent 52%,rgba(5,8,20,.22) 76%,rgba(6,10,28,.62))}
-.pdesc{color:#b9c3e2}
-.pcat{color:#7db4ff}
-.price{color:#fff}
-.brand img{height:62px;max-width:196px}
-@media(max-width:1120px){.brand img{height:56px;max-width:172px}}
-@media(max-width:560px){nav{min-height:66px;padding:6px 10px 6px 12px}.brand img{height:52px;max-width:148px}}
-@media(max-width:720px){#shop{scroll-margin-top:112px}section{scroll-margin-top:104px}.shop-bar{top:92px}}
-.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:999px;border:1px solid rgba(147,197,253,.30);
-  background:rgba(28,77,255,.20);color:#dbeafe;font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
-.search.has-q .search-clear{display:inline-flex}
-.shop-bar .search input{padding-right:50px}
 </style>
 <script>
 /* v9.7.54: i18n paint gate — mirrors the LANG init in the i18n block below.
@@ -1381,8 +1121,8 @@ section{scroll-margin-top:124px}
 
 <!-- NAV -->
 <nav id="nav">
-  <a class="brand" href="#home" aria-label="Visualet Designs home"><img decoding="async" src="https://visualetdesigns.com/logo.png" alt="Visualet Designs logo" onerror="if(this.dataset.fb)return;this.dataset.fb=1;this.src='https://visualetdesigns.com/assets/logo-promo.png'"></a>
-  <div class="nav-links" id="navLinks"><span class="nav-ind" aria-hidden="true"></span>
+  <a class="brand" href="#home"><img decoding="async" src="logo.png" alt="Visualet Designs logo"></a>
+  <div class="nav-links">
     <a href="#shop" data-i18n="nav.shop">Shop</a>
     <a href="#canopies" data-i18n="nav.canopies">Canopies</a>
     <a href="#how" data-i18n="nav.how">How It Works</a>
@@ -1400,7 +1140,7 @@ section{scroll-margin-top:124px}
   </div>
 </nav>
 <div class="menu-veil" id="menuVeil" aria-hidden="true"></div>
-<div class="mobile-menu" id="mobileMenu"><span class="menu-ind" aria-hidden="true"></span>
+<div class="mobile-menu" id="mobileMenu">
   <a href="#shop"><span data-i18n="nav.shop">Shop</span></a><a href="#canopies"><span data-i18n="nav.canopies">Canopies</span></a><a href="#how"><span data-i18n="nav.how">How It Works</span></a><a href="#bundles"><span data-i18n="nav.bundles">Bundles</span></a>
   <a href="#design"><span data-i18n="nav.design">Design</span></a><a href="#track"><span data-i18n="nav.track">Track Order</span></a><a href="#reviews"><span data-i18n="nav.reviews">Reviews</span></a><a href="#contact"><span data-i18n="nav.contact">Contact</span></a>
   <div class="lang-toggle lang-toggle-menu" role="group" aria-label="Language / Idioma"><span class="lang-ic" aria-hidden="true"><svg class="ic"><use href="#i-globe"/></svg></span><button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="es">ES</button></div>
@@ -1463,15 +1203,9 @@ section{scroll-margin-top:124px}
     <h2 class="sec-title reveal" data-i18n-html="shop.title">Shop <span class="grad">Print Products</span></h2>
     <p class="sec-sub reveal" data-i18n="shop.sub">Every package includes custom design service, professional full-color printing, and free shipping. Choose your quantity — the price updates instantly.</p>
     <div class="accent reveal"></div>
-    <div class="shop-chips reveal">
-      <span class="shop-chip"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="shop.chip1">Custom design included</span></span>
-      <span class="shop-chip"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="shop.chip2">Proof before we print</span></span>
-      <span class="shop-chip"><svg class="ic"><use href="#i-truck"/></svg><span data-i18n="shop.chip3">Free shipping</span></span>
-      <span class="shop-chip"><svg class="ic"><use href="#i-clock"/></svg><b data-i18n="shop.chip4">3–5 business days</b></span>
-    </div>
     <div class="shop-bar reveal">
-      <div class="pills-wrap"><div class="pills" id="catPills"></div></div>
-      <div class="search" id="searchWrap"><svg class="ic"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search products…" aria-label="Search products" data-i18n-ph="shop.search" data-i18n-aria="aria.search"><button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button></div>
+      <div class="pills" id="catPills"></div>
+      <div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search products…" aria-label="Search products" data-i18n-ph="shop.search" data-i18n-aria="aria.search"></div>
     </div>
     <div class="grid" id="productGrid"></div>
   </div>
@@ -1547,7 +1281,7 @@ section{scroll-margin-top:124px}
         </div>
         <a class="btn solid" href="#shop" data-i18n="mob.cta">Start an Order</a>
       </div>
-      <figure class="phone-photo reveal" aria-hidden="true"><img id="mobilePhoto" src="https://visualetdesigns.com/assets/mobilephotoVD.jpg" alt="Visualet Designs on mobile" loading="lazy" decoding="async" onerror="vdMobilePhotoErr(this)"></figure>
+      <figure class="phone-photo reveal" aria-hidden="true"><img src="https://visualetdesigns.com/assets/mobilephotoVD.jpg" alt="Hand holding a phone showing the Visualet Designs order tracking page" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/track-on-phone.jpg'"></figure>
     </div>
   </div>
 </section>
@@ -1637,7 +1371,7 @@ section{scroll-margin-top:124px}
 </section>
 </main>
 
-<footer><div class="wrap"><img src="https://visualetdesigns.com/assets/logo-promo.png" alt="Visualet Designs" loading="lazy" decoding="async"><div class="foot-brand" data-i18n="foot.brand">© 2026 Visualet Designs — Designed by Nathan Salamanca</div><div class="foot-tag" data-i18n="foot.tag">Design • Print • Branding</div><a class="foot-text" href="sms:+19518061586?body=Hi!%20I%27d%20like%20to%20ask%20about%20a%20print%20order%20from%20Visualet%20Designs."><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="foot.text">Text us: 951-806-1586</span></a><div class="lang-toggle lang-toggle-foot" role="group" aria-label="Language / Idioma"><span class="lang-ic" aria-hidden="true"><svg class="ic"><use href="#i-globe"/></svg></span><button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="es">ES</button></div></div></footer>
+<footer><div class="wrap"><img src="logo.png" alt="Visualet Designs" loading="lazy" decoding="async"><div class="foot-brand" data-i18n="foot.brand">© 2026 Visualet Designs — Designed by Nathan Salamanca</div><div class="foot-tag" data-i18n="foot.tag">Design • Print • Branding</div><a class="foot-text" href="sms:+19518061586?body=Hi!%20I%27d%20like%20to%20ask%20about%20a%20print%20order%20from%20Visualet%20Designs."><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="foot.text">Text us: 951-806-1586</span></a><div class="lang-toggle lang-toggle-foot" role="group" aria-label="Language / Idioma"><span class="lang-ic" aria-hidden="true"><svg class="ic"><use href="#i-globe"/></svg></span><button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="es">ES</button></div></div></footer>
 
 <!-- OVERLAY -->
 <div class="overlay" id="overlay"></div>
@@ -1868,7 +1602,6 @@ try{document.documentElement.lang=LANG}catch(e){}
 const I18N_ES={
 /* ---- shop grid / cards ---- */
 "No products found":"No se encontraron productos",
-"Proof approval is being switched on — text us at 951-806-1586 and we'll handle it right away.":"La aprobación de prueba se está activando — escríbenos al 951-806-1586 y lo resolvemos enseguida.",
 "Try a different search or category.":"Prueba con otra búsqueda o categoría.",
 " starting":" desde",
 "starting":"desde",
@@ -2344,21 +2077,6 @@ const I18N_ES={
 "des.eyebrow":"Servicios Solo de Diseño",
 "des.title":"Paquetes de <span class=\"grad\">Logos</span>",
 "des.sub":"Sin plantillas — logos personalizados creados alrededor de tu marca. Agrega cualquier paquete a tu carrito.",
-"shop.chip1":"Diseño personalizado incluido","shop.chip2":"Prueba antes de imprimir","shop.chip3":"Envío gratis","shop.chip4":"3–5 días hábiles",
-"Your proof is ready":"Tu prueba está lista","Review your proof carefully — spelling, phone number, colors. Nothing prints until you approve.":"Revisa tu prueba con cuidado — ortografía, teléfono y colores. Nada se imprime hasta que apruebes.",
-"Approve proof":"Aprobar prueba","Request changes":"Pedir cambios","Tell us what to change…":"Cuéntanos qué cambiar…",
-"Your proof will appear here as soon as it's ready. Questions? Text us and we'll send it right over.":"Tu prueba aparecerá aquí en cuanto esté lista. ¿Preguntas? Escríbenos y te la enviamos.",
-"View proof":"Ver prueba","Proof approved — your job is cleared for production.":"Prueba aprobada — tu trabajo está listo para producción.",
-"Changes requested — we're revising your design.":"Cambios solicitados — estamos revisando tu diseño.",
-"Please tell us what to change first.":"Primero cuéntanos qué cambiar.",
-"Approve this proof and send it to production?":"¿Aprobar esta prueba y enviarla a producción?",
-"Sending…":"Enviando…","Proof approved ✓":"Prueba aprobada ✓","Changes sent ✓":"Cambios enviados ✓",
-"We couldn't send that — text us at 951-806-1586 and we'll handle it.":"No pudimos enviarlo — escríbenos al 951-806-1586 y lo resolvemos.",
-"Reorder":"Volver a pedir","Text Us":"Escríbenos","Call":"Llamar","Track package":"Rastrear paquete",
-"Added to cart at current prices":"Agregado al carrito a precios actuales",
-"Some items are no longer available and were skipped: {names}":"Algunos artículos ya no están disponibles y se omitieron: {names}",
-"Prices updated since your last order":"Los precios se actualizaron desde tu último pedido",
-"Client Portal":"Portal del Cliente","Order summary":"Resumen del pedido",
 "trk.eyebrow":"Portal del Cliente",
 "trk.title":"Rastrea <span class=\"grad\">Tu Pedido</span>",
 "trk.sub":"Ingresa tu número de pedido y tu correo para ver exactamente en qué punto va tu trabajo — desde el diseño hasta la entrega.",
@@ -2513,7 +2231,7 @@ function setLang(l){
   try{localStorage.setItem(LANG_KEY,LANG)}catch(e){}
   applyI18n();
   const R=f=>{try{f()}catch(e){}};
-  R(()=>renderPills());R(()=>{if(window.vdNavIndicator)requestAnimationFrame(()=>vdNavIndicator(false))});R(()=>renderGrid());R(()=>renderTiers());R(()=>renderBundles());R(()=>renderCart());
+  R(()=>renderPills());R(()=>renderGrid());R(()=>renderTiers());R(()=>renderBundles());R(()=>renderCart());
   R(()=>renderChatPromo());R(()=>renderChatQuick());
   R(()=>{const pc=$("#phonePayCopy");if(pc)pc.textContent=t("The full print shop fits in your pocket — browse products, upload art, pay securely by card, Apple Pay or Google Pay, and track your order from anywhere.")});
   R(()=>{if(typeof pmState!=="undefined"&&pmState&&pmState.product&&$("#pModal")&&$("#pModal").classList.contains("show")){const sv={id:pmState.product.id,rungIdx:pmState.rungIdx,opts:Object.assign({},pmState.opts),art:pmState.art,reward:pmState.reward,gi:pmState.gi};openProduct(sv.id);pmState.rungIdx=sv.rungIdx;pmState.opts=sv.opts;pmState.art=sv.art;pmState.reward=sv.reward;renderPmRungs();renderPmOpts();renderPmArt();updatePmPrice()}});
@@ -2645,7 +2363,7 @@ let activeCat = "All", searchQ = "";
 let pmState = null; // {product, rungIdx, opts:{}, gi:0}
 
 /* ================= V2: SETTINGS + DATA MIGRATION ================= */
-const LS2 = {pay:"vd_payments_v1", covers:"vd_hero_covers_v1", headshot:"vd_headshot_v1", mobilePhoto:"vd_mobilephoto_v1", chat:"vd_chatpromo_v1"};
+const LS2 = {pay:"vd_payments_v1", covers:"vd_hero_covers_v1", headshot:"vd_headshot_v1", chat:"vd_chatpromo_v1"};
 // v1 -> v2: migrate img/gallery to images[] (first entry = cover)
 products.forEach(p=>{
   if(!Array.isArray(p.images)||!p.images.length){
@@ -2995,49 +2713,12 @@ const ART_EXT=/\.(pdf|ai|eps|png|jpe?g|tiff?|svg)$/i;
 const ART_MAX=25*1024*1024, ART_MAX_COUNT=10;
 
 /* ================= ABOUT HEADSHOT ================= */
-const VD_HEADSHOT_DEFAULT="https://visualetdesigns.com/assets/headshot.jpg";
-const VD_HEADSHOT_LOGO="https://visualetdesigns.com/assets/logo-promo.png";
-/* v9.7.71: validate + normalize a headshot URL. Accepts https:// hosted URLs,
-   site-relative assets/... (or /assets/...), and legacy data:image uploads.
-   Returns "" for anything else. */
-function vdValidHeadshotUrl(v){
-  v=String(v||"").trim(); if(!v) return "";
-  if(/^data:image\//i.test(v)) return v;
-  if(/^https:\/\/[^\s"'<>]+$/i.test(v)) return v;
-  const rel=v.replace(/^\.?\//,"");
-  if(/^assets\/[^\s"'<>]+$/i.test(rel)) return "https://visualetdesigns.com/"+rel;
-  return "";
-}
-function vdHeadshotSrc(){
-  const custom=vdValidHeadshotUrl(load(LS2.headshot,""));
-  return custom||VD_HEADSHOT_DEFAULT;
-}
-/* Fallback chain: chosen/default photo -> logo -> empty frame.
-   Never a broken-image icon, never VD initials. */
-function vdHeadshotErr(img){
-  if(img.dataset.vdFb!=="logo"){img.dataset.vdFb="logo";if(img.parentElement)img.parentElement.classList.add("is-logo");img.src=VD_HEADSHOT_LOGO;return}
-  img.remove();
-}
-/* v9.7.76: mobile photo ('Order From Your Phone' band) by URL, same pattern as
-   headshot. Default is Nathan's assets/mobilephotoVD.jpg (live 200); fallback to
-   the previous images/track-on-phone.jpg, never a broken icon. Not part of the
-   hero carousel — carousel mechanics untouched. */
-const VD_MOBILEPHOTO_DEFAULT="https://visualetdesigns.com/assets/mobilephotoVD.jpg";
-const VD_MOBILEPHOTO_FALLBACK="images/track-on-phone.jpg";
-function vdMobilePhotoSrc(){return vdValidHeadshotUrl(load(LS2.mobilePhoto,""))||VD_MOBILEPHOTO_DEFAULT}
-function vdMobilePhotoErr(img){
-  if(img.dataset.vdFb!=="prev"){img.dataset.vdFb="prev";img.src=VD_MOBILEPHOTO_FALLBACK;return}
-  img.remove();
-}
-function renderMobilePhoto(){
-  const img=$("#mobilePhoto"); if(!img) return;
-  delete img.dataset.vdFb; img.src=vdMobilePhotoSrc();
-}
 function renderHeadshot(){
   const w=$("#aboutPhoto"); if(!w) return;
-  const src=vdHeadshotSrc();
-  w.classList.remove("is-logo");
-  w.innerHTML=`<img decoding="async" src="${esc(src)}" alt="Nathan Salamanca, founder of Visualet Designs" loading="lazy" style="width:100%;height:100%;object-fit:cover" onerror="vdHeadshotErr(this)">`;
+  const custom=(load(LS2.headshot,"")||"").trim();
+  const src=custom||"logo.png";
+  w.classList.toggle("is-logo",!custom);
+  w.innerHTML=`<img decoding="async" src="${esc(src)}" alt="Nathan Salamanca, founder of Visualet Designs" loading="lazy" onerror="this.parentElement.classList.remove('is-logo');this.parentElement.innerHTML='VD'">`;
 }
 
 /* ================= MARQUEE ================= */
@@ -3078,46 +2759,10 @@ function vdImgFallback(el,pid){ /* onerror: swap to this product's correct defau
   else el.style.display="none";
 }
 /* ================= SHOP ================= */
-/* v9.7.74: UI8 sliding indicator — position from the active button's offset inside the
-   (possibly horizontally scrolling) container, so it tracks correctly on phones. */
-function vdPillIndicator(animate){
-  const wrap=$("#catPills"); if(!wrap) return;
-  const ind=wrap.querySelector(".pill-ind"), on=wrap.querySelector(".pill.on");
-  if(!ind||!on) return;
-  if(animate===false) ind.style.transition="none";
-  const fromW=parseFloat(ind.style.width)||0;
-  const fromX=(ind.style.transform.match(/translateX\((-?[\d.]+)px\)/)||[])[1];
-  const travelling=animate!==false&&fromW>0&&(Math.abs(fromW-on.offsetWidth)>1||Math.abs((parseFloat(fromX)||0)-on.offsetLeft)>1);
-  ind.style.width=on.offsetWidth+"px";
-  ind.style.transform="translateX("+on.offsetLeft+"px)";
-  if(travelling){ /* v9.7.75: elongate/squash mid-travel, settle with the spring */
-    ind.classList.remove("morph"); void ind.offsetWidth; ind.classList.add("morph");
-    ind.addEventListener("animationend",()=>ind.classList.remove("morph"),{once:true});
-  }
-  if(animate===false) requestAnimationFrame(()=>{ind.style.transition=""});
-}
 function renderPills(){
-  const wrap=$("#catPills"); if(!wrap) return;
-  const prev=wrap.querySelector(".pill-ind");
-  const prevT=prev?prev.style.transform:"", prevW=prev?prev.style.width:"";
-  wrap.innerHTML = `<span class="pill-ind" aria-hidden="true"></span>` + CATS.map(c=>`<button class="pill${c===activeCat?" on":""}" data-cat="${esc(c)}" aria-pressed="${c===activeCat}">${esc(tCat(c))}</button>`).join("");
-  $$("#catPills .pill").forEach(p=>p.onclick=()=>{
-    if(p.dataset.cat===activeCat) return;
-    activeCat=p.dataset.cat; renderPills(); renderGrid(true);
-  });
-  const ind=wrap.querySelector(".pill-ind"), on=wrap.querySelector(".pill.on");
-  if(prevT){ /* start from where the pill was, then spring to the new category */
-    ind.style.transition="none"; ind.style.transform=prevT; ind.style.width=prevW;
-    void ind.offsetWidth; ind.style.transition="";
-  }
-  requestAnimationFrame(()=>vdPillIndicator());
-  if(on && wrap.scrollWidth>wrap.clientWidth){ /* keep active pill visible/centered in the scroll bar */
-    const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    wrap.scrollTo({left:Math.max(0,on.offsetLeft-(wrap.clientWidth-on.offsetWidth)/2),behavior:reduce?"auto":"smooth"});
-  }
+  $("#catPills").innerHTML = CATS.map(c=>`<button class="pill${c===activeCat?" on":""}" data-cat="${esc(c)}">${esc(tCat(c))}</button>`).join("");
+  $$("#catPills .pill").forEach(p=>p.onclick=()=>{activeCat=p.dataset.cat;renderPills();renderGrid()});
 }
-window.addEventListener("resize",()=>vdPillIndicator(false));
-if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>vdPillIndicator(false));
 function productCard(p,i){ /* v9.7.26: index i from Array.map — first 4 grid photos load eager/high-priority */
   const from = Math.min(...p.rungs.map(r=>r.price));
   const imgs = vdDisplayImgs(p);
@@ -3143,24 +2788,11 @@ function syncHeroStat(){
     if(!isNaN(cur)&&cur>0) el.textContent=String(n); /* counter already ran — keep the number true */
   }catch(e){}
 }
-/* v9.7.81: search spans ALL categories, accent-insensitive, multi-token, EN/ES synonyms */
-const VD_SEARCH_SYN={tarjetas:"business cards",tarjeta:"business cards",cards:"business cards",carpa:"canopy",carpas:"canopy",canopies:"canopy",lona:"banner vinyl",lonas:"banner vinyl",letrero:"sign",letreros:"signs",imanes:"magnets",iman:"magnet",colgadores:"door hangers",colgador:"door hanger",mantel:"table cover",redondeadas:"rounded",estandar:"standard",jardin:"yard",vehiculos:"vehicle",diseno:"design logo"};
-function vdSearchNorm(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
-function vdSearchMatch(p,q){
-  if(!q) return true;
-  const hay=vdSearchNorm(p.name+" "+(p.nameEs||"")+" "+(p.desc||"")+" "+(p.descEs||"")+" "+p.cat+" "+(p.includes||[]).join(" ")+" "+(p.includesEs||[]).join(" "));
-  return vdSearchNorm(q).split(/\s+/).filter(Boolean).every(tok=>{
-    if(hay.includes(tok)) return true;
-    const syn=VD_SEARCH_SYN[tok];
-    return syn?syn.split(" ").some(w=>hay.includes(w)):false;
-  });
-}
-function renderGrid(animate){
+function renderGrid(){
   const list = products.filter(p=>p.active!==false)
-    .filter(p=>searchQ||activeCat==="All"||p.cat===activeCat)
-    .filter(p=>vdSearchMatch(p,searchQ));
-  const _grid=$("#productGrid"); _grid.classList.toggle("vd-stagger",!!animate);
-  _grid.innerHTML = list.length ? list.map(productCard).join("") :
+    .filter(p=>activeCat==="All"||p.cat===activeCat)
+    .filter(p=>(p.name+" "+(p.nameEs||"")+" "+p.desc+" "+(p.descEs||"")+" "+p.cat+" "+(p.includes||[]).join(" ")+" "+(p.includesEs||[]).join(" ")).toLowerCase().includes(searchQ));
+  $("#productGrid").innerHTML = list.length ? list.map(productCard).join("") :
     `<div class="empty-shop"><h3 style="margin-bottom:8px;color:var(--ink-soft)">${t("No products found")}</h3><p>${t("Try a different search or category.")}</p></div>`;
   $$("#productGrid .pcard").forEach(card=>{
     const p=products.find(x=>x.id===card.dataset.id);
@@ -3182,21 +2814,7 @@ function renderGrid(animate){
   });
   initReveals(); initTilt(); syncHeroStat();
 }
-$("#searchInput").addEventListener("input",e=>{
-  searchQ=e.target.value.trim().toLowerCase();
-  const wrap=$("#searchWrap"); if(wrap) wrap.classList.toggle("has-q",!!searchQ);
-  if(searchQ&&activeCat!=="All"){activeCat="All";renderPills();}
-  renderGrid();
-});
-(function(){const c=$("#searchClear");if(c)c.onclick=()=>{const i=$("#searchInput");if(i)i.value="";searchQ="";activeCat="All";const w=$("#searchWrap");if(w)w.classList.remove("has-q");renderPills();renderGrid(true);if(i)i.focus();};})();
-/* v9.7.81: denser toolbar glass once stuck under the nav */
-(function(){
-  const bar=document.querySelector(".shop-bar"); if(!bar||!("IntersectionObserver" in window))return;
-  const sentinel=document.createElement("div"); sentinel.setAttribute("aria-hidden","true");
-  sentinel.style.cssText="height:1px;margin-bottom:-1px;pointer-events:none";
-  bar.parentNode.insertBefore(sentinel,bar);
-  new IntersectionObserver(es=>{es.forEach(en=>bar.classList.toggle("is-stuck",!en.isIntersecting&&en.boundingClientRect.top<120));},{threshold:0,rootMargin:"-110px 0px 0px 0px"}).observe(sentinel);
-})();
+$("#searchInput").addEventListener("input",e=>{searchQ=e.target.value.trim().toLowerCase();renderGrid()});
 
 /* bundles — rendered from products in the "Bundle & Save" category so the admin can update/add anytime */
 function renderBundles(){
@@ -3799,10 +3417,10 @@ function renderCheckout(){
     ${logoNote}
     ${(o.artwork&&o.artwork.length)?`<p class="hint"><svg class="ic"><use href="#i-folder"/></svg>${tt(" Your {n} design image file(s) are saved to a Google Drive folder named <b>{num}</b> — our team has them.",{n:o.artwork.length,num:esc(o.number)})}</p>`:""}
     <p>${t("Save this order number. Track your order anytime below.")}</p>
-    <div class="co-nav" style="justify-content:center"><button class="btn solid" id="goTrack2">${t("Track My Order")}</button><button class="btn ghost" data-close="coModal">${t("Continue Shopping")}</button></div></div>`;
+    <div class="co-nav" style="justify-content:center"><button class="btn solid" id="goTrack">${t("Track My Order")}</button><button class="btn ghost" data-close="coModal">${t("Continue Shopping")}</button></div></div>`;
     const cz=$("#copyZ"); if(cz) cz.onclick=()=>copyText(paySettings.zelle_number,t("Zelle number copied"));
     const sr=$("#stripeRetry"); if(sr) sr.onclick=()=>{sr.style.display="none";mountStripeForm(true)};
-    const gt=$("#goTrack2")||$("#goTrack"); if(gt) gt.onclick=()=>{closeAll();if(window.vdGoToSection)vdGoToSection("#track");else document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
+    const gt=$("#goTrack"); if(gt) gt.onclick=()=>{closeAll();if(window.vdGoToSection)vdGoToSection("#track");else document.querySelector("#track").scrollIntoView({behavior:"smooth"});$("#trackNum").value=o.number;$("#trackEmail").value=o.email;doTrack()};
     if(isStripe&&!o.paid&&o.number) mountStripeForm();
   }
   $$("#coBody [data-close]").forEach(b=>b.onclick=()=>{if(coStep===1){closeModal("coModal");openCart()}else closeModal(b.dataset.close)}); /* v9.7.64: step-1 "Back to Cart" only closed checkout and dumped the customer back on the page — it now reopens the cart drawer as labelled */
@@ -3872,7 +3490,7 @@ ${o.promoCode&&o.promoDiscount>0?`<tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" st
 <tr bgcolor="#141f3d"><td bgcolor="#141f3d" style="background-color:#141f3d;padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:800;letter-spacing:1px;color:#ffffff !important;border-top:2px solid #1c4dff;">ORDER TOTAL</td><td align="right" bgcolor="#141f3d" style="background-color:#141f3d;padding:14px 16px;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:800;color:#ffffff !important;border-top:2px solid #1c4dff;">${money(o.total)}</td></tr>
 ${o.balanceDue>0?`<tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#dbe4ff !important;">Paid today (deposit)</td><td align="right" bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#7dffb0 !important;">${money(o.dueToday||0)}</td></tr><tr bgcolor="#0a0f22"><td bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#dbe4ff !important;">Balance due before production</td><td align="right" bgcolor="#0a0f22" style="background-color:#0a0f22;padding:8px 16px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#ffffff !important;">${money(o.balanceDue)}</td></tr>`:""}
 </table>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0f22" style="background-color:#0a0f22;"><tr><td align="center" bgcolor="#0a0f22" style="padding:22px 0 4px;background-color:#0a0f22;text-align:center;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(vdTrackUrl(o.number,o.email))}" style="height:56px;v-text-anchor:middle;width:340px;" arcsize="50%" stroke="t" strokecolor="#ff2f9c" strokeweight="2px" fillcolor="#070b16"><v:textbox inset="0,0,0,0"><center style="color:#4d9dff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;">${alert?"Track This Order":"Track Your Order"} &#8594;</center></v:textbox></v:roundrect><![endif]--><!--[if !mso]><!--><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="vd-btn-tbl" bgcolor="#1c4dff" style="margin:0 auto;background-color:#1c4dff;border-radius:999px;"><tr><td align="center" bgcolor="#1c4dff" style="padding:2px;border-radius:999px;background-color:#1c4dff;background:linear-gradient(90deg,#1c4dff,#ff2f9c);"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" bgcolor="#070b16" style="background-color:#070b16;border-radius:999px;"><tr><td align="center" bgcolor="#070b16" style="border-radius:999px;background-color:#070b16;"><a href="${esc(vdTrackUrl(o.number,o.email))}" style="display:inline-block;padding:15px 44px;border-radius:999px;background-color:#070b16;color:#4d9dff !important;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:16px;letter-spacing:.5px;white-space:nowrap;text-align:center;">${alert?"Track This Order":"Track Your Order"} &nbsp;&#8594;</a></td></tr></table></td></tr></table><!--<![endif]--></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a0f22" style="background-color:#0a0f22;"><tr><td align="center" bgcolor="#0a0f22" style="padding:22px 0 4px;background-color:#0a0f22;text-align:center;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="${esc(vdTrackUrl(o.number,o.email))}" style="height:56px;v-text-anchor:middle;width:340px;" arcsize="50%" stroke="f" fillcolor="#1c4dff"><v:textbox inset="0,0,0,0"><center style="color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;">${alert?"Track This Order":"Track Your Order"} &#8594;</center></v:textbox></v:roundrect><![endif]--><!--[if !mso]><!--><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="vd-btn-tbl" bgcolor="#1c4dff" style="margin:0 auto;background-color:#1c4dff;border-radius:999px;"><tr><td align="center" bgcolor="#1c4dff" style="border-radius:999px;background-color:#1c4dff;background:linear-gradient(135deg,#1c4dff,#d81b7a);"><a href="${esc(vdTrackUrl(o.number,o.email))}" style="display:inline-block;padding:17px 46px;border-radius:999px;background-color:#1c4dff;background:linear-gradient(135deg,#1c4dff,#d81b7a);color:#ffffff !important;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:16px;letter-spacing:.5px;white-space:nowrap;text-align:center;">${alert?"Track This Order":"Track Your Order"} &nbsp;&#8594;</a></td></tr></table><!--<![endif]--></td></tr></table>
 <p style="font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.7;color:#9fb0d8 !important;margin:18px 0 0;">${alert?"Open the CRM to import this order — shipping address, items, and quantity are in the WebsiteOrders sheet and this email.":"We prepare your artwork and send a proof for approval — nothing prints until you approve. Questions? Call or text 951-806-1586 with your order number."}</p>
 </td></tr>
 <tr><td align="center" bgcolor="#000000" style="padding:20px 26px;text-align:center;background-color:#000000;border-top:3px solid #ff4fa8;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.7;color:#9fb0d8 !important;"><img src="https://visualetdesigns.com/assets/logo-promo.png" alt="Visualet Designs" width="180" style="display:block;width:180px;max-width:60%;height:auto;margin:0 auto 8px auto;border:0;">Visualet Designs &bull; Upland, California &bull; visualetdesigns.com &bull; 951-806-1586<br>visualetdesigns@gmail.com<br><span style="color:#9fb0d8 !important;">DESIGN &bull; PRINT &bull; BRANDING</span></td></tr>
@@ -4043,40 +3661,6 @@ function vdStageDesc(o,key){
   const s=VD_STAGES.find(x=>x.key===key);
   return s?t(s.desc):"";
 }
-function vdProofUrl(o){
-  const direct=o.proofUrl||o.proof||o.proofURL||"";
-  if(direct) return String(direct);
-  const art=(o.artwork||[]).map(a=>a&&(a.url||a)).filter(u=>/^https?:\/\//.test(String(u||"")));
-  return art[0]||"";
-}
-function vdProofImgSrc(url){
-  const m=String(url||"").match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([\w-]+)/);
-  if(m) return "https://drive.google.com/thumbnail?id="+m[1]+"&sz=w1200";
-  return /\.(png|jpe?g|webp|gif)(\?|#|$)/i.test(url)?url:"";
-}
-function vdCarrierLink(o){
-  if(!o.tracking) return "";
-  const n=encodeURIComponent(String(o.tracking).trim()),c=String(o.carrier||"").toUpperCase();
-  if(c.includes("UPS"))return "https://www.ups.com/track?tracknum="+n;
-  if(c.includes("FEDEX"))return "https://www.fedex.com/fedextrack/?trknbr="+n;
-  if(c.includes("DHL"))return "https://www.dhl.com/us-en/home/tracking.html?tracking-id="+n;
-  return "https://tools.usps.com/go/TrackConfirmAction?tLabels="+n;
-}
-function vdPortalProofHTML(o,curKey){
-  const decision=String(o.proofDecision||"").toLowerCase();
-  if(curKey==="proof_approved"||decision.startsWith("approved"))
-    return `<div class="portal-note ok">✓ ${t("Proof approved — your job is cleared for production.")}</div>`;
-  if(curKey!=="proof_sent") return "";
-  const url=vdProofUrl(o), img=vdProofImgSrc(url);
-  const media=img?`<img src="${esc(img)}" alt="${t("Your proof")}" loading="lazy" onerror="this.remove()">`
-    :(url?`<p><a class="btn ghost" href="${esc(url)}" target="_blank" rel="noopener">${t("View proof")} ↗</a></p>`
-    :`<p>${t("Your proof will appear here as soon as it's ready. Questions? Text us and we'll send it right over.")}</p>`);
-  return `<div class="portal-proof" id="portalProof"><h4>${t("Your proof is ready")}</h4>
-    <p>${t("Review your proof carefully — spelling, phone number, colors. Nothing prints until you approve.")}</p>${media}
-    <textarea id="proofNote" placeholder="${t("Tell us what to change…")}" aria-label="${t("Tell us what to change…")}"></textarea>
-    <div class="portal-actions"><button class="btn solid" id="proofApprove">✓ ${t("Approve proof")}</button>
-    <button class="btn ghost" id="proofChanges">${t("Request changes")}</button></div></div>`;
-}
 function tlHTML(o){
   const curKey=vdStageKey(o);
   const idx=Math.max(0,VD_STAGES.findIndex(s=>s.key===curKey));
@@ -4087,104 +3671,11 @@ function tlHTML(o){
     return `<div class="tl-step ${cls}" data-stage="${s.key}"><div class="tl-dot"><svg class="ic"><use href="#i-${i<idx?"check":(i===idx&&idx<last?"clock":"check")}"/></svg></div>
     <div><b>${esc(vdStageLabel(o,s.key))}</b><small>${i<=idx?desc:t("Pending")}</small></div></div>`;
   }).join("");
-  const items=(o.items&&o.items.length?o.items:vdParseItemsText(o.itemsText||o.product||""))
-    .map(it=>`<div><span>${it.qty||1} × ${esc(it.name||it.product||"")} <small style="color:var(--ink-faint)">(${esc(ordRungStr(it))}${it.optionsText?" • "+esc(it.optionsText):""})</small></span><b>${it.line!=null?money(it.line):""}</b></div>`).join("");
+  const items=(o.items||[]).map(it=>`<div><span>${it.qty} × ${esc(it.name||it.product||"")} <small style="color:var(--ink-faint)">(${esc(ordRungStr(it))})</small></span><b>${money(it.line)}</b></div>`).join("");
   const payLine=o.paid?`<span style="color:#7dffb0">${t("Paid ✓")}</span>`:o.awaitingPayment?`<span style="color:#ffcf7d">${t("Awaiting payment")}${o.paymentMethod?" — "+esc(o.paymentMethodKey?payLabelL(o.paymentMethodKey):o.paymentMethod):""}</span>`:`<span>${t("Proof-first — pay on approval")}</span>`;
-  const pct=Math.round(((idx+1)/VD_STAGES.length)*100);
-  const track=vdCarrierLink(o);
-  return `<div class="portal">
-  <div class="portal-top"><div><div class="portal-eyebrow">${t("Client Portal")}</div>
-    <h3>${tt("Order {num}",{num:esc(o.number)})}</h3>
-    <div class="portal-meta">${tt("Placed {date}",{date:new Date(o.date).toLocaleDateString(dateLocale(),{month:"long",day:"numeric",year:"numeric"})})} • ${t("Total")} ${money(o.total)} • ${payLine}</div></div>
-    <span class="tl-status">${esc(vdStageLabel(o,curKey))}</span></div>
-  <div class="portal-progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
-  ${vdPortalProofHTML(o,curKey)}${steps}
-  <div class="tl-items"><b style="font-size:14px">${t("Order summary")}</b>${items}</div>
-  <div class="portal-actions">
-    <button class="btn solid" id="portalReorder">↻ ${t("Reorder")}</button>
-    ${track?`<a class="btn ghost" href="${esc(track)}" target="_blank" rel="noopener">${t("Track package")} ↗</a>`:""}
-    <a class="btn ghost" href="sms:+19518061586?body=${encodeURIComponent("Hi! Question about order "+o.number)}">${t("Text Us")}</a>
-    <a class="btn ghost" href="tel:+19518061586">${t("Call")}</a>
-  </div></div>`;
-}
-/* v9.7.80 reorder: parse backend itemsText "1x Name (1,000 cards) [Finish: Matte] [$105.00]; ..." */
-function vdParseItemsText(text){
-  return String(text||"").split(/;\s*/).map(part=>{
-    const m=part.trim().match(/^(\d+)\s*x\s+(.+?)(?:\s*\(([^)]*)\))?(?:\s*\[([^\]]*)\])?(?:\s*\[\$?([\d.,]+)\])?$/i);
-    if(!m) return null;
-    let opts=m[4]||"",line=m[5]?Number(m[5].replace(/,/g,"")):null;
-    if(/^\$?[\d.,]+$/.test(opts)){line=Number(opts.replace(/[$,]/g,""));opts=""}
-    return {qty:Number(m[1])||1,name:m[2].trim(),rung:(m[3]||"").trim(),printQty:(m[3]||"").trim(),optionsText:opts.trim(),line:line};
-  }).filter(Boolean);
-}
-function vdNormKey(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
-function vdMatchProduct(it){
-  if(it.pid){const byId=products.find(p=>p.id===it.pid);if(byId)return byId}
-  const name=vdNormKey(it.name||it.product);
-  let p=products.find(x=>vdNormKey(x.name)===name)||products.find(x=>name&&vdNormKey(x.name).includes(name))||products.find(x=>name.includes(vdNormKey(x.name).split(" ").slice(0,2).join(" ")));
-  if(p)return p;
-  const type=vdStageProductType({itemsText:it.name||""});
-  const map={business_cards:"bc-standard",rounded_cards:"bc-rounded",door_hangers:"door-hangers",canopy:"canopy",aframe:"aframe",table_cover:"table-cover",retractable:"retractable",vinyl_banner:"banner-duo",yard_signs:"yard-signs",vehicle_magnets:"magnets",roofing_bundle:"roofing-bundle",logo_design:"logo-pack"};
-  return products.find(x=>x.id===map[type])||null;
-}
-function vdReorderPlan(o){
-  const items=(o.items&&o.items.length?o.items:vdParseItemsText(o.itemsText||o.product||""));
-  const plan=[],skipped=[];let priceChanged=false;
-  items.forEach(it=>{
-    const p=vdMatchProduct(it);
-    if(!p||p.active===false||!p.rungs||!p.rungs.length){skipped.push(it.name||it.product||"?");return}
-    const want=vdNormKey(it.printQty||(typeof it.rung==="object"?(it.rung&&it.rung.qty):it.rung));
-    let rungIdx=p.rungs.findIndex(r=>vdNormKey(r.qty)===want);
-    if(rungIdx<0)rungIdx=p.rungs.findIndex(r=>want&&vdNormKey(r.qty).includes(want.split(" ")[0]));
-    if(rungIdx<0)rungIdx=0;
-    const opts={};
-    const rawOpts=it.opts&&typeof it.opts==="object"?it.opts:{};
-    Object.keys(rawOpts).forEach(k=>{opts[k]=rawOpts[k]});
-    String(it.optionsText||"").split(/,\s*/).forEach(pair=>{
-      const kv=pair.split(/:\s*/);if(kv.length<2)return;
-      const opt=(p.options||[]).find(x=>vdNormKey(x.name)===vdNormKey(kv[0]));
-      if(!opt)return;
-      const choice=(opt.choices||[]).find(c=>vdNormKey(c)===vdNormKey(kv.slice(1).join(": ")));
-      if(choice)opts[opt.name]=choice;
-    });
-    const qty=Math.max(1,Number(it.qty)||1);
-    if(it.line!=null&&Math.abs(it.line/qty-p.rungs[rungIdx].price)>0.01)priceChanged=true;
-    plan.push({pid:p.id,rungIdx,opts,qty,price:p.rungs[rungIdx].price});
-  });
-  return {plan,skipped,priceChanged};
-}
-function vdPortalReorder(o){
-  const {plan,skipped,priceChanged}=vdReorderPlan(o);
-  if(!plan.length){toast(tt("Some items are no longer available and were skipped: {names}",{names:skipped.join(", ")||"—"}));return}
-  plan.forEach(x=>addToCart(x.pid,x.rungIdx,x.opts,x.qty,0,null));
-  openCart();
-  toast(t("Added to cart at current prices")+(priceChanged?" — "+t("Prices updated since your last order"):"")
-    +(skipped.length?" — "+tt("Some items are no longer available and were skipped: {names}",{names:skipped.join(", ")}):""));
-}
-async function vdProofDecision(o,email,decision,btn){
-  const noteEl=$("#proofNote"),note=noteEl?noteEl.value.trim():"";
-  if(decision==="changes"&&!note){toast(t("Please tell us what to change first."));if(noteEl)noteEl.focus();return}
-  if(decision==="approved"&&!confirm(t("Approve this proof and send it to production?")))return;
-  const backend=load(LS.backend,DEFAULT_BACKEND);
-  const orig=btn.innerHTML;btn.disabled=true;btn.textContent=t("Sending…");
-  try{
-    const r=await fetch(backend,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({action:"proofDecision",number:o.number,email:email,decision:decision,note:note})});
-    const j=await r.json();
-    if(!j||!j.ok)throw new Error((j&&j.error)||"failed");
-    o.stage=j.stage||(decision==="approved"?"proof_approved":"design");
-    o.proofDecision=decision;
-    const tl=$("#timeline");tl.innerHTML=tlHTML(o);vdBindPortal(o,email);
-    toast(decision==="approved"?t("Proof approved ✓"):t("Changes sent ✓"));
-  }catch(e){
-    btn.disabled=false;btn.innerHTML=orig;
-    toast(t("Proof approval is being switched on — text us at 951-806-1586 and we'll handle it right away."));
-  }
-}
-function vdBindPortal(o,email){
-  const rb=$("#portalReorder");if(rb)rb.onclick=()=>vdPortalReorder(o);
-  const ab=$("#proofApprove");if(ab)ab.onclick=()=>vdProofDecision(o,email,"approved",ab);
-  const cb=$("#proofChanges");if(cb)cb.onclick=()=>vdProofDecision(o,email,"changes",cb);
+  return `<div class="tl-head"><b>${tt("Order {num}",{num:esc(o.number)})}</b><span class="tl-status">${esc(vdStageLabel(o,curKey))}</span></div>
+  <div style="font-size:13.5px;color:var(--ink-faint);margin-bottom:6px">${tt("Placed {date}",{date:new Date(o.date).toLocaleDateString(dateLocale(),{month:"long",day:"numeric",year:"numeric"})})} • ${t("Total")} ${money(o.total)} • ${payLine}</div>${steps}
+  <div class="tl-items"><b style="font-size:14px">${t("Items")}</b>${items}</div>`;
 }
 async function doTrack(){
   const num=$("#trackNum").value.trim().toUpperCase(), email=$("#trackEmail").value.trim().toLowerCase();
@@ -4197,13 +3688,13 @@ async function doTrack(){
   try{
     let order=orders.find(o=>o.number.toUpperCase()===num&&o.email===email);
     const backend=load(LS.backend,DEFAULT_BACKEND);
-    if(backend){ /* v9.7.80: backend is source of truth for stage/proof/tracking */
+    if(!order&&backend){
       try{
         const r=await fetch(backend+"?action=track&number="+encodeURIComponent(num)+"&email="+encodeURIComponent(email));
-        const j=await r.json(); if(j&&j.order) order=Object.assign({},order||{},j.order,{items:(j.order.items&&j.order.items.length)?j.order.items:(order?order.items:[])});
+        const j=await r.json(); if(j&&j.order) order=j.order;
       }catch(e){}
     }
-    if(order){tl.innerHTML=tlHTML(order);tl.classList.add("show");vdBindPortal(order,email)}
+    if(order){tl.innerHTML=tlHTML(order);tl.classList.add("show")}
     else{err.textContent=t("We couldn't find that order. Double-check the order number and email from your confirmation.");err.classList.add("show")}
   }finally{
     btn.disabled=false; btn.innerHTML=origBtn;
@@ -4270,21 +3761,15 @@ function vdGoToSection(target){
   try{el.querySelectorAll(".reveal:not(.in)").forEach(r=>r.classList.add("in"))}catch(e){}
   void el.getBoundingClientRect().top; /* force layout at true heights before aiming */
   const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const margin0=parseFloat(getComputedStyle(el).scrollMarginTop)||110;
-  const targetY=Math.max(0,el.getBoundingClientRect().top+window.scrollY-margin0);
-  const dist=Math.abs(targetY-window.scrollY);
-  /* v9.7.79: long smooth scrolls (e.g. How It Works from hero) over freshly
-     un-skipped content-visibility sections + fixed backdrop blur stall and
-     read as a dead link. Far jumps land instantly at the true Y (settle
-     corrections below still run); near jumps keep the smooth glide. */
-  window.scrollTo({top:targetY,behavior:(reduce||dist>window.innerHeight*2.2)?"auto":"smooth"});
+  el.scrollIntoView({behavior:reduce?"auto":"smooth"});
   let userMoved=false;
   ["touchstart","wheel","keydown"].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{passive:true,once:true}));
   [800,1600,2600].forEach(ms=>setTimeout(()=>{
     if(userMoved||token!==_vdNavToken) return;
-    const margin=parseFloat(getComputedStyle(el).scrollMarginTop)||110;
+    const margin=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
     if(Math.abs(el.getBoundingClientRect().top-margin)>28){
-      window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-margin));
+      const h=document.documentElement,p=h.style.scrollBehavior;
+      h.style.scrollBehavior="auto"; el.scrollIntoView(); h.style.scrollBehavior=p;
     }
   },ms));
   return true;
@@ -4594,7 +4079,7 @@ function renderPForm(){
 
 /* ============ LIVE SYNC — admin edits go live for every visitor ============ */
 const LS_SYNC={updated:"vd_sync_updated_v1",dirty:"vd_sync_dirty_v1",err:"vd_sync_error_v1",pass:"vd_sync_pass_v1"};
-const EXPECTED_BACKEND="2026-12-17-COMPLETE3"; /* WebsiteBackend.gs version this page was built for */
+const EXPECTED_BACKEND="2026-12-17-COMPLETE1"; /* WebsiteBackend.gs version this page was built for */
 function markSyncDirty(){try{localStorage.setItem(LS_SYNC.dirty,"1")}catch(e){}}
 function recordSyncError(msg){try{localStorage.setItem(LS_SYNC.err,JSON.stringify({msg:String(msg).slice(0,220),at:Date.now()}))}catch(e){}}
 function clearSyncError(){try{localStorage.removeItem(LS_SYNC.err)}catch(e){}}
@@ -4692,7 +4177,6 @@ async function materializeSyncPhotos(st){
   }
   if(Array.isArray(st.covers)) for(let i=0;i<st.covers.length;i++) if(st.covers[i].img) st.covers[i].img=await fix(st.covers[i].img,"cover-"+i);
   if(st.headshot) st.headshot=await fix(st.headshot,"headshot");
-  if(st.mobilePhoto) st.mobilePhoto=await fix(st.mobilePhoto,"mobile-photo"); /* v9.7.76: URL passes untouched */ /* v9.7.71: URL headshots pass through untouched — fix() only uploads data: URLs */
   return ok;
 }
 function syncErrorHint(j,ex){
@@ -4714,7 +4198,6 @@ async function pushSync(){
     promos:JSON.parse(JSON.stringify(promos)),
     covers:JSON.parse(JSON.stringify(heroCovers)),
     headshot:load(LS2.headshot,""),
-    mobilePhoto:load(LS2.mobilePhoto,""),
     /* v9.4.7: never push "" for a promo the admin never touched — send the default so other devices don't hide it */
     chat:load(LS2.chat,null)===null?CHAT_DEFAULT_PROMO:load(LS2.chat,"")};
   /* v9.7.69: never clobber newer server photos with a stale device catalog —
@@ -4737,7 +4220,6 @@ async function pushSync(){
     paySettings=st.payments;savePay();
     heroCovers=st.covers;saveCovers();
     save(LS2.headshot,st.headshot);
-    save(LS2.mobilePhoto,st.mobilePhoto||"");
     save(LS_SYNC.updated,st.updated);
     try{localStorage.removeItem(LS_SYNC.dirty)}catch(e){}
     if(photosOk) clearSyncError();
@@ -4788,10 +4270,8 @@ async function pullSync(){
           /* unsaved local edits: take the server's latest photos/covers only */
           vdMergeServerPhotos_(products,live.products);persistProducts();
           if(Array.isArray(live.covers)&&live.covers.length===3){heroCovers=live.covers;saveCovers();renderHeroCovers()}
-          if(typeof live.headshot==="string") save(LS2.headshot,live.headshot);
-          if(typeof live.mobilePhoto==="string") save(LS2.mobilePhoto,live.mobilePhoto);
           save(LS_SYNC.updated,+live.updated||Date.now());
-          renderGrid();renderTiers();renderBundles();renderHeadshot();renderMobilePhoto();
+          renderGrid();renderTiers();renderBundles();
           return;
         }
         products=live.products;persistProducts(); /* v9.7.68: synced catalog stored as-is; vdDisplayImgs guards rendering */
@@ -4806,10 +4286,9 @@ async function pullSync(){
           heroCovers=live.covers;saveCovers();
         }
         if(typeof live.headshot==="string") save(LS2.headshot,live.headshot);
-        if(typeof live.mobilePhoto==="string") save(LS2.mobilePhoto,live.mobilePhoto);
         if(typeof live.chat==="string"){save(LS2.chat,live.chat);try{renderChatPromo()}catch(e){}}
         save(LS_SYNC.updated,+live.updated||Date.now());
-        renderGrid();renderTiers();renderBundles();renderHeadshot();renderMobilePhoto();
+        renderGrid();renderTiers();renderBundles();renderHeadshot();
         if(coversChanged) renderHeroCovers();
       }
       return;
@@ -5028,23 +4507,15 @@ function renderAdminSettings(){
   <div class="coverslots" id="coverSlots"></div>
   <div class="setrow" style="margin-top:14px;margin-bottom:26px"><button class="mini" id="set_coversReset">Reset to defaults</button></div>
   <h3 style="margin-bottom:16px;font-size:19px">Profile Photo</h3>
-  <p class="hint" style="margin-bottom:14px">The photo shown in the About section. Paste a hosted image URL below, or upload <b>headshot.jpg</b> to the site repo <b>/assets/</b> folder and it shows automatically. The site logo is used until a headshot loads.</p>
-  <div class="setrow" style="align-items:center;margin-bottom:12px">
-    <img decoding="async" id="hsPrev" src="${esc(vdHeadshotSrc())}" alt="Profile photo preview" onerror="vdHeadshotErr(this)" style="width:88px;height:88px;object-fit:cover;border-radius:20px;border:1px solid rgba(77,157,255,.25);background:#0a1030">
+  <p class="hint" style="margin-bottom:14px">The photo shown in the About section. The site logo is used until you upload a headshot.</p>
+  <div class="setrow" style="align-items:center;margin-bottom:26px">
+    <img decoding="async" id="hsPrev" src="${esc(load(LS2.headshot,"")||"logo.png")}" alt="Profile photo preview" style="width:88px;height:88px;object-fit:cover;border-radius:20px;border:1px solid rgba(77,157,255,.25);background:#0a1030">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <input type="file" id="hsFile" accept="image/*" style="display:none">
       <button class="mini" id="hsUp">Upload photo</button>
-      <button class="mini" id="hsRemove">Reset</button>
+      <button class="mini" id="hsRemove">Reset to logo</button>
     </div>
   </div>
-  <div class="setrow" style="margin-bottom:26px"><div class="field"><label>Headshot image URL</label><input id="hsUrl" placeholder="https://… or assets/headshot.jpg" value="${esc(/^data:/i.test(load(LS2.headshot,"")||"")?"":(load(LS2.headshot,"")||""))}"></div><button class="mini go" id="hsUrlGo">Apply URL</button></div>
-  <h3 style="margin-bottom:16px;font-size:19px">Mobile Photo</h3>
-  <p class="hint" style="margin-bottom:14px">The photo in the "Order Right From Your Phone" section. Paste a hosted image URL below — default is <b>assets/mobilephotoVD.jpg</b>.</p>
-  <div class="setrow" style="align-items:center;margin-bottom:12px">
-    <img decoding="async" id="mpPrev" src="${esc(vdMobilePhotoSrc())}" alt="Mobile photo preview" onerror="vdMobilePhotoErr(this)" style="width:88px;height:88px;object-fit:cover;border-radius:20px;border:1px solid rgba(77,157,255,.25);background:#0a1030">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="mini" id="mpRemove">Reset to default</button></div>
-  </div>
-  <div class="setrow" style="margin-bottom:26px"><div class="field"><label>Mobile photo URL</label><input id="mpUrl" placeholder="https://… or assets/mobilephotoVD.jpg" value="${esc(/^data:/i.test(load(LS2.mobilePhoto,"")||"")?"":(load(LS2.mobilePhoto,"")||""))}"></div><button class="mini go" id="mpUrlGo">Apply URL</button></div>
   <h3 style="margin-bottom:16px;font-size:19px">Change Admin PIN</h3>
   <div class="setrow"><div class="field"><label>New PIN</label><input id="set_pin" type="password" placeholder="New PIN"></div><button class="mini go" id="set_savePin">Change PIN</button></div>
   <p class="hint" style="margin-bottom:26px">Current PIN: <b>${esc(getPin())}</b> — change it if anyone else saw the default.</p>
@@ -5126,28 +4597,11 @@ function renderAdminSettings(){
   $("#set_coversReset").onclick=()=>{if(confirm("Reset hero cover photos to the defaults?")){heroCovers=JSON.parse(JSON.stringify(DEFAULT_COVERS));saveCovers();renderCoverSlots();renderHeroCovers();pushSync().then(live=>syncToast(live,"Cover photos reset — live for everyone"))}};
   $("#hsUp").onclick=()=>$("#hsFile").click();
   $("#hsFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
-    compressImage(f,800,url=>{save(LS2.headshot,url);const pv=$("#hsPrev");delete pv.dataset.vdFb;pv.src=url;$("#hsUrl").value="";renderHeadshot();pushSync().then(live=>syncToast(live,"Profile photo updated — live for everyone"))});e.target.value=""};
-  const applyHsUrl=()=>{const raw=$("#hsUrl").value.trim();if(!raw){toast("Paste an image URL first");return}
-    const v=vdValidHeadshotUrl(raw);
-    if(!v||/^data:/i.test(v)){toast("Use an https:// image URL or assets/headshot.jpg");return}
-    save(LS2.headshot,v);$("#hsUrl").value=v;
-    const pv=$("#hsPrev");delete pv.dataset.vdFb;pv.src=v;renderHeadshot();
-    pushSync().then(live=>syncToast(live,"Profile photo updated — live for everyone"))};
-  $("#hsUrlGo").onclick=applyHsUrl;
-  $("#hsUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyHsUrl()}});
-  $("#hsRemove").onclick=()=>{save(LS2.headshot,"");$("#hsUrl").value="";const pv=$("#hsPrev");delete pv.dataset.vdFb;pv.src=VD_HEADSHOT_DEFAULT;renderHeadshot();pushSync().then(live=>syncToast(live,"Profile photo reset — live for everyone"))};
-  const applyMpUrl=()=>{const raw=$("#mpUrl").value.trim();if(!raw){toast("Paste an image URL first");return}
-    const v=vdValidHeadshotUrl(raw);
-    if(!v||/^data:/i.test(v)){toast("Use an https:// image URL or assets/mobilephotoVD.jpg");return}
-    save(LS2.mobilePhoto,v);$("#mpUrl").value=v;
-    const pv=$("#mpPrev");delete pv.dataset.vdFb;pv.src=v;renderMobilePhoto();
-    pushSync().then(live=>syncToast(live,"Mobile photo updated — live for everyone"))};
-  $("#mpUrlGo").onclick=applyMpUrl;
-  $("#mpUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyMpUrl()}});
-  $("#mpRemove").onclick=()=>{save(LS2.mobilePhoto,"");$("#mpUrl").value="";const pv=$("#mpPrev");delete pv.dataset.vdFb;pv.src=VD_MOBILEPHOTO_DEFAULT;renderMobilePhoto();pushSync().then(live=>syncToast(live,"Mobile photo reset — live for everyone"))};
+    compressImage(f,800,url=>{save(LS2.headshot,url);$("#hsPrev").src=url;renderHeadshot();pushSync().then(live=>syncToast(live,"Profile photo updated — live for everyone"))});e.target.value=""};
+  $("#hsRemove").onclick=()=>{save(LS2.headshot,"");$("#hsPrev").src="logo.png";renderHeadshot();pushSync().then(live=>syncToast(live,"Profile photo reset — live for everyone"))};
   $("#set_savePin").onclick=()=>{const v=$("#set_pin").value.trim();if(v.length<4){toast("PIN must be at least 4 characters");return}save(LS.pin,v);renderAdminSettings();toast("PIN changed")};
   $("#set_export").onclick=()=>{
-    const data={products,orders,pin:getPin(),backend:load(LS.backend,DEFAULT_BACKEND),payments:paySettings,covers:heroCovers,headshot:load(LS2.headshot,""),mobilePhoto:load(LS2.mobilePhoto,""),exported:new Date().toISOString()};
+    const data={products,orders,pin:getPin(),backend:load(LS.backend,DEFAULT_BACKEND),payments:paySettings,covers:heroCovers,headshot:load(LS2.headshot,""),exported:new Date().toISOString()};
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.download="visualet-website-backup.json";a.click();
   };
   $("#set_import").onclick=()=>$("#set_file").click();
@@ -5156,7 +4610,6 @@ function renderAdminSettings(){
       if(d.payments){paySettings=Object.assign({},DEFAULT_PAY,d.payments);savePay()}
       if(Array.isArray(d.covers)&&d.covers.length===3){heroCovers=d.covers;saveCovers();renderHeroCovers()}
       if(d.headshot!==undefined){save(LS2.headshot,d.headshot||"");renderHeadshot()}
-      if(d.mobilePhoto!==undefined){save(LS2.mobilePhoto,d.mobilePhoto||"");renderMobilePhoto()}
       renderGrid();renderTiers();renderBundles();renderAdminProducts();renderAdminOrders();renderAdminSettings();renderCart();toast("Backup restored")}catch(err){toast("Invalid backup file")}};
     r.readAsText(f)};
   $("#set_reset").onclick=()=>{if(confirm("Reset products to the original defaults? Your custom products will be replaced.")){products=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));save(LS.deleted,[]);persistProducts();renderGrid();renderTiers();renderBundles();renderAdminProducts();pushSync().then(live=>syncToast(live,"Products reset — live for everyone"))}};
@@ -5230,41 +4683,13 @@ function initTilt(){
   }),{threshold:.5});
   $$("[data-count]").forEach(el=>obs.observe(el));
 })();
-/* v9.7.76: nav UI8 sliding pill — scrollspy + click move a morphing raised pill
-   behind the active link (desktop horizontal, mobile menu vertical). */
-function vdSlideInd(ind,on,vertical,animate){
-  if(!ind||!on) return;
-  if(animate===false) ind.style.transition="none";
-  const fromS=vertical?(parseFloat(ind.style.height)||0):(parseFloat(ind.style.width)||0);
-  const m=(ind.style.transform.match(vertical?/translateY\((-?[\d.]+)px\)/:/translateX\((-?[\d.]+)px\)/)||[])[1];
-  const toS=vertical?on.offsetHeight:on.offsetWidth, toP=vertical?on.offsetTop:on.offsetLeft;
-  const travelling=animate!==false&&fromS>0&&(Math.abs(fromS-toS)>1||Math.abs((parseFloat(m)||0)-toP)>1);
-  if(vertical){ind.style.height=toS+"px";ind.style.transform="translateY("+toP+"px)"}
-  else{ind.style.width=toS+"px";ind.style.transform="translateX("+toP+"px)"}
-  if(travelling){ind.classList.remove("morph");void ind.offsetWidth;ind.classList.add("morph");
-    ind.addEventListener("animationend",()=>ind.classList.remove("morph"),{once:true})}
-  if(animate===false) requestAnimationFrame(()=>{ind.style.transition=""});
-}
-function vdNavIndicator(animate){
-  const wrap=$("#navLinks"); if(wrap) vdSlideInd(wrap.querySelector(".nav-ind"),wrap.querySelector("a.active"),false,animate);
-  const menu=$("#mobileMenu"); if(menu&&menu.classList.contains("show")) vdSlideInd(menu.querySelector(".menu-ind"),menu.querySelector("a.active"),true,animate);
-}
-function vdSetNavActive(id,animate){
-  $$(".nav-links a, #mobileMenu a").forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+id));
-  requestAnimationFrame(()=>vdNavIndicator(animate));
-}
-window.vdNavIndicator=vdNavIndicator;
+/* nav active link */
 (function(){
+  const links=$$(".nav-links a");
   const obs=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.isIntersecting) vdSetNavActive(e.target.id);
+    if(e.isIntersecting){links.forEach(l=>l.classList.toggle("active",l.getAttribute("href")==="#"+e.target.id))}
   }),{rootMargin:"-40% 0px -55% 0px"});
   ["shop","canopies","how","bundles","design","track","reviews","contact"].forEach(id=>{const s=document.getElementById(id);if(s)obs.observe(s)});
-  $$(".nav-links a, #mobileMenu a").forEach(a=>a.addEventListener("click",()=>{
-    const h=a.getAttribute("href")||""; if(h[0]==="#") vdSetNavActive(h.slice(1));
-  }));
-  let _vdRsz=0;window.addEventListener("resize",()=>{if(_vdRsz)return;_vdRsz=requestAnimationFrame(()=>{_vdRsz=0;vdNavIndicator(false)})},{passive:true});
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>vdNavIndicator(false));
-  requestAnimationFrame(()=>vdNavIndicator(false));
 })();
 /* hero parallax */
 (function(){
@@ -5281,7 +4706,7 @@ window.vdNavIndicator=vdNavIndicator;
 })();
 
 /* ================= GLOBAL WIRING ================= */
-$("#burger").onclick=e=>{e.stopPropagation();const on=$("#mobileMenu").classList.toggle("show");$("#menuVeil").classList.toggle("show",on);syncScrollLock();if(on&&window.vdNavIndicator)requestAnimationFrame(()=>vdNavIndicator(false))}; /* v9.4.9: veil follows the menu; v9.7.18: page locked while the menu is up */
+$("#burger").onclick=e=>{e.stopPropagation();const on=$("#mobileMenu").classList.toggle("show");$("#menuVeil").classList.toggle("show",on);syncScrollLock()}; /* v9.4.9: veil follows the menu; v9.7.18: page locked while the menu is up */
 $$("#mobileMenu a").forEach(a=>a.onclick=()=>{$("#mobileMenu").classList.remove("show");$("#menuVeil").classList.remove("show");syncScrollLock()}); /* v9.7.18: unlock inside the click handler so the anchor jump still lands */
 document.addEventListener("click",e=>{if(!e.target.closest("#mobileMenu")&&!e.target.closest("#burger")){$("#mobileMenu").classList.remove("show");$("#menuVeil").classList.remove("show");syncScrollLock()}});
 $("#overlay").onclick=closeAll;
@@ -5291,7 +4716,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 
 /* ================= INIT ================= */
 /* v9.7.5: each renderer guarded — one failing section must never blank the page again */
-[renderPills,renderGrid,renderTiers,renderBundles,renderCart,renderHeroCovers,renderHeadshot,renderMobilePhoto,initReveals].forEach(fn=>{try{fn()}catch(e){console.error("boot render failed:",fn.name,e)}});
+[renderPills,renderGrid,renderTiers,renderBundles,renderCart,renderHeroCovers,renderHeadshot,initReveals].forEach(fn=>{try{fn()}catch(e){console.error("boot render failed:",fn.name,e)}});
 console.log("Visualet Designs site v9.7.2");
     const pc=$("#phonePayCopy");if(pc)pc.textContent=t("The full print shop fits in your pocket — browse products, upload art, pay securely by card, Apple Pay or Google Pay, and track your order from anywhere.")
 </script>
@@ -5300,7 +4725,7 @@ console.log("Visualet Designs site v9.7.2");
 <div id="chatPanel" role="dialog" aria-label="Ask Visualet chat" aria-hidden="true">
   <div id="chatSheetGrip" aria-hidden="true"><span></span></div>
   <div class="chat-head">
-    <span class="chat-ava"><img decoding="async" src="https://visualetdesigns.com/logo.png" alt="Visualet Designs logo"></span>
+    <span class="chat-ava"><img decoding="async" src="logo.png" alt="Visualet Designs logo"></span>
     <div class="chat-t"><b>Ask Visualet 👋</b><span><span class="online-dot"></span><span data-i18n="chat.online">Online — replies instantly</span></span></div>
     <button id="chatExpand" aria-label="Expand chat" title="Expand chat" data-i18n-aria="aria.expand" data-i18n-title="aria.expand">⤢</button>
     <button id="chatClose" aria-label="Close chat" data-i18n-aria="aria.closechat">&times;</button>
@@ -5330,7 +4755,7 @@ function chatAdd(html,who){
   if(who==="bot"){
     /* v9.7.23: bot bubbles ride in a row with a small Visualet avatar chip */
     const row=document.createElement("div");row.className="cmsg-row";
-    row.innerHTML='<span class="cmsg-ava" aria-hidden="true"><img decoding="async" src="https://visualetdesigns.com/logo.png" alt=""></span>';
+    row.innerHTML='<span class="cmsg-ava" aria-hidden="true"><img decoding="async" src="logo.png" alt=""></span>';
     row.appendChild(d);
     $("#chatMsgs").appendChild(row);
   }else{
@@ -5349,7 +4774,7 @@ function chatTyping(){
   d.innerHTML="<i></i><i></i><i></i>";
   /* v9.7.23: typing bubble gets the same avatar row as bot messages */
   const row=document.createElement("div");row.className="cmsg-row";
-  row.innerHTML='<span class="cmsg-ava" aria-hidden="true"><img decoding="async" src="https://visualetdesigns.com/logo.png" alt=""></span>';
+  row.innerHTML='<span class="cmsg-ava" aria-hidden="true"><img decoding="async" src="logo.png" alt=""></span>';
   row.appendChild(d);
   $("#chatMsgs").appendChild(row);chatScroll();return row;
 }
@@ -6094,70 +5519,5 @@ html:has(#pModal.show) #pModal,html:has(#pModal.show) #pModal *{animation-play-s
 })();
 </script>
 <!-- ===== END COMBINED PATCH ===== -->
-
-<script>
-/* v9.7.78 animation helpers: reveal stagger, hero words, ticking totals. Transform/opacity/filter only. */
-(function(){
- var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- /* stagger reveals by position among siblings (existing IO adds .in once) */
- try{
-  var groups={};
-  document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
-   var key=el.parentElement?Array.prototype.indexOf.call(document.body.querySelectorAll("*"),el.parentElement):0;
-   groups[key]=(groups[key]||0)+1;
-   if(!el.classList.contains("d1")&&!el.classList.contains("d2")&&!el.classList.contains("d3"))
-     el.style.transitionDelay=Math.min((groups[key]-1)*90,450)+"ms";
-  });
- }catch(e){}
- /* hero headline word stagger, re-applied after i18n swaps */
- var splitting=false;
- function splitHero(){
-  var h=document.querySelector(".hero h1"); if(!h||splitting) return;
-  if(h.querySelector(".vd-word")) return;
-  splitting=true; var wi=0;
-  function walk(node){
-   Array.prototype.slice.call(node.childNodes).forEach(function(n){
-    if(n.nodeType===3){
-     var frag=document.createDocumentFragment();
-     n.textContent.split(/(\s+)/).forEach(function(part){
-      if(!part) return;
-      if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return;}
-      var sp=document.createElement("span"); sp.className="vd-word"; sp.style.setProperty("--wi",wi++); sp.textContent=part; frag.appendChild(sp);
-     });
-     node.replaceChild(frag,n);
-    } else if(n.nodeType===1&&n.tagName!=="BR") walk(n);
-   });
-  }
-  walk(h); splitting=false;
- }
- try{
-  splitHero();
-  var h1=document.querySelector(".hero h1");
-  if(h1&&window.MutationObserver) new MutationObserver(function(){ if(!splitting&&!h1.querySelector(".vd-word")) splitHero(); }).observe(h1,{childList:true,subtree:true});
- }catch(e){}
- /* ticking totals: observe #pmPrice/#cartTotal text, animate final $ amount */
- function tick(el,decimals){
-  if(!el||reduced||!window.MutationObserver) return;
-  var prev=null,animating=false;
-  function parse(t){var m=t.replace(/,/g,"").match(/\$([0-9]+(?:\.[0-9]+)?)/g); if(!m) return null; return parseFloat(m[m.length-1].slice(1));}
-  prev=parse(el.textContent);
-  new MutationObserver(function(){
-   if(animating) return;
-   var target=parse(el.textContent); if(target===null) return;
-   if(prev===null||prev===target){prev=target;return;}
-   var from=prev; prev=target; animating=true;
-   el.classList.remove("vd-tick"); void el.offsetWidth; el.classList.add("vd-tick");
-   var t0=performance.now(),dur=480,template=el.innerHTML;
-   (function frame(t){
-    var k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3),val=from+(target-from)*e;
-    var fmt="$"+val.toLocaleString("en-US",{minimumFractionDigits:decimals,maximumFractionDigits:decimals});
-    el.innerHTML=template.replace(/\$[0-9,]+(?:\.[0-9]+)?(?![^<]*>)(?![\s\S]*\$[0-9])/,fmt);
-    if(k<1) requestAnimationFrame(frame); else {animating=false; el.innerHTML=template;}
-   })(t0);
-  }).observe(el,{childList:true,characterData:true,subtree:true});
- }
- try{tick(document.getElementById("pmPrice"),0); tick(document.getElementById("cartTotal"),2);}catch(e){}
-})();
-</script>
 </body>
 </html>
