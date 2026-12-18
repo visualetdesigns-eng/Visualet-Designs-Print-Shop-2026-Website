@@ -1,3 +1,4 @@
+<!-- Visualet Designs site v9.7.81 (2026-12-17) — SEARCH FIX + BRIGHTER SHOP + NAV/TOOLBAR POLISH (Nathan v9.7.80 feedback): (1) SEARCH searches ALL products — typing ignores/resets the active category to All (pill springs to All), accent-insensitive multi-token matching over EN+ES names/descriptions/categories/includes + synonyms (tarjetas/cards, carpa/canopy, lona/banner, letrero/sign, imanes/magnets, colgadores/hangers, mantel/table cover, logo); clear (x) resets search + category. Root cause was category filter applied before search, so 'business cards' under Marketing found nothing. (2) SHOP BRIGHTER: gradient-mesh ambient lift, lighter luminous glass cards, brighter image stage, higher-contrast text. (3) NAV LOGO BIGGER desktop+mobile, contained inside pill. (4) Sticky shop toolbar denser glass when stuck (scroll-state .is-stuck, higher alpha+blur, shadow, z-index) so card text no longer ghosts through; card images object-position tuned; section scroll-margin-top raised so trust chips clear the nav. (5) Portal shell always renders; proof decision gracefully reports backend-pending until WebsiteBackend COMPLETE3 is deployed. Carousel untouched, arrows deleted, settings/EN-ES/perf kept. -->
 <!DOCTYPE html>
 <!-- Visualet Designs site v9.7.80 (2026-12-17) — PRINT SHOP REDESIGN + CLIENT PORTAL UPGRADE (Nathan): shop header composition + trust chips, category+search unified glass toolbar, richer product cards (4:3 glowing image stage, refined badge/turnaround, price hierarchy, prominent Customize, hover sheen/lift, spacing rhythm); portal becomes distinct app-like glass shell with order header/progress, PROOF APPROVAL (proof image/link when stage=proof_sent, Approve / Request changes + note -> backend proofDecision, order#+email auth), one-tap REORDER at current prices, tracking/support actions, EN/ES. Backend COMPLETE3, EXPECTED_BACKEND synced. Carousel untouched, arrows deleted, clear liquid glass + v79 perf budget kept. -->
 <!-- Visualet Designs site v9.7.79 (2026-12-17) — NAV/GLASS/PERF FIX + BUG SWEEP (Nathan live screenshots): old header logo.png restored contained (logo-promo rendered cramped/stretched in pill), mobile logo height-capped inside nav; active pill gray highlight removed -> dark navy glass, blue-magenta tint/glow edge, gradient text kept; How It Works / all nav anchors: vdGoToSection now computes true target Y, far jumps land instantly then settle-correct (long smooth scroll over content-visibility sections + heavy backdrop blur stalled/appeared dead), near jumps smooth; lag pass: backdrop blur 20-22px -> 12-14px on nav/category/menu/sheets, removed backdrop-filter from opaque buttons/icon-btns/menu items, blur-in reveals/cards/hero words -> opacity/transform only, will-change only while morphing, ring/gradient-text travel slowed, stagger capped; nav clearer glass (less frosted, crisper specular edge) + outer blue/magenta glow like Shop Print Products CTA; duplicate goTrack id in checkout templates renamed. Carousel untouched, arrows deleted, headshot/mobile settings, backend COMPLETE2, EN/ES preserved. -->
@@ -1289,6 +1290,42 @@ nav::before,.mobile-menu::before{animation-duration:14s}
 .portal-note{margin:18px 0;padding:15px 18px;border-radius:16px;font-size:14px;line-height:1.55;color:var(--ink-soft);background:rgba(77,157,255,.08);border:1px solid rgba(77,157,255,.22)}
 .portal-note.ok{color:#b9ffd2;background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.35)}
 .tl-status{background:linear-gradient(#070b16,#070b16) padding-box,linear-gradient(120deg,var(--blue-electric),var(--magenta-neon)) border-box;border:1px solid transparent;color:var(--blue-bright)}
+
+/* ===== v9.7.81 SEARCH + BRIGHTER SHOP + NAV/TOOLBAR ===== */
+#shop{scroll-margin-top:132px}
+section{scroll-margin-top:124px}
+#shop::before{background:
+  radial-gradient(900px 520px at 8% -4%,rgba(28,77,255,.30),transparent 62%),
+  radial-gradient(820px 500px at 96% 10%,rgba(255,47,156,.22),transparent 62%),
+  radial-gradient(700px 620px at 50% 58%,rgba(124,58,237,.16),transparent 66%),
+  linear-gradient(180deg,rgba(28,50,120,.20),rgba(10,16,40,.06) 42%,rgba(255,47,156,.05))}
+#shop .sec-sub{color:#c3cbE6}
+.shop-chip{color:#e6ebff;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03)),rgba(18,28,64,.52);border-color:rgba(147,197,253,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 32px rgba(0,0,0,.38),0 0 22px rgba(28,77,255,.16)}
+.shop-bar{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 45%,rgba(16,24,56,.20)),rgba(14,20,46,.52);
+  border-color:rgba(147,197,253,.22);transition:background .3s ease,box-shadow .3s ease,border-color .3s ease}
+.shop-bar.is-stuck{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.01) 40%),rgba(8,12,30,.88);
+  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  border-color:rgba(147,197,253,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 26px 60px rgba(0,0,0,.62),0 0 36px rgba(28,77,255,.24),0 0 26px rgba(255,47,156,.16);z-index:60}
+.shop-bar .search input{background:rgba(6,10,26,.72);color:#fff;border-color:rgba(147,197,253,.30)}
+.shop-bar .search input::placeholder{color:#aeb9d8}
+.pcard{background:linear-gradient(180deg,rgba(38,54,112,.58),rgba(14,20,48,.72));border:1px solid rgba(147,197,253,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 24px 54px rgba(0,0,0,.46),0 0 28px rgba(28,77,255,.14)}
+.pcard:hover{border-color:rgba(255,122,195,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 30px 66px rgba(0,0,0,.52),0 0 38px rgba(255,47,156,.22),0 0 30px rgba(28,77,255,.24)}
+.pimg{background:radial-gradient(120% 110% at 50% 0%,rgba(96,165,250,.46),transparent 58%),radial-gradient(90% 90% at 85% 100%,rgba(255,47,156,.32),transparent 62%),linear-gradient(150deg,#2a3a78,#121d44 74%)}
+.pimg img{object-position:center 38%}
+.pimg::after{background:linear-gradient(180deg,transparent 52%,rgba(5,8,20,.22) 76%,rgba(6,10,28,.62))}
+.pdesc{color:#b9c3e2}
+.pcat{color:#7db4ff}
+.price{color:#fff}
+.brand img{height:62px;max-width:196px}
+@media(max-width:1120px){.brand img{height:56px;max-width:172px}}
+@media(max-width:560px){nav{min-height:66px;padding:6px 10px 6px 12px}.brand img{height:52px;max-width:148px}}
+@media(max-width:720px){#shop{scroll-margin-top:112px}section{scroll-margin-top:104px}.shop-bar{top:92px}}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:999px;border:1px solid rgba(147,197,253,.30);
+  background:rgba(28,77,255,.20);color:#dbeafe;font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.search.has-q .search-clear{display:inline-flex}
+.shop-bar .search input{padding-right:50px}
 </style>
 <script>
 /* v9.7.54: i18n paint gate — mirrors the LANG init in the i18n block below.
@@ -1434,7 +1471,7 @@ nav::before,.mobile-menu::before{animation-duration:14s}
     </div>
     <div class="shop-bar reveal">
       <div class="pills-wrap"><div class="pills" id="catPills"></div></div>
-      <div class="search"><svg class="ic"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search products…" aria-label="Search products" data-i18n-ph="shop.search" data-i18n-aria="aria.search"></div>
+      <div class="search" id="searchWrap"><svg class="ic"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search products…" aria-label="Search products" data-i18n-ph="shop.search" data-i18n-aria="aria.search"><button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button></div>
     </div>
     <div class="grid" id="productGrid"></div>
   </div>
@@ -1831,6 +1868,7 @@ try{document.documentElement.lang=LANG}catch(e){}
 const I18N_ES={
 /* ---- shop grid / cards ---- */
 "No products found":"No se encontraron productos",
+"Proof approval is being switched on — text us at 951-806-1586 and we'll handle it right away.":"La aprobación de prueba se está activando — escríbenos al 951-806-1586 y lo resolvemos enseguida.",
 "Try a different search or category.":"Prueba con otra búsqueda o categoría.",
 " starting":" desde",
 "starting":"desde",
@@ -3105,10 +3143,22 @@ function syncHeroStat(){
     if(!isNaN(cur)&&cur>0) el.textContent=String(n); /* counter already ran — keep the number true */
   }catch(e){}
 }
+/* v9.7.81: search spans ALL categories, accent-insensitive, multi-token, EN/ES synonyms */
+const VD_SEARCH_SYN={tarjetas:"business cards",tarjeta:"business cards",cards:"business cards",carpa:"canopy",carpas:"canopy",canopies:"canopy",lona:"banner vinyl",lonas:"banner vinyl",letrero:"sign",letreros:"signs",imanes:"magnets",iman:"magnet",colgadores:"door hangers",colgador:"door hanger",mantel:"table cover",redondeadas:"rounded",estandar:"standard",jardin:"yard",vehiculos:"vehicle",diseno:"design logo"};
+function vdSearchNorm(x){return String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function vdSearchMatch(p,q){
+  if(!q) return true;
+  const hay=vdSearchNorm(p.name+" "+(p.nameEs||"")+" "+(p.desc||"")+" "+(p.descEs||"")+" "+p.cat+" "+(p.includes||[]).join(" ")+" "+(p.includesEs||[]).join(" "));
+  return vdSearchNorm(q).split(/\s+/).filter(Boolean).every(tok=>{
+    if(hay.includes(tok)) return true;
+    const syn=VD_SEARCH_SYN[tok];
+    return syn?syn.split(" ").some(w=>hay.includes(w)):false;
+  });
+}
 function renderGrid(animate){
   const list = products.filter(p=>p.active!==false)
-    .filter(p=>activeCat==="All"||p.cat===activeCat)
-    .filter(p=>(p.name+" "+(p.nameEs||"")+" "+p.desc+" "+(p.descEs||"")+" "+p.cat+" "+(p.includes||[]).join(" ")+" "+(p.includesEs||[]).join(" ")).toLowerCase().includes(searchQ));
+    .filter(p=>searchQ||activeCat==="All"||p.cat===activeCat)
+    .filter(p=>vdSearchMatch(p,searchQ));
   const _grid=$("#productGrid"); _grid.classList.toggle("vd-stagger",!!animate);
   _grid.innerHTML = list.length ? list.map(productCard).join("") :
     `<div class="empty-shop"><h3 style="margin-bottom:8px;color:var(--ink-soft)">${t("No products found")}</h3><p>${t("Try a different search or category.")}</p></div>`;
@@ -3132,7 +3182,21 @@ function renderGrid(animate){
   });
   initReveals(); initTilt(); syncHeroStat();
 }
-$("#searchInput").addEventListener("input",e=>{searchQ=e.target.value.trim().toLowerCase();renderGrid()});
+$("#searchInput").addEventListener("input",e=>{
+  searchQ=e.target.value.trim().toLowerCase();
+  const wrap=$("#searchWrap"); if(wrap) wrap.classList.toggle("has-q",!!searchQ);
+  if(searchQ&&activeCat!=="All"){activeCat="All";renderPills();}
+  renderGrid();
+});
+(function(){const c=$("#searchClear");if(c)c.onclick=()=>{const i=$("#searchInput");if(i)i.value="";searchQ="";activeCat="All";const w=$("#searchWrap");if(w)w.classList.remove("has-q");renderPills();renderGrid(true);if(i)i.focus();};})();
+/* v9.7.81: denser toolbar glass once stuck under the nav */
+(function(){
+  const bar=document.querySelector(".shop-bar"); if(!bar||!("IntersectionObserver" in window))return;
+  const sentinel=document.createElement("div"); sentinel.setAttribute("aria-hidden","true");
+  sentinel.style.cssText="height:1px;margin-bottom:-1px;pointer-events:none";
+  bar.parentNode.insertBefore(sentinel,bar);
+  new IntersectionObserver(es=>{es.forEach(en=>bar.classList.toggle("is-stuck",!en.isIntersecting&&en.boundingClientRect.top<120));},{threshold:0,rootMargin:"-110px 0px 0px 0px"}).observe(sentinel);
+})();
 
 /* bundles — rendered from products in the "Bundle & Save" category so the admin can update/add anytime */
 function renderBundles(){
@@ -4114,7 +4178,7 @@ async function vdProofDecision(o,email,decision,btn){
     toast(decision==="approved"?t("Proof approved ✓"):t("Changes sent ✓"));
   }catch(e){
     btn.disabled=false;btn.innerHTML=orig;
-    toast(t("We couldn't send that — text us at 951-806-1586 and we'll handle it."));
+    toast(t("Proof approval is being switched on — text us at 951-806-1586 and we'll handle it right away."));
   }
 }
 function vdBindPortal(o,email){
