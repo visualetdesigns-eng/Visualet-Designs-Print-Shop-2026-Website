@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Visualet Designs site v9.7.70 (2026-12-17) — BACKEND COMPLETE PAIRING: EXPECTED_BACKEND=2026-12-17-COMPLETE1 to match WebsiteBackend-COMPLETE.gs (single-file full-replacement backend: sync/track/orders/emails/Stripe). No other behavior change vs v9.7.69; arrows deleted, image guard, carousel untouched. -->
+<!-- Visualet Designs site v9.7.69 (2026-12-16) — BACKEND SYNC FIX (Nathan: "Backend: unreachable / Load failed", latest catalog photos not showing): live endpoint verified returning Google HTML error "Script function not found: doGet" AND "doPost" — the deployed WebsiteBackend has NO doGet/doPost, so no website-only change can pull the backend catalog; companion WebsiteBackend-COMPLETE.gs restores doGet/doPost (sync/saveSync/uploadPhoto/track/orders/createOrder/notifyOrder/uploadArtwork) and must be pasted + deployed as a NEW version. Website-side fixes: (1) pullSync no longer blocked forever by the dirty flag — a device with unsaved changes still pulls, merging server photos/covers into the local catalog without discarding local edits; (2) pushSync pulls+merges server photos first so a stale device can never clobber the latest catalog photos; (3) HTML/missing-handler backend responses are detected and reported plainly instead of generic "Load failed", deterministic backend errors are not retried; (4) Retry sync = pull-merge first, then push only if still dirty; (5) EXPECTED_BACKEND=2026-12-16-SYNC1. v9.7.68 image guard/defaults, deleted arrows, carousel untouched. -->
 <!-- Visualet Designs site v9.7.68 (2026-12-16) — IMAGE REGRESSION FIX (Nathan: some images not loading / old non-relevant images on v9.7.67): root causes in the v9.7.65/66 arrow fixes — (1) vdImgKey over-normalized filenames (stripped -new/-final/-copy/-scaled/-edited suffixes + extension), so a NEW photo file collapsed into the OLD one and dedupe kept the first (old) entry; (2) vdHealGalleries ran on load + after backend pullSync and the result was PERSISTED, permanently dropping newer gallery entries from the saved catalog; (3) shipped default cover images/business-cards-gsweets.jpg does not exist on the live site (404, verified) and grid onerror hid the img with no fallback. Fix: heal/persist REMOVED (catalog never rewritten for images); dedupe is exact-URL only; vdDisplayImgs() render guard drops known-broken and other-products' default images, falls back to the product's own default gallery; grid/modal/bundle onerror falls back to the correct default image instead of hiding; bc-standard default cover/gallery now use existing live files only. Arrows stay deleted (v9.7.67). Carousel untouched. -->
 <!-- Visualet Designs site v9.7.67 (2026-12-16) — GALLERY ARROWS REMOVED ENTIRELY (Nathan: arrows still showing on click-to-expand after v9.7.65/v9.7.66 dedupe fixes): product-modal pmPrev/pmNext and lightbox lbPrev/lbNext buttons, their CSS and JS handlers are deleted from the DOM/code — no catalog state (duplicates, distinct photos, backend sync) can render them. Multi-photo products navigate by swipe (modal + lightbox), tappable dots (modal + lightbox + grid cards), desktop thumbs, and lightbox keyboard arrows. Hero carousel untouched. -->
 <!-- Visualet Designs site v9.7.66 (2026-12-16) — MODAL ARROWS STILL SHOWING (Nathan, after v9.7.65 live): v9.7.65 deduped only byte-identical URLs, but a saved/backend-synced catalog can carry the SAME photo under different URL forms (relative images/table-cover-6ft.jpg vs https://visualetdesigns.com/images/table-cover-6ft.jpg?v=2, Drive uc?id= vs thumbnail?id=, .jpg vs .jpeg) — gallery length stayed 2 and arrows showed. Reproduced in jsdom on v9.7.65 (galLen 2, arrows visible). Fix: vdImgKey() canonicalizes each image (scheme/host/www/query/hash stripped, Drive file-id extracted, extension + copy/scaled suffixes normalized) and vdUniqueImgs() dedupes by that key — door-hangers-750 vs -1000 and the 4 business-card photos stay distinct. Catalog heal dedupes images[] on load and after backend pullSync; materializeSyncPhotos uploads an identical data-URL once and reuses it (img vs images[0] no longer become two Drive files); admin Save dedupes photos; solo arrows also get inline display:none as belt-and-braces. NO carousel changes. -->
@@ -4076,7 +4078,7 @@ function renderPForm(){
 
 /* ============ LIVE SYNC — admin edits go live for every visitor ============ */
 const LS_SYNC={updated:"vd_sync_updated_v1",dirty:"vd_sync_dirty_v1",err:"vd_sync_error_v1",pass:"vd_sync_pass_v1"};
-const EXPECTED_BACKEND="2026-11-18-G"; /* WebsiteBackend.gs version this page was built for */
+const EXPECTED_BACKEND="2026-12-17-COMPLETE1"; /* WebsiteBackend.gs version this page was built for */
 function markSyncDirty(){try{localStorage.setItem(LS_SYNC.dirty,"1")}catch(e){}}
 function recordSyncError(msg){try{localStorage.setItem(LS_SYNC.err,JSON.stringify({msg:String(msg).slice(0,220),at:Date.now()}))}catch(e){}}
 function clearSyncError(){try{localStorage.removeItem(LS_SYNC.err)}catch(e){}}
@@ -4087,6 +4089,43 @@ function lastSyncError(){try{const r=JSON.parse(localStorage.getItem(LS_SYNC.err
    A timed-out request is NEVER auto-retried — the first attempt may have
    reached the server, and retrying createOrder would create a duplicate order.
    Fast network errors (offline, DNS) still get one retry. */
+/* v9.7.69: Apps Script failures return an HTML error page (e.g. "Script
+   function not found: doGet/doPost" when the deployment has no handler).
+   Detect that and say exactly what is broken instead of Safari's "Load failed".
+   Note: in-browser, that HTML page has no CORS headers, so fetch may reject
+   before we can read it — syncErrorHint covers that case with the same fix. */
+function vdBackendParse_(text){
+  const t=String(text==null?"":text).trim();
+  try{return JSON.parse(t)}catch(e){}
+  const m=t.match(/Script function not found:\s*(doGet|doPost)/);
+  const err=new Error(m?("Backend deployment is missing "+m[1]+" — paste WebsiteBackend-SyncFix.gs into the WebsiteBackend project and deploy a NEW version.")
+                       :"Backend returned a web page instead of data — its deployment is broken. Paste WebsiteBackend-SyncFix.gs and deploy a NEW version.");
+  err.vdBackendBroken=true; throw err;
+}
+async function vdGetBackend_(backend,query,timeoutMs){
+  const ctrl=new AbortController();
+  const to=setTimeout(()=>{try{ctrl.abort()}catch(e){}},timeoutMs||20000);
+  try{
+    const r=await fetch(backend+(query||""),{cache:"no-store",signal:ctrl.signal});
+    return vdBackendParse_(await r.text());
+  }finally{clearTimeout(to)}
+}
+/* v9.7.69: merge the server's photos into a local catalog without discarding
+   local edits. Server img/images win when present; server-only products are
+   added. This is what lets a dirty/stale device show the latest catalog
+   photos and stops a later push from clobbering them. */
+function vdMergeServerPhotos_(localProducts,serverProducts){
+  if(!Array.isArray(localProducts)||!Array.isArray(serverProducts)) return localProducts;
+  const byId={}; localProducts.forEach(p=>{if(p&&p.id)byId[p.id]=p});
+  serverProducts.forEach(sp=>{
+    if(!sp||!sp.id) return;
+    const lp=byId[sp.id];
+    if(!lp){localProducts.push(JSON.parse(JSON.stringify(sp)));return}
+    if(sp.img) lp.img=sp.img;
+    if(Array.isArray(sp.images)&&sp.images.length) lp.images=JSON.parse(JSON.stringify(sp.images));
+  });
+  return localProducts;
+}
 async function postBackend(backend,payload,timeoutMs){
   const body=JSON.stringify(payload);
   const attempt=async()=>{
@@ -4094,13 +4133,14 @@ async function postBackend(backend,payload,timeoutMs){
     const to=timeoutMs?setTimeout(()=>{try{ctrl.abort()}catch(e){}},timeoutMs):null;
     try{
       const r=await fetch(backend,{method:"POST",headers:{"Content-Type":"text/plain"},body,signal:ctrl.signal});
-      return await r.json();
+      return vdBackendParse_(await r.text());
     }finally{if(to)clearTimeout(to)}
   };
   try{
     return await attempt();
   }catch(e){
     if(e&&e.name==="AbortError") throw e;
+    if(e&&e.vdBackendBroken) throw e; /* deterministic deployment error — retrying cannot help */
     await new Promise(res=>setTimeout(res,2500));
     return await attempt();
   }
@@ -4139,7 +4179,8 @@ async function materializeSyncPhotos(st){
   return ok;
 }
 function syncErrorHint(j,ex){
-  if(ex) return "Network error reaching the backend ("+String(ex.message||ex).slice(0,90)+"). Check your connection and tap Retry.";
+  if(ex&&ex.vdBackendBroken) return String(ex.message||ex);
+  if(ex) return "Backend unreachable ("+String(ex.message||ex).slice(0,60)+"). If this repeats, the backend deployment is broken (missing doGet/doPost) — paste WebsiteBackend-COMPLETE.gs (full replacement) and deploy a NEW version, then tap Retry.";
   if(j&&j.error==="bad secret") return "Wrong sync passphrase for this backend. Re-enter it in Admin -> Settings (copy SYNC_SECRET from the top of WebsiteBackend.gs).";
   if(j&&j.error==="unknown action") return "The backend did not recognize this update. The WebsiteBackend.gs code deployed in your Google account is outdated — replace it with the copy from this update and redeploy as a new version.";
   if(j&&j.error) return "Backend refused the update: "+String(j.error).slice(0,120);
@@ -4158,6 +4199,15 @@ async function pushSync(){
     headshot:load(LS2.headshot,""),
     /* v9.4.7: never push "" for a promo the admin never touched — send the default so other devices don't hide it */
     chat:load(LS2.chat,null)===null?CHAT_DEFAULT_PROMO:load(LS2.chat,"")};
+  /* v9.7.69: never clobber newer server photos with a stale device catalog —
+     pull first and merge server photos into what we are about to push. */
+  try{
+    const sj=await vdGetBackend_(backend,"?action=sync&_="+Date.now(),15000);
+    if(sj&&sj.ok&&sj.state&&Array.isArray(sj.state.products)&&(+sj.state.updated||0)>load(LS_SYNC.updated,0)){
+      vdMergeServerPhotos_(st.products,sj.state.products);
+      if(Array.isArray(sj.state.covers)&&sj.state.covers.length===3) st.covers=sj.state.covers;
+    }
+  }catch(e){/* backend down/broken: push attempt below reports the real error */}
   const photosOk=await materializeSyncPhotos(st);
   let j=null,ex=null;
   try{
@@ -4191,31 +4241,38 @@ function syncToast(ok,okMsg){
 async function checkBackendVersion(){
   try{
     const backend=load(LS.backend,DEFAULT_BACKEND);
-    if(!backend) return {version:"",match:false};
-    const r=await fetch(backend,{method:"GET"});
-    const j=await r.json();
+    if(!backend) return {version:"",match:false,error:"No backend URL set."};
+    const j=await vdGetBackend_(backend,"",15000);
     const v=(j&&j.version)||"";
-    return {version:v,match:v===EXPECTED_BACKEND};
-  }catch(e){return {version:"",match:false}}
+    return {version:v,match:v===EXPECTED_BACKEND,error:v?"":"Backend answered without a version."};
+  }catch(e){return {version:"",match:false,error:String((e&&e.message)||e)}}
 }
 async function pullSync(){
   for(let attempt=0;attempt<3;attempt++){
     try{
       const backend=load(LS.backend,DEFAULT_BACKEND);
       if(!backend) return;
-      if(load(LS_SYNC.dirty,0)) return;
+      /* v9.7.69: dirty no longer blocks the pull (that froze stale photos on
+         the device forever) — server photos merge in, local edits survive. */
       /* v9.6.2: no-store + cache-buster so a cached sync can never paint stale
          covers; 20s timeout so a hung Apps Script can't stall the page */
       const ctrl=new AbortController();
       const to=setTimeout(()=>{try{ctrl.abort()}catch(e){}},20000);
       let j=null;
       try{
-        const r=await fetch(backend+"?action=sync&_="+Date.now(),{cache:"no-store",signal:ctrl.signal});
-        j=await r.json();
+        j=await vdGetBackend_(backend,"?action=sync&_="+Date.now(),20000);
       }finally{clearTimeout(to)}
       const live=j&&j.ok&&j.state;
       if(!live||!Array.isArray(live.products)||!live.products.length) return;
       if((+live.updated||0)>load(LS_SYNC.updated,0)){
+        if(load(LS_SYNC.dirty,0)){
+          /* unsaved local edits: take the server's latest photos/covers only */
+          vdMergeServerPhotos_(products,live.products);persistProducts();
+          if(Array.isArray(live.covers)&&live.covers.length===3){heroCovers=live.covers;saveCovers();renderHeroCovers()}
+          save(LS_SYNC.updated,+live.updated||Date.now());
+          renderGrid();renderTiers();renderBundles();
+          return;
+        }
         products=live.products;persistProducts(); /* v9.7.68: synced catalog stored as-is; vdDisplayImgs guards rendering */
         if(Array.isArray(live.deletedIds)) save(LS.deleted,live.deletedIds);
         if(live.payments){paySettings=Object.assign({},DEFAULT_PAY,live.payments);savePay()}
@@ -4253,8 +4310,7 @@ async function loadLiveOrders(){
   if(!secret){liveOrders=[];liveOrdersErr="Enter your sync passphrase in Settings to load live orders from the sheet.";renderAdminOrders();return false}
   if(!backend){liveOrders=[];liveOrdersErr="No backend URL set — check Settings.";renderAdminOrders();return false}
   try{
-    const r=await fetch(backend+"?action=orders&secret="+encodeURIComponent(secret));
-    const j=await r.json();
+    const j=await vdGetBackend_(backend,"?action=orders&secret="+encodeURIComponent(secret),20000);
     if(j&&j.ok&&Array.isArray(j.orders)){liveOrders=j.orders.filter(o=>o&&String(o.number||"").trim());liveOrdersAt=Date.now();liveOrdersErr="";renderAdminOrders();return true}
     liveOrders=[];liveOrdersErr="Sheet said: "+((j&&j.error)||"unknown error");renderAdminOrders();return false;
   }catch(e){liveOrders=[];liveOrdersErr="Couldn't reach the backend — check the URL in Settings and your connection.";renderAdminOrders();return false}
@@ -4473,7 +4529,7 @@ function renderAdminSettings(){
   $("#set_testBackend").onclick=async()=>{
     const out=$("#backendTestOut");out.textContent="Testing…";
     try{
-      const r=await fetch(load(LS.backend,DEFAULT_BACKEND));const j=await r.json();
+      const j=await vdGetBackend_(load(LS.backend,DEFAULT_BACKEND),"",15000);
       if(!j||!j.version){out.innerHTML='<b style="color:#ffb020">No version</b> — the URL answered but is not the order backend.';return}
       let ping;
       try{const pj=await postBackend(load(LS.backend,DEFAULT_BACKEND),{action:"ping"});ping=(pj&&pj.ok)?'<b style="color:#37e08b">POST ok</b>':'<b style="color:#ffb020">POST failed</b> ('+esc((pj&&pj.error)||"no response")+")"}catch(pe){ping='<b style="color:#ff8a8a">POST failed</b> (network)'}
@@ -4488,7 +4544,7 @@ function renderAdminSettings(){
     const err=lastSyncError();
     const v=await checkBackendVersion();
     let html='<b style="color:#fff">Live sync status</b><br>';
-    if(!v.version) html+='Backend: <b style="color:#ffb020">unreachable</b> &#8212; check the URL above and your connection.<br>';
+    if(!v.version) html+='Backend: <b style="color:#ffb020">unreachable / deployment broken</b> &#8212; paste WebsiteBackend-SyncFix.gs into the WebsiteBackend project, Deploy &#8594; New version, then tap Retry sync. Latest catalog photos cannot load until the backend answers.<br>';
     else if(!v.match) html+='Backend code: <b style="color:#ffb020">'+esc(v.version)+' &#8212; OUTDATED</b> (this page expects '+EXPECTED_BACKEND+'). Replace WebsiteBackend.gs in your Apps Script project and redeploy as a new version, or sync will keep failing.<br>';
     else html+='Backend code: <b style="color:#37e08b">'+esc(v.version)+' &#10003; up to date</b><br>';
     if(load(LS_SYNC.dirty,0)) html+='Unsaved changes are waiting on this device.<br>';
@@ -4496,14 +4552,14 @@ function renderAdminSettings(){
     else if(!load(LS_SYNC.dirty,0)&&v.match) html+='<span style="color:#37e08b">Everything is synced.</span><br>';
     html+='<button class="mini go" id="set_retrySync" style="margin-top:10px">Retry sync now</button>';
     box.innerHTML=html;
-    $("#set_retrySync").onclick=async()=>{box.innerHTML='<span style="opacity:.7">Syncing&#8230;</span>';const ok=await pushSync();await renderSyncStatus();syncToast(ok,"Synced &#8212; live for everyone")};
+    $("#set_retrySync").onclick=async()=>{box.innerHTML='<span style="opacity:.7">Syncing&#8230;</span>';await pullSync();let ok=true;if(load(LS_SYNC.dirty,0))ok=await pushSync();await renderSyncStatus();syncToast(ok,"Synced &#8212; live for everyone")};
   }
   renderSyncStatus();
   async function renderStripeStatus(){
     const el=$("#stripeStatusOut");if(!el)return;
     if(!stripeReady()){el.innerHTML='<b style="color:#ffb020">Publishable key not set</b> — paste your Stripe publishable key (pk_test_… / pk_live_…) above. Card checkout stays hidden until then.';return}
     try{
-      const r=await fetch(load(LS.backend,DEFAULT_BACKEND)+"?action=stripe");const j=await r.json();
+      const j=await vdGetBackend_(load(LS.backend,DEFAULT_BACKEND),"?action=stripe",15000);
       el.innerHTML=(j&&j.configured)?'<b style="color:#37e08b">Stripe is connected</b> — secret key is set in the backend. Test mode depends on which secret key you pasted (sk_test_… = test, sk_live_… = live).':'<b style="color:#ffb020">Backend Stripe secret missing</b> — set STRIPE_SECRET_KEY in the Apps Script project Script Properties, then redeploy as a new version.';
     }catch(e){el.innerHTML='<b style="color:#ffb020">Backend unreachable</b> — could not check Stripe status.'}
   }
